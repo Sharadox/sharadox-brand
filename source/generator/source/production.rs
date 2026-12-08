@@ -3,6 +3,8 @@
 //! - drops the editor settings and every `inkscape:`/`sodipodi:` attribute;
 //! - guides become `<line>`s: inkscape.svg keeps a hidden `<line>` next to an
 //!   editable `<path>` (Inkscape only edits paths); index.svg keeps the line;
+//! - text becomes outlines: each `<text>` is dropped and the hidden outline
+//!   next to it is shown, so index.svg needs no font; font properties go;
 //! - drops other hidden elements (`display: none`);
 //! - turns `style` properties into SVG attributes, in the same order;
 //! - writes colors as `rgb(r g b)` and evaluates `calc(a * b)`;
@@ -216,10 +218,14 @@ fn convert(node: &Node, depth: usize) -> Vec<Node> {
 			if property == "display" && value == "none" {
 				return Vec::new();
 			}
+			// No text is left in index.svg (see `outlines`).
+			if property.starts_with("font-") {
+				continue;
+			}
 			attributes.push((property, attribute_value(&value)));
 		}
 	}
-	let children: Vec<Node> = guide_lines(&node.children)
+	let children: Vec<Node> = guide_lines(&outlines(&node.children))
 		.iter()
 		.flat_map(|child| convert(child, depth + 1))
 		.collect();
@@ -237,6 +243,21 @@ fn convert(node: &Node, depth: usize) -> Vec<Node> {
 		children,
 		text: node.text.clone(),
 	}]
+}
+
+/// `<text>` is for editing in Inkscape; the hidden outline next to it is the
+/// production version. Among siblings that include a `<text>`, the texts are
+/// dropped and the hidden elements (the outline path, or the name's hidden
+/// per-letter breakdown) become visible.
+fn outlines(children: &[Node]) -> Vec<Node> {
+	if !children.iter().any(|child| child.name == "text") {
+		return children.to_vec();
+	}
+	children
+		.iter()
+		.filter(|child| child.name != "text")
+		.map(visible)
+		.collect()
 }
 
 /// Among siblings, a hidden `<line>` and a `<path d="M x1 y1 L x2 y2">` with

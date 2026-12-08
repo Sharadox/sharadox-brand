@@ -43,6 +43,11 @@ impl Node {
 		self
 	}
 
+	pub fn text_option(mut self, text: Option<String>) -> Self {
+		self.text = text;
+		self
+	}
+
 	/// Calls `change` on every attribute value of this node and its children.
 	pub fn map_values(&mut self, change: &impl Fn(&str) -> String) {
 		for (_, value) in self.attributes.iter_mut() {

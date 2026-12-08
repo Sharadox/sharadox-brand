@@ -11,3 +11,4 @@ path = "source/main.rs"
 
 [dependencies]
 roxmltree = "0.20"
+rustybuzz = "0.20"

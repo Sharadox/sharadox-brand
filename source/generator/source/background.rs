@@ -4,9 +4,7 @@
 //! Generated folders: `<prefix>/background/[<ratio>/]<corner theme>/<color
 //! theme>/background`.
 //!
-//! The Sharadox background (`prefix` = `sharadox/`) draws the input artwork;
-//! the generic background (no prefix) keeps the same guides with an empty
-//! `index` layer.
+//! Only `black` and `white`: `inherit` exists only on icons.
 //!
 //! The input is the padded background: an asset plus 16 on every side (64×64
 //! for the 32×32 icon). On another canvas, every rect that covers the whole
@@ -22,9 +20,10 @@ use crate::skeleton::{Document, Layers, documents};
 use crate::theme::{ColorTheme, Palette};
 
 /// The background fitted to the canvas of an asset of the given size, in a
-/// corner theme. Its corner radius is the radius the asset's own corners have
-/// on that canvas: the corner theme radius × the asset's scale (1 on the
-/// padded canvas, 16.875 for the icon on the ratio canvases).
+/// corner theme. Its corner radius depends only on the background: the
+/// corner theme radius × the scale of the background's own asset (the input
+/// minus its padding, the 32×32 icon) on that canvas: 1 on the padded canvas,
+/// 16.875 on the ratio canvases. So every asset gets the same background.
 pub fn place(
 	input: &Input,
 	canvas: Canvas,
@@ -33,8 +32,13 @@ pub fn place(
 	asset_height: f64,
 ) -> Layers {
 	let (width, height) = canvas.size(asset_width, asset_height);
-	let radius =
-		corner.radius() * canvas.transform(asset_width, asset_height).scale;
+	let radius = corner.radius()
+		* canvas
+			.transform(
+				input.width - 2.0 * PADDING,
+				input.height - 2.0 * PADDING,
+			)
+			.scale;
 	let fit = |nodes: &[Node]| -> Vec<Node> {
 		nodes
 			.iter()
@@ -102,19 +106,17 @@ fn fitted(node: &Node, input: &Input, width: f64, height: f64) -> Option<Node> {
 	}
 }
 
-/// The background alone. Its padded canvas is the input itself.
-pub fn generate(prefix: &[&str], input: &Input, drawn: bool) -> Vec<Document> {
+/// The background alone, drawn in `background`. Its padded canvas is the
+/// input itself.
+pub fn generate(prefix: &[&str], input: &Input) -> Vec<Document> {
 	let asset_width = input.width - 2.0 * PADDING;
 	let asset_height = input.height - 2.0 * PADDING;
 	let mut result = Vec::new();
 	for corner in CornerTheme::ALL {
-		for theme in ColorTheme::ALL {
+		for theme in ColorTheme::FIXED {
 			for canvas in Canvas::ALL {
-				let mut layers =
+				let layers =
 					place(input, canvas, corner, asset_width, asset_height);
-				if !drawn {
-					layers.index.clear();
-				}
 				let mut folder: Vec<String> =
 					prefix.iter().map(|part| part.to_string()).collect();
 				folder.push("background".to_string());

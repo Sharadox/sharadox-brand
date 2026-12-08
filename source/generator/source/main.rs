@@ -7,6 +7,7 @@
 
 mod background;
 mod canvas;
+mod corner;
 mod export;
 mod icon;
 mod input;

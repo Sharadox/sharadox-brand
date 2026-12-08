@@ -8,6 +8,7 @@ use std::path::Path;
 const INKSCAPE: &str = "http://www.inkscape.org/namespaces/inkscape";
 const SODIPODI: &str = "http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd";
 
+#[derive(Clone)]
 pub struct Input {
 	pub width: f64,
 	pub height: f64,

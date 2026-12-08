@@ -1,39 +1,104 @@
-//! The background alone, on every canvas.
+//! The background, made from its own input: alone on every canvas, and as
+//! the base that other assets are added to (`add/background/…`).
 //!
 //! Generated folders (square corner theme only, for now):
 //! `sharadox/background/[<ratio>/]square/<color theme>/background`.
-//! The padded canvas is the icon size plus the padding: 64×64.
+//!
+//! The input is the padded background: an asset plus 16 on every side (64×64
+//! for the 32×32 icon). On another canvas, every rect that covers the whole
+//! input canvas (`background`, `border`) covers the whole new canvas, and a
+//! circle centered on a square input (`safe-area`) keeps its share of the
+//! side. Circles exist on square canvases only.
 
-use crate::canvas::Canvas;
-use crate::node::Node;
-use crate::skeleton::{Document, Layers, canvas_guides, documents, rectangle};
+use crate::canvas::{Canvas, PADDING};
+use crate::input::Input;
+use crate::node::{Node, number};
+use crate::skeleton::{Document, Layers, documents};
 use crate::theme::{ColorTheme, Palette};
 
-pub fn generate(
-	icon_width: f64,
-	icon_height: f64,
-	named_view: &Node,
-) -> Vec<Document> {
+/// The background fitted to the canvas of an asset of the given size.
+pub fn place(
+	input: &Input,
+	canvas: Canvas,
+	asset_width: f64,
+	asset_height: f64,
+) -> Layers {
+	let (width, height) = canvas.size(asset_width, asset_height);
+	let fit = |nodes: &[Node]| -> Vec<Node> {
+		nodes
+			.iter()
+			.filter_map(|node| fitted(node, input, width, height))
+			.collect()
+	};
+	Layers {
+		named_view: input.named_view.clone(),
+		width,
+		height,
+		index_style: input.index_style.clone(),
+		index: fit(&input.index),
+		guide_stroke_width: canvas.guide_stroke_width(),
+		template: fit(&input.template),
+	}
+}
+
+fn fitted(node: &Node, input: &Input, width: f64, height: f64) -> Option<Node> {
+	let value = |key: &str| -> f64 {
+		node.attributes
+			.iter()
+			.find(|(name, _)| name == key)
+			.and_then(|(_, value)| value.parse().ok())
+			.unwrap_or_else(|| {
+				panic!("the background input `{}` has no `{key}`", node.name)
+			})
+	};
+	let set = |updates: &[(&str, f64)]| {
+		let mut result = node.clone();
+		for (key, value) in updates {
+			for (name, current) in &mut result.attributes {
+				if name == key {
+					*current = number(*value);
+				}
+			}
+		}
+		result
+	};
+	match node.name.as_str() {
+		"rect"
+			if value("x") == 0.0
+				&& value("y") == 0.0
+				&& value("width") == input.width
+				&& value("height") == input.height =>
+		{
+			Some(set(&[("width", width), ("height", height)]))
+		}
+		"circle"
+			if input.width == input.height
+				&& value("cx") == input.width / 2.0
+				&& value("cy") == input.height / 2.0 =>
+		{
+			(width == height).then(|| {
+				set(&[
+					("cx", width / 2.0),
+					("cy", height / 2.0),
+					("r", value("r") / input.width * width),
+				])
+			})
+		}
+		_ => panic!(
+			"the generator cannot fit the background input `{}` to a canvas",
+			node.name
+		),
+	}
+}
+
+/// The background alone. Its padded canvas is the input itself.
+pub fn generate(input: &Input) -> Vec<Document> {
+	let asset_width = input.width - 2.0 * PADDING;
+	let asset_height = input.height - 2.0 * PADDING;
 	let mut result = Vec::new();
 	for theme in ColorTheme::ALL {
 		for canvas in Canvas::ALL {
-			let (width, height) = canvas.size(icon_width, icon_height);
-			let layers = Layers {
-				named_view: named_view.clone(),
-				width,
-				height,
-				index_style: vec![
-					("fill", Palette::Background.token()),
-					("stroke", "none".to_string()),
-					("stroke-width", "0".to_string()),
-				],
-				index: vec![
-					rectangle(width, height)
-						.attribute("inkscape:label", "background"),
-				],
-				guide_stroke_width: canvas.guide_stroke_width(),
-				template: canvas_guides(width, height),
-			};
+			let layers = place(input, canvas, asset_width, asset_height);
 			let mut folder: Vec<String> =
 				["sharadox", "background"].map(String::from).to_vec();
 			folder.extend(canvas.folder().map(String::from));

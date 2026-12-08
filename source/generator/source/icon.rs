@@ -1,4 +1,4 @@
-//! The icon: alone, and on every background canvas.
+//! The icon: alone, and added to the background on every canvas.
 //!
 //! Generated folders (square corner theme only, for now):
 //! - `<prefix>/icon/square/<color theme>/foreground`
@@ -7,27 +7,26 @@
 //! The Sharadox icon (`prefix` = `sharadox/`) draws the input artwork; the
 //! generic icon (no prefix) keeps the same guides with an empty `index` layer.
 
+use crate::background;
 use crate::canvas::Canvas;
 use crate::input::Input;
-use crate::node::{Node, style};
-use crate::skeleton::{Document, Layers, canvas_guides, documents, rectangle};
+use crate::node::{Node, parse_style, style};
+use crate::skeleton::{Document, Layers, documents};
 use crate::theme::{ColorTheme, Palette};
 
-/// The `index` layer style, alone and in compositions. `fill-rule` sits on
-/// the layer (the highest element possible); on the background rect it
-/// changes nothing.
-fn index_style() -> Vec<(&'static str, String)> {
-	vec![
-		("fill", Palette::Foreground.token()),
-		("fill-rule", "evenodd".to_string()),
-		("stroke", "none".to_string()),
-		("stroke-width", "0".to_string()),
-	]
-}
-
-pub fn generate(prefix: &[&str], input: &Input, drawn: bool) -> Vec<Document> {
+/// `icon` is the icon input and `background` the background input. A
+/// composition is the background with the icon added on top: the icon's
+/// `index` layer style becomes the layer style, so the background's own
+/// properties that differ move down onto its elements (`fill: {background}`
+/// on the background rect). The icon guides come before the background
+/// guides, so `border` stays last.
+pub fn generate(
+	prefix: &[&str],
+	icon: &Input,
+	background: &Input,
+	drawn: bool,
+) -> Vec<Document> {
 	let mut result = Vec::new();
-	let background = Palette::Background.token();
 	for theme in ColorTheme::ALL {
 		let mut folder: Vec<String> =
 			prefix.iter().map(|part| part.to_string()).collect();
@@ -43,37 +42,36 @@ pub fn generate(prefix: &[&str], input: &Input, drawn: bool) -> Vec<Document> {
 
 		// The icon alone: the input exactly as drawn.
 		let alone = Layers {
-			named_view: input.named_view.clone(),
-			width: input.width,
-			height: input.height,
-			index_style: index_style(),
+			named_view: icon.named_view.clone(),
+			width: icon.width,
+			height: icon.height,
+			index_style: icon.index_style.clone(),
 			index: if drawn {
-				input.index.clone()
+				icon.index.clone()
 			} else {
 				Vec::new()
 			},
 			guide_stroke_width: "0.05".to_string(),
-			template: input.template.clone(),
+			template: icon.template.clone(),
 		};
 		result.extend(documents(&folder, theme, &alone));
 
-		// The icon on each background canvas.
+		// The icon added to the background, on each canvas.
 		for canvas in Canvas::ALL {
-			let (width, height) = canvas.size(input.width, input.height);
-			let transform = canvas.transform(input.width, input.height);
+			let base =
+				background::place(background, canvas, icon.width, icon.height);
+			let transform = canvas.transform(icon.width, icon.height);
 			let mut index = Vec::new();
 			if drawn {
-				index.push(
-					rectangle(width, height)
-						.attribute(
-							"style",
-							style(&[("fill", background.clone())]),
-						)
-						.attribute("inkscape:label", "background"),
-				);
+				let own: Vec<(String, String)> = base
+					.index_style
+					.iter()
+					.filter(|property| !icon.index_style.contains(property))
+					.cloned()
+					.collect();
+				index.extend(base.index.iter().map(|node| styled(node, &own)));
 				index.extend(
-					input
-						.index
+					icon.index
 						.iter()
 						.map(|node| placed(node, &transform.text())),
 				);
@@ -88,16 +86,16 @@ pub fn generate(prefix: &[&str], input: &Input, drawn: bool) -> Vec<Document> {
 			}
 			let guides = guides
 				.attribute("inkscape:label", "icon")
-				.children(input.template.clone());
+				.children(icon.template.clone());
 			let mut template = vec![guides];
-			template.extend(canvas_guides(width, height));
+			template.extend(base.template);
 			let on_background = Layers {
-				named_view: input.named_view.clone(),
-				width,
-				height,
-				index_style: index_style(),
+				named_view: icon.named_view.clone(),
+				width: base.width,
+				height: base.height,
+				index_style: icon.index_style.clone(),
 				index,
-				guide_stroke_width: canvas.guide_stroke_width(),
+				guide_stroke_width: base.guide_stroke_width,
 				template,
 			};
 			let mut composition = folder.clone();
@@ -111,6 +109,34 @@ pub fn generate(prefix: &[&str], input: &Input, drawn: bool) -> Vec<Document> {
 		}
 	}
 	result
+}
+
+/// Adds style properties to an element (merged into its `style`, or a new
+/// `style` before the `inkscape:*` attributes).
+fn styled(node: &Node, properties: &[(String, String)]) -> Node {
+	if properties.is_empty() {
+		return node.clone();
+	}
+	let mut result = Node::new(&node.name);
+	let mut added = false;
+	for (key, value) in &node.attributes {
+		if key == "style" {
+			let mut merged = parse_style(value);
+			merged.extend(properties.iter().cloned());
+			result = result.attribute("style", style(&merged));
+			added = true;
+			continue;
+		}
+		if !added && key.contains(':') {
+			result = result.attribute("style", style(properties));
+			added = true;
+		}
+		result = result.attribute(key, value.clone());
+	}
+	if !added {
+		result = result.attribute("style", style(properties));
+	}
+	result.children(node.children.clone())
 }
 
 /// Adds a transform to a drawn element, keeping the attribute order:

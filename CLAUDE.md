@@ -377,8 +377,10 @@ Inkscape export (`production.rs`):
   - No classes or ids. Rules target the highest element possible: `:root` by
     default, otherwise a structural selector such as `:root > rect` or
     `:root > g:first-of-type > rect`.
-  - The `white` rules come first, then a blank line, then the `black` rules
-    inside `@media (prefers-color-scheme: dark)`.
+  - The `white` rules come first, then the `black` rules inside
+    `@media (prefers-color-scheme: dark)`. Every rule, and the media query, is
+    separated from the previous one by a blank line, inside the media query
+    too.
 
 ## Colors
 

@@ -3,6 +3,7 @@
 		:root > g:first-of-type {
 			fill: rgb(0 0 0);
 		}
+
 		:root > g:first-of-type > rect {
 			fill: rgb(255 255 255);
 		}
@@ -11,6 +12,7 @@
 			:root > g:first-of-type {
 				fill: rgb(255 255 255);
 			}
+
 			:root > g:first-of-type > rect {
 				fill: rgb(0 0 0);
 			}

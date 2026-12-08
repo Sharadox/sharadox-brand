@@ -28,7 +28,16 @@ version.
 - Commit messages are one past-tense sentence ending with a period. The commit
   email is `39776725+MicaelPiresCom@users.noreply.github.com`.
 - Sharadox GitHub organization: hands off. Never change org settings, rulesets
-  or other repos.
+  or other repos. Remote: `github.com/Sharadox/sharadox-brand` (public); the
+  token is in `artificial-intelligence/credential/`.
+- `index` and `development` are protected by the Sharadox ruleset: changes
+  arrive only through pull requests, which merge when the checks
+  "Branch flow" and "Verify" (`.github/workflows/continuous-integration.yml`)
+  pass. Flow: push the task branch, open a pull request into `development`
+  and squash it, delete the task branch (locally and on GitHub), then a pull
+  request from `development` into `index` (merge). Helpers (token never
+  printed): `~/source/sharadox-brand/artificial-intelligence/tool/`
+  (`github.sh`, `git-askpass.sh`, `pr-merge.sh`; `REPO=<repo name>`).
 - License: **Sharadox Verifiable Source License 0.1.0**. `LICENCA.md` is the
   binding Portuguese text, `LICENSE.md` is the English translation, and
   `NOTICE.md` holds the notice. It is not open source: the code can be read and

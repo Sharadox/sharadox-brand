@@ -62,6 +62,12 @@ impl CornerTheme {
 
 	/// The guides (`template` children) in this corner theme.
 	pub fn guides(self, nodes: &[Node]) -> Vec<Node> {
+		self.shapes(nodes, self.radius())
+	}
+
+	/// Sets `rx`/`ry` of every `rect` except `border` (which delimits the
+	/// element's canvas, not its shape) to `radius`.
+	pub fn shapes(self, nodes: &[Node], radius: f64) -> Vec<Node> {
 		if self == CornerTheme::Square {
 			return nodes.to_vec();
 		}
@@ -75,11 +81,11 @@ impl CornerTheme {
 				if node.name == "rect" && !border {
 					for (key, value) in &mut node.attributes {
 						if key == "rx" || key == "ry" {
-							*value = number(self.radius());
+							*value = number(radius);
 						}
 					}
 				}
-				node.children = self.guides(&node.children);
+				node.children = self.shapes(&node.children, radius);
 				node
 			})
 			.collect()

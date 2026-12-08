@@ -175,7 +175,8 @@ showing the guides. All of these, PNGs included, are committed to git.
 
 Other files:
 
-- There are **no `index.txt` files** in the output (user rule, 2026-12-08). The
+- There are **no generated `index.txt` files** (user rule, 2026-12-08); the only
+  one kept is the human's `sharadox/text/separator/index.txt` (`·`). The
   texts the generator writes are inputs in `source/generator/input/` (no
   trailing newline): `sharadox/name/index.txt`,
   `sharadox/description/<english|portuguese>/index.txt`.
@@ -279,19 +280,25 @@ Modules:
     `input/sharadox/description/<language>/index.txt` and the Geist fonts
     installed in `/usr/share/fonts/OTF` (`FONTS` overrides it):
     `Geist[Mono]-<Regular|Medium|SemiBold>.otf` = weights 400/500/600.
-  - Phrases (user rules, 2026-12-08), each with compositions on every
-    canvas and every background corner theme:
-    - Name: `sharadox/name/<typeface>/<weight>/<casing>/<color theme>/brand`,
-      every casing, **only `brand`**.
-    - Description: `sharadox/description/<english|portuguese>/<typeface>/<weight>/uppercase/<color theme>/middleground`,
-      **only `uppercase`, only `middleground`**.
+  - Phrases (user rules, 2026-12-08), **only `sans-serif`**:
+    - Name: `sharadox/name/sans-serif/<weight>/<casing>/<color theme>/brand`,
+      every casing, **only `brand`**, with compositions on every canvas and
+      every background corner theme.
+    - Description: `sharadox/description/<english|portuguese>/sans-serif/<weight>/uppercase/<color theme>/middleground`,
+      **only `uppercase`, only `middleground`, no background compositions**.
   - Characters are **made as needed**: every character a phrase writes, only
     in the variants that phrase uses (palette, casing), at
     `sharadox/<character>/<typeface>/<weight>/[<lowercase|uppercase>]/<color theme>/<palette>`.
     A letter folder is the lowercase letter (folders `S` and `s` would clash
     on case-insensitive file systems); the casing folder picks the case.
     `full-stop` has no casing folder; spaces have no ink and no asset.
-    Characters get **no background compositions**.
+    Characters get **no background compositions**. Characters no longer
+    needed anywhere are **deleted**: every run deletes every character folder
+    in `sharadox/` (a single character, or `full-stop`) and makes only the
+    needed ones.
+  - **Generics are always in every combination** (every typeface, weight,
+    casing, color theme, palette and composition), whatever the Sharadox
+    assets use.
   - Generic: `text/<typeface>/<weight>/<casing>/<color theme>/<palette>`,
     32×32, guides only, in **every combination** (all palettes, all
     compositions).
@@ -632,8 +639,9 @@ The gap between the icon and the name is 8. The name width (Wn) is
 - Manual sets:
   - logotype: 2 typeface themes × 4 directions, each with its 4 background
     compositions, both Sharadox and generic;
-  - `textOLD`;
-  - `sharadox/text/separator/index.txt` (`·`).
+  - `textOLD`.
+- `source/sharadox/text/separator/index.txt` (`·`) is the human's, kept by
+  user rule; it is not generated and the generator never touches it.
 
 ## Formatting
 

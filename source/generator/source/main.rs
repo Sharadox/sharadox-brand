@@ -20,7 +20,7 @@ mod text;
 mod theme;
 
 use export::{Image, Job};
-use font::Casing;
+use font::{Casing, Typeface};
 use skeleton::Document;
 use std::path::PathBuf;
 use theme::{ColorTheme, Palette};
@@ -89,6 +89,8 @@ fn main() {
 		value: read("input/sharadox/name/index.txt"),
 		casings: Casing::ALL.to_vec(),
 		palette: Palette::Brand,
+		typefaces: vec![Typeface::SansSerif],
+		on_backgrounds: true,
 	}];
 	for language in ["english", "portuguese"] {
 		phrases.push(text::Phrase {
@@ -101,6 +103,8 @@ fn main() {
 			)),
 			casings: vec![Casing::Uppercase],
 			palette: Palette::Middleground,
+			typefaces: vec![Typeface::SansSerif],
+			on_backgrounds: false,
 		});
 	}
 	let text = text::generate(&phrases, &background_input);
@@ -108,6 +112,16 @@ fn main() {
 	let mut generated: Vec<String> =
 		GENERATED.iter().map(|folder| folder.to_string()).collect();
 	generated.extend(text.folders);
+	// Characters no longer needed by any asset are deleted too.
+	for entry in std::fs::read_dir(source.join("sharadox"))
+		.expect("cannot read source/sharadox")
+	{
+		let name = entry.unwrap().file_name().to_string_lossy().to_string();
+		let folder = format!("sharadox/{name}");
+		if text::is_character_folder(&name) && !generated.contains(&folder) {
+			generated.push(folder);
+		}
+	}
 
 	// The old generated folders move to a cache instead of being deleted:
 	// images whose `inkscape.svg` did not change are reused, not exported

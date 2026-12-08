@@ -3,17 +3,19 @@
 //!
 //! Generated folders:
 //! - phrases: `<item folders>/<typeface>/<weight>/<casing>/<color
-//!   theme>/<palette>`, plus their compositions on every background canvas
-//!   and corner theme (`add/background/…`):
-//!   - the name: `sharadox/name/…`, every casing, `brand`;
-//!   - the descriptions: `sharadox/description/<language>/…`, `uppercase`,
-//!     `middleground`.
+//!   theme>/<palette>`, and, when wanted, their compositions on every
+//!   background canvas and corner theme (`add/background/…`):
+//!   - the name: `sharadox/name/…`, `sans-serif`, every casing, `brand`,
+//!     on every background;
+//!   - the descriptions: `sharadox/description/<language>/…`, `sans-serif`,
+//!     `uppercase`, `middleground`, on no background.
 //! - characters, made as needed: every character a phrase writes, in the
 //!   variants that phrase uses, at `sharadox/<character>/<typeface>/<weight>/
 //!   [<lowercase | uppercase>]/<color theme>/<palette>`, with no background
 //!   compositions. A letter folder is the lowercase letter (`a`), and the
 //!   casing folder picks `a` or `A`; the full stop (`full-stop`) has no
-//!   casing. Spaces have no ink and no asset.
+//!   casing. Spaces have no ink and no asset. Characters no longer needed
+//!   are deleted.
 //! - the generic template: `text/<typeface>/<weight>/<casing>/<color
 //!   theme>/<palette>`, 32×32 with only the guides, in every combination.
 //!
@@ -232,6 +234,16 @@ pub struct Phrase {
 	pub value: String,
 	pub casings: Vec<Casing>,
 	pub palette: Palette,
+	pub typefaces: Vec<Typeface>,
+	/// Whether it is also added to the backgrounds (`add/background/…`).
+	pub on_backgrounds: bool,
+}
+
+/// Whether a folder in `sharadox/` holds a character asset: a single
+/// character, or a named one (`full-stop`). Every run deletes them all and
+/// makes only the characters still needed, so unused ones disappear.
+pub fn is_character_folder(name: &str) -> bool {
+	name.chars().count() == 1 || name == "full-stop"
 }
 
 pub fn generate(phrases: &[Phrase], background: &Input) -> Output {
@@ -264,7 +276,10 @@ pub fn generate(phrases: &[Phrase], background: &Input) -> Output {
 				};
 
 			let mut needed: Vec<(char, Palette)> = Vec::new();
-			for phrase in phrases {
+			for phrase in phrases
+				.iter()
+				.filter(|phrase| phrase.typefaces.contains(&typeface))
+			{
 				for &casing in &phrase.casings {
 					let text = casing.apply(&phrase.value);
 					let layout = font.layout(&text);
@@ -318,7 +333,11 @@ pub fn generate(phrases: &[Phrase], background: &Input) -> Output {
 					asset(layout.width, index, phrase.label).add(
 						&folder,
 						&[phrase.palette],
-						CornerTheme::ALL.to_vec(),
+						if phrase.on_backgrounds {
+							CornerTheme::ALL.to_vec()
+						} else {
+							Vec::new()
+						},
 						&mut documents,
 					);
 				}

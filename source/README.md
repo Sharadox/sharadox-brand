@@ -10,16 +10,18 @@ When displaying an asset on top of a background, the asset size must be the maxi
 
 ## Meaning of Folder Names:
 
-Styles (the themes users can choose):
+Themes (users can choose them):
 
-- typeface style: sans-serif = Geist, monospace = Geist Mono
-- corner style: square = corner radius 0, rounded = corner radius 1, circle = corner radius 2
-- color style: black = default dark, white = default light, inherit = follows the system (black if dark is preferred, white if light is preferred)
+- typeface theme: sans-serif = Geist, monospace = Geist Mono
+- corner theme: square = corner radius 0, rounded = corner radius 1, circle = corner radius 2 (external corners only)
+- color theme: black = dark theme (default), white = light theme, inherit = follows the system (white by default, black if dark is preferred)
 
-Data about the item (not styles):
+Data about the item (not themes):
 
 - weight: text = font-weight: 400 (default), interactive = font-weight: 500, emphasis = font-weight: 600
-- palette (exists inside a color style): foreground, middleground, background, brand, ...
+- palette (exists inside a color theme): background, foreground, middleground, ...
+  - black: background 0 0 0, foreground 255 255 255, middleground 161 161 161
+  - white: background 255 255 255, foreground 0 0 0, middleground 94 94 94
 - direction: left-to-right, right-to-left, top-to-bottom, bottom-to-top
 - ratio: 1x1, 16x9, 9x16
 

@@ -43,6 +43,7 @@ pub fn generate(prefix: &[&str], input: &Input, drawn: bool) -> Vec<Document> {
 
 		// The icon alone: the input exactly as drawn.
 		let alone = Layers {
+			named_view: input.named_view.clone(),
 			width: input.width,
 			height: input.height,
 			index_style: index_style(),
@@ -91,6 +92,7 @@ pub fn generate(prefix: &[&str], input: &Input, drawn: bool) -> Vec<Document> {
 			let mut template = vec![guides];
 			template.extend(canvas_guides(width, height));
 			let on_background = Layers {
+				named_view: input.named_view.clone(),
 				width,
 				height,
 				index_style: index_style(),

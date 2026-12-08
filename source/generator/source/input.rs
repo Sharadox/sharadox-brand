@@ -2,6 +2,7 @@
 //! and the guides of its `template` group, kept exactly as drawn.
 
 use crate::node::Node;
+use crate::theme::Palette;
 use std::path::Path;
 
 const INKSCAPE: &str = "http://www.inkscape.org/namespaces/inkscape";
@@ -10,6 +11,10 @@ const SODIPODI: &str = "http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd";
 pub struct Input {
 	pub width: f64,
 	pub height: f64,
+	/// The editor settings (`sodipodi:namedview`), with the page and desk
+	/// colors as `{background}` and the grid colors as `{foreground}`, so
+	/// every color theme gets them.
+	pub named_view: Node,
 	/// The children of the `index` layer.
 	pub index: Vec<Node>,
 	/// The children of the `template` group.
@@ -38,12 +43,42 @@ pub fn read(path: &Path) -> Input {
 			})
 			.unwrap_or_else(|| panic!("the input has no `{label}` group"))
 	};
+	let named_view = root
+		.children()
+		.find(|node| {
+			node.tag_name().namespace() == Some(SODIPODI)
+				&& node.tag_name().name() == "namedview"
+		})
+		.expect("the input has no sodipodi:namedview");
 	Input {
 		width: view_box[2],
 		height: view_box[3],
+		named_view: tokenized(convert(named_view)),
 		index: elements(group("index")),
 		template: elements(group("template")),
 	}
+}
+
+/// Page and desk colors take the background palette; grid colors take the
+/// foreground palette.
+fn tokenized(mut node: Node) -> Node {
+	let token = |key: &str| match key {
+		"pagecolor" | "inkscape:deskcolor" => Some(Palette::Background.token()),
+		"color" | "empcolor" if node.name == "inkscape:grid" => {
+			Some(Palette::Foreground.token())
+		}
+		_ => None,
+	};
+	let attributes: Vec<(String, String)> = node
+		.attributes
+		.iter()
+		.map(|(key, value)| {
+			(key.clone(), token(key).unwrap_or_else(|| value.clone()))
+		})
+		.collect();
+	node.attributes = attributes;
+	node.children = node.children.into_iter().map(tokenized).collect();
+	node
 }
 
 fn elements(parent: roxmltree::Node) -> Vec<Node> {

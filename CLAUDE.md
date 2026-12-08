@@ -78,7 +78,7 @@ only when it does not apply to the item, for example no typeface or weight on
 an icon:
 
 ```
-source/<item>/<item data…>/<typeface theme>/<weight>/<casing>/<corner theme>/<color theme>/<palette>/[add/background/<background path>]/[template | add/template]/<file>
+source/<item>/<item data…>/<typeface theme>/<weight>/<casing>/<corner theme>/<color theme>/<palette>/[add/description/<description path>]/[add/background/<background path>]/[template | add/template]/<file>
 ```
 
 | Axis                    | Values                                                                                                                               | Applies to                                              |
@@ -93,7 +93,7 @@ source/<item>/<item data…>/<typeface theme>/<weight>/<casing>/<corner theme>/<
 | corner theme            | `square`, `rounded`, `circle`                                                                                                        | anything with drawn shapes (icon, logotype, background) |
 | color theme             | `black`, `white`, `inherit`                                                                                                          | all                                                     |
 | palette                 | `brand`, `foreground`, `middleground`, `background`, … (**always named explicitly**)                                                 | all                                                     |
-| composition             | `add/background/<full background path>`                                                                                              | item placed on a background                             |
+| composition             | `add/description/<description path>` (logotype only), then `add/background/<full background path>`                                   | item placed on a background                             |
 | variant                 | none, `template`, `add/template`                                                                                                     | all                                                     |
 
 The ratio sits right after `background`: `background/16x9/square/black/background`.
@@ -220,6 +220,9 @@ that file (for Sharadox) or add `source/generator/input/index.json` here.
   `right-to-left`, `top-to-bottom`, `bottom-to-top`; `square`, `rounded`,
   `circle` (the icon's); `black`, `white`; PNG; backgrounds like the icon
   (`square` + its own corner theme's), every canvas.
+- Logotype + description (`…/brand/add/description/<language>/sans-serif/text/uppercase/<color theme>/middleground`):
+  the description scaled to the logotype's width, 8 below it (`bottom-to-top`:
+  above it); the same variants and backgrounds as the logotype.
 - Characters: only what the phrases and the logotype need; PNG; no
   backgrounds.
 - Text separator: `text/separator/index.txt` = `·`,

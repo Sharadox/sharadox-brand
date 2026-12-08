@@ -12,9 +12,10 @@
 //!   an empty `index`/`template` group is dropped; when only one is left, its
 //!   attributes move up to `<svg>`; any other `<g>` with a single child is
 //!   removed and its attributes move down to that child;
-//! - `inherit`: the theme colors (the only thing that needs CSS) go into a
-//!   `<style>` on `:root`, or on a structural selector when one element needs
-//!   its own color. `white` is the default, `black` is inside
+//! - a light/dark color theme (`inherit`): the theme colors (the only thing
+//!   that needs CSS) go into a `<style>` on `:root`, or on a structural
+//!   selector when one element needs its own color. The light theme
+//!   (`white`) is the default, the dark one (`black`) is inside
 //!   `@media (prefers-color-scheme: dark)`. No classes.
 
 use crate::node::{Node, number, parse_style};
@@ -31,7 +32,7 @@ pub fn index(tree: &Node, theme: ColorTheme) -> Node {
 	colors(&mut root, ":root", theme, &mut rules);
 	if !rules.is_empty() {
 		root.children
-			.insert(0, Node::new("style").text(css(&rules)));
+			.insert(0, Node::new("style").text(css(&rules, theme)));
 	}
 	root
 }
@@ -127,7 +128,7 @@ fn colors(
 	let mut kept = Vec::new();
 	for (key, value) in node.attributes.drain(..) {
 		match Palette::from_token(&value) {
-			Some(palette) if theme == ColorTheme::Inherit => {
+			Some(palette) if theme.follows_system() => {
 				rules.push((selector.to_string(), key, palette));
 			}
 			Some(palette) => {
@@ -163,7 +164,7 @@ fn colors(
 /// The default (`white`) rules, then the dark-mode (`black`) rules, with a
 /// blank line between every rule and before the media query.
 /// Prettier formats it afterwards.
-fn css(rules: &[(String, String, Palette)]) -> String {
+fn css(rules: &[(String, String, Palette)], theme: ColorTheme) -> String {
 	let block = |theme: ColorTheme, indent: &str| {
 		let mut selectors: Vec<&str> = Vec::new();
 		for (selector, ..) in rules {
@@ -191,8 +192,8 @@ fn css(rules: &[(String, String, Palette)]) -> String {
 	};
 	format!(
 		"\n{}\n\n@media (prefers-color-scheme: dark) {{\n{}\n}}\n",
-		block(ColorTheme::White, ""),
-		block(ColorTheme::Black, "\t")
+		block(theme.light(), ""),
+		block(theme.dark(), "\t")
 	)
 }
 

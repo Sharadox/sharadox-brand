@@ -1,6 +1,8 @@
-//! Corner themes: `square` (radius 0), `rounded` (1) and `circle` (2).
+//! Corner themes, as configured (Sharadox: `square` radius 0, `rounded` 1,
+//! `circle` 2).
 //!
-//! The input is drawn `square`. Another corner theme rounds:
+//! The input is drawn in the sharp corner theme (radius 0). Another corner
+//! theme rounds:
 //! - every **external** corner of the artwork paths (a corner whose inside is
 //!   filled); internal corners (holes, notches) stay sharp. Each corner becomes
 //!   an arc tangent to both edges. When the arcs at both ends of an edge do
@@ -8,41 +10,54 @@
 //! - every guide `rect` (the shapes), except `border`, which delimits the
 //!   canvas of the element, not its shape.
 
+use crate::config;
 use crate::node::{Node, number};
 
+/// A configured corner theme (its position in `cornerThemes`).
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum CornerTheme {
-	Square,
-	Rounded,
-	Circle,
-}
+pub struct CornerTheme(usize);
 
 impl CornerTheme {
-	pub const ALL: [CornerTheme; 3] = [
-		CornerTheme::Square,
-		CornerTheme::Rounded,
-		CornerTheme::Circle,
-	];
+	pub fn named(name: &str) -> CornerTheme {
+		CornerTheme(
+			config::get()
+				.corner_themes
+				.iter()
+				.position(|corner| corner.name == name)
+				.unwrap_or_else(|| panic!("unknown corner theme `{name}`")),
+		)
+	}
+
+	pub fn list(names: &[String]) -> Vec<CornerTheme> {
+		names.iter().map(|name| CornerTheme::named(name)).collect()
+	}
+
+	/// The sharp corner theme (radius 0): inputs are drawn in it.
+	pub fn sharp() -> CornerTheme {
+		CornerTheme(
+			config::get()
+				.corner_themes
+				.iter()
+				.position(|corner| corner.radius == 0.0)
+				.expect("no corner theme has radius 0"),
+		)
+	}
 
 	pub fn folder(self) -> &'static str {
-		match self {
-			CornerTheme::Square => "square",
-			CornerTheme::Rounded => "rounded",
-			CornerTheme::Circle => "circle",
-		}
+		&config::get().corner_themes[self.0].name
 	}
 
 	pub fn radius(self) -> f64 {
-		match self {
-			CornerTheme::Square => 0.0,
-			CornerTheme::Rounded => 1.0,
-			CornerTheme::Circle => 2.0,
-		}
+		config::get().corner_themes[self.0].radius
+	}
+
+	fn is_sharp(self) -> bool {
+		self.radius() == 0.0
 	}
 
 	/// The artwork (`index` layer children) in this corner theme.
 	pub fn artwork(self, nodes: &[Node]) -> Vec<Node> {
-		if self == CornerTheme::Square {
+		if self.is_sharp() {
 			return nodes.to_vec();
 		}
 		nodes
@@ -68,7 +83,7 @@ impl CornerTheme {
 	/// Sets `rx`/`ry` of every `rect` except `border` (which delimits the
 	/// element's canvas, not its shape) to `radius`.
 	pub fn shapes(self, nodes: &[Node], radius: f64) -> Vec<Node> {
-		if self == CornerTheme::Square {
+		if self.is_sharp() {
 			return nodes.to_vec();
 		}
 		nodes

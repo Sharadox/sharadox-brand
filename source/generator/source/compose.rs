@@ -14,10 +14,49 @@
 
 use crate::background;
 use crate::canvas::Canvas;
+use crate::config::{Backgrounds, CornerSelection};
 use crate::corner::CornerTheme;
 use crate::input::Input;
 use crate::node::{Node, parse_style, style};
 use crate::skeleton::Layers;
+use crate::theme::ColorTheme;
+
+/// The backgrounds (corner theme, canvas) an asset in color theme `theme`
+/// is added to, as configured. `own` is the asset's corner theme, for a
+/// selection per corner theme (the icon).
+pub fn compositions(
+	backgrounds: &Option<Backgrounds>,
+	own: Option<CornerTheme>,
+	theme: ColorTheme,
+) -> Vec<(CornerTheme, Canvas)> {
+	let Some(backgrounds) = backgrounds else {
+		return Vec::new();
+	};
+	let corners: Vec<CornerTheme> = match &backgrounds.corner_themes {
+		CornerSelection::All(list) => CornerTheme::list(list),
+		CornerSelection::PerCorner(map) => {
+			let own = own.expect("a per-corner selection needs a corner theme");
+			map.get(own.folder())
+				.map(|list| CornerTheme::list(list))
+				.unwrap_or_default()
+		}
+	};
+	let canvases: Vec<Canvas> = Canvas::all()
+		.into_iter()
+		.filter(|canvas| {
+			backgrounds
+				.canvases
+				.get(canvas.name())
+				.is_some_and(|themes| {
+					themes.iter().any(|name| name == theme.folder())
+				})
+		})
+		.collect();
+	corners
+		.into_iter()
+		.flat_map(|corner| canvases.iter().map(move |&canvas| (corner, canvas)))
+		.collect()
+}
 
 pub fn compose(
 	asset: &Layers,

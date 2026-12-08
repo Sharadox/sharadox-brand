@@ -2,8 +2,9 @@
 //! settings (read from the input), the `index` layer (artwork) and the `template` group (guides),
 //! plus the 3 variants of every asset folder.
 
+use crate::config::{self, Exports};
 use crate::node::{Node, number, style};
-use crate::theme::{ColorTheme, GUIDE, Palette};
+use crate::theme::{ColorTheme, Palette, guide};
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Variant {
@@ -50,6 +51,8 @@ pub struct Document {
 	pub tree: Node,
 	pub width: f64,
 	pub height: f64,
+	/// What the asset exports (PNGs, favicon).
+	pub exports: &'static Exports,
 }
 
 /// The 3 variant documents of one asset folder.
@@ -57,6 +60,7 @@ pub fn documents(
 	folder: &[String],
 	theme: ColorTheme,
 	layers: &Layers,
+	exports: &'static Exports,
 ) -> Vec<Document> {
 	Variant::ALL
 		.into_iter()
@@ -69,6 +73,7 @@ pub fn documents(
 				tree: document(layers, variant),
 				width: layers.width,
 				height: layers.height,
+				exports,
 			}
 		})
 		.collect()
@@ -82,7 +87,8 @@ fn hidden(visible: bool, mut properties: Vec<(String, String)>) -> String {
 }
 
 pub fn document(layers: &Layers, variant: Variant) -> Node {
-	let foreground = Palette::Foreground.token();
+	// The layer highlight takes the editor grid's palette (`foreground`).
+	let foreground = Palette::named(&config::get().editor.grid).token();
 	let index = Node::new("g")
 		.attribute(
 			"style",
@@ -99,7 +105,7 @@ pub fn document(layers: &Layers, variant: Variant) -> Node {
 				variant != Variant::Index,
 				vec![
 					("fill".to_string(), "none".to_string()),
-					("stroke".to_string(), GUIDE.to_string()),
+					("stroke".to_string(), guide().to_string()),
 					(
 						"stroke-width".to_string(),
 						layers.guide_stroke_width.clone(),
@@ -108,7 +114,7 @@ pub fn document(layers: &Layers, variant: Variant) -> Node {
 			),
 		)
 		.attribute("inkscape:label", "template")
-		.attribute("inkscape:highlight-color", GUIDE)
+		.attribute("inkscape:highlight-color", guide())
 		.attribute("sodipodi:insensitive", "true")
 		.children(layers.template.clone());
 	Node::new("svg")

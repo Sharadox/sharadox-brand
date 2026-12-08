@@ -7,7 +7,7 @@
 //! The input is `input/background/<sharp corner theme>/<color
 //! theme>/<palette>/add/template/inkscape.svg`, drawn in any color theme;
 //! without it, the built-in default
-//! (`default/background/square/black/background/add/template/inkscape.svg`:
+//! (`input/default/background/square/black/background/add/template/inkscape.svg`:
 //! the padded canvas filled with the background color) is used.
 //!
 //! The color themes are configured (Sharadox: `black` and `white`; `inherit`

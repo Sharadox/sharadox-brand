@@ -60,7 +60,7 @@ fn main() {
 			|| {
 				input::default(
 					include_str!(
-						"../default/background/square/black/background/add/template/inkscape.svg"
+						"../input/default/background/square/black/background/add/template/inkscape.svg"
 					),
 					background_palette,
 				)

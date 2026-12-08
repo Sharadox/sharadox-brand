@@ -55,8 +55,8 @@ Since 2026-12-08 the assets are **generated**, one asset type at a time:
   generator never changes them.
 - `source/generator/input/default/index.json` = the built-in default
   configuration (Sharadox's); `source/generator/input/index.json` = a brand's
-  override (Sharadox has none). `source/generator/default/` holds the default
-  background input.
+  override (Sharadox has none). `source/generator/input/default/background/…`
+  is the default background input.
 - `source/<item>/**` = the generated assets (no `sharadox/` folder since
   2026-12-08, user rule: the repository is the brand).
 - There are **no generic templates** (user rule, 2026-12-08: the generic

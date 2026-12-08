@@ -2,9 +2,9 @@
 //!
 //! Generated folders, for every corner theme:
 //! - `<prefix>/icon/<corner theme>/<color theme>/brand`
-//! - `…/brand/add/background/[<ratio>/]<same corner theme>/<same color
-//!   theme>/background`: an icon is only added to the background of its own
-//!   corner theme.
+//! - `…/brand/add/background/[<ratio>/]<any corner theme>/<same color
+//!   theme>/background`: every icon corner theme on every background corner
+//!   theme.
 //!
 //! The Sharadox icon (`prefix` = `sharadox/`) draws the input artwork; the
 //! generic icon (no prefix) keeps the same guides with an empty `index` layer.
@@ -66,11 +66,14 @@ pub fn generate(
 			result.extend(documents(&folder, theme, &alone));
 
 			// The icon added to the background, on each canvas.
-			for canvas in Canvas::ALL {
+			for (background_corner, canvas) in CornerTheme::ALL
+				.into_iter()
+				.flat_map(|corner| Canvas::ALL.map(|canvas| (corner, canvas)))
+			{
 				let base = background::place(
 					background,
 					canvas,
-					corner,
+					background_corner,
 					icon.width,
 					icon.height,
 				);
@@ -119,7 +122,7 @@ pub fn generate(
 				composition.extend(canvas.folder().map(String::from));
 				composition.extend(
 					[
-						corner.folder(),
+						background_corner.folder(),
 						theme.folder(),
 						Palette::Background.folder(),
 					]

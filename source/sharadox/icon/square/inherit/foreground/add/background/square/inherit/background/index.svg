@@ -9,6 +9,7 @@
 		:root {
 			fill: rgb(0 0 0);
 		}
+
 		:root > rect {
 			fill: rgb(255 255 255);
 		}
@@ -17,6 +18,7 @@
 			:root {
 				fill: rgb(255 255 255);
 			}
+
 			:root > rect {
 				fill: rgb(0 0 0);
 			}

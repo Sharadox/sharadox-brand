@@ -158,8 +158,9 @@ fn colors(
 	}
 }
 
-/// The default (`white`) rules, a blank line, then the dark-mode (`black`)
-/// rules. Prettier formats it afterwards.
+/// The default (`white`) rules, then the dark-mode (`black`) rules, with a
+/// blank line between every rule and before the media query.
+/// Prettier formats it afterwards.
 fn css(rules: &[(String, String, Palette)]) -> String {
 	let block = |theme: ColorTheme, indent: &str| {
 		let mut selectors: Vec<&str> = Vec::new();
@@ -184,7 +185,7 @@ fn css(rules: &[(String, String, Palette)]) -> String {
 				format!("{indent}{selector} {{ {} }}", declarations.join(" "))
 			})
 			.collect::<Vec<_>>()
-			.join("\n")
+			.join("\n\n")
 	};
 	format!(
 		"\n{}\n\n@media (prefers-color-scheme: dark) {{\n{}\n}}\n",

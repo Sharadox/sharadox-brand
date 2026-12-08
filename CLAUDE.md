@@ -216,6 +216,7 @@ Modules:
 | `node.rs`       | the XML tree, `style` helpers, number formatting, serialization        |
 | `theme.rs`      | color themes, palettes, token resolution, `rgb()`                      |
 | `canvas.rs`     | padded/ratio canvases, placement math, guide stroke width              |
+| `corner.rs`     | corner themes: rounding artwork corners and guide shapes               |
 | `skeleton.rs`   | the fixed `inkscape.svg` skeleton, variants, rectangles, canvas guides |
 | `input.rs`      | reads a hand-drawn input (its `index` artwork and `template` guides)   |
 | `production.rs` | `inkscape.svg` tree → `index.svg` tree                                 |
@@ -256,8 +257,9 @@ Modules:
     background's guides (`border` stays last).
 - Each input's `index` layer style is read from the input, with the `black`
   colors turned back into palette tokens.
-- Not yet: the `rounded` and `circle` corner themes (the user will provide a
-  base asset for them), other palettes on these assets, name, letters, logotype, description, text.
+- **Corner themes**: the icon in `square`, `rounded` and `circle`; see
+  [Base unit and line thickness](#base-unit-and-line-thickness).
+- Not yet: `rounded` and `circle` backgrounds, other palettes on these assets, name, letters, logotype, description, text.
 - Check: the generated `black` `inkscape.svg` files were byte-identical to the
   human's manual files before those were deleted from `source/old`. Since
   then, on the user's request, `fill-rule: evenodd` sits on the composition
@@ -442,7 +444,22 @@ Inkscape export (`production.rs`):
   - `rounded` = 1;
   - `circle` = 2, which makes a 4×4 dot a circle.
 
-  Only `square` exists so far.
+- Inputs are drawn `square`; the generator makes `rounded` and `circle`
+  (`corner.rs`):
+  - artwork paths: every external corner (its inside is filled, tested with
+    the even-odd rule) becomes an arc tangent to both edges
+    (`A r r 0 0 1 x y`); internal corners (holes, the center pinch) stay
+    sharp;
+  - when the arcs at both ends of an edge don't fit on it, both radii shrink
+    by the same factor so the arcs meet exactly. On the icon this happens in
+    `circle` on the short bar ends (2.83 long): the radius there is about
+    1.92 or 1.9998;
+  - guides: every `rect` shape gets `rx`/`ry` = the radius, except `border`,
+    which delimits the element's canvas, not its shape. Lines and circles
+    don't change.
+- Only the icon (Sharadox and generic) has all 3 corner themes. The
+  background is `square` only, so every icon corner theme is added to the
+  `square` background. More only when the user asks.
 
 - The current Sharadox icon is one `path` labeled `icon`, using
   `fill-rule: evenodd`. It is in the generator input.

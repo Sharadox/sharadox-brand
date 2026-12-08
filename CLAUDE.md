@@ -175,6 +175,9 @@ showing the guides. All of these, PNGs included, are committed to git.
 
 Other files:
 
+- **Inkscape only opens and edits `inkscape.svg`** (user rule, 2026-12-08).
+  `index.svg` is for production (browsers, apps), so it keeps the CSS Color 4
+  `rgb(r g b)` form even though Inkscape cannot read it.
 - There are **no generated `index.txt` files** (user rule, 2026-12-08); the only
   one kept is the human's `sharadox/text/separator/index.txt` (`·`). The
   texts the generator writes are inputs in `source/generator/input/` (no

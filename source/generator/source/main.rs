@@ -106,7 +106,7 @@ fn main() {
 
 	// The text separator: the input's, or the middle dot by default.
 	let separator = std::fs::read_to_string(
-		generator.join("input/sharadox/text/separator/index.txt"),
+		generator.join("input/sharadox/text/separator/index/index.txt"),
 	)
 	.unwrap_or_else(|_| DEFAULT_SEPARATOR.to_string());
 	documents.extend(text.documents);
@@ -162,11 +162,18 @@ fn main() {
 		std::fs::write(folder.join("index.svg"), node::serialize(&index))
 			.expect("cannot write index.svg");
 	}
+	// No trailing newline: each file holds exactly its text. `separator`
+	// is the separator as used between words (with a space on each side);
+	// `separator/index` is the bare character.
 	let separator_folder = source.join("sharadox/text/separator");
-	std::fs::create_dir_all(&separator_folder)
+	std::fs::create_dir_all(separator_folder.join("index"))
 		.expect("cannot create the separator folder");
-	// No trailing newline: the file holds exactly the separator.
-	std::fs::write(separator_folder.join("index.txt"), &separator)
+	std::fs::write(
+		separator_folder.join("index.txt"),
+		format!(" {separator} "),
+	)
+	.expect("cannot write the separator");
+	std::fs::write(separator_folder.join("index/index.txt"), &separator)
 		.expect("cannot write the separator");
 	eprintln!("svg: {} folders", documents.len());
 

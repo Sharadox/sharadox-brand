@@ -184,7 +184,7 @@ Other files:
   `index.svg` is for production (browsers, apps), so it keeps the CSS Color 4
   `rgb(r g b)` form even though Inkscape cannot read it.
 - There are **no generated `index.txt` files** (user rule, 2026-12-08); the only
-  one is the generated text separator `sharadox/text/separator/index.txt`. The
+  ones are the generated text separator files in `sharadox/text/separator/`. The
   texts the generator writes are inputs in `source/generator/input/` (no
   trailing newline): `sharadox/name/index.txt`,
   `sharadox/description/<english|portuguese>/index.txt`.
@@ -294,10 +294,12 @@ Modules:
     - Description: `sharadox/description/<english|portuguese>/sans-serif/text/uppercase/<color theme>/middleground`:
       **only the `text` weight (400)**, only `uppercase`, only
       `middleground`, **no background compositions**.
-  - Text separator: `sharadox/text/separator/index.txt` (no trailing
-    newline), written by the generator from
-    `input/sharadox/text/separator/index.txt`, or the middle dot `·` when that
-    input does not exist (`DEFAULT_SEPARATOR` in `main.rs`).
+  - Text separator (no trailing newline):
+    - `sharadox/text/separator/index/index.txt` = the bare separator, from
+      `input/sharadox/text/separator/index/index.txt`, or the middle dot `·`
+      when that input does not exist (`DEFAULT_SEPARATOR` in `main.rs`);
+    - `sharadox/text/separator/index.txt` = the separator as used between
+      words, with a space on each side: `·`.
   - Characters are **made as needed**: every character a phrase writes, only
     in the variants that phrase uses (palette, casing), at
     `sharadox/<character>/<typeface>/<weight>/[<lowercase|uppercase>]/<color theme>/<palette>`.

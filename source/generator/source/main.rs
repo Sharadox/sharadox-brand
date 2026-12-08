@@ -41,13 +41,22 @@ fn main() {
 		"input/sharadox/icon/square/black/foreground/add/template/inkscape.svg",
 	));
 	let mut documents: Vec<Document> = Vec::new();
-	documents.extend(icon::generate(&["sharadox"], &icon_input, true));
-	documents.extend(icon::generate(&[], &icon_input, false));
-	documents.extend(background::generate(
-		icon_input.width,
-		icon_input.height,
-		&icon_input.named_view,
+	let background_input = input::read(&generator.join(
+		"input/sharadox/background/square/black/background/inkscape.svg",
 	));
+	documents.extend(icon::generate(
+		&["sharadox"],
+		&icon_input,
+		&background_input,
+		true,
+	));
+	documents.extend(icon::generate(
+		&[],
+		&icon_input,
+		&background_input,
+		false,
+	));
+	documents.extend(background::generate(&background_input));
 
 	for folder in GENERATED {
 		let folder = source.join(folder);

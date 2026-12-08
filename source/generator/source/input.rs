@@ -1,8 +1,8 @@
 //! Reads a hand-drawn input `inkscape.svg`: the artwork of its `index` layer
 //! and the guides of its `template` group, kept exactly as drawn.
 
-use crate::node::Node;
-use crate::theme::Palette;
+use crate::node::{Node, parse_style};
+use crate::theme::{ColorTheme, Palette};
 use std::path::Path;
 
 const INKSCAPE: &str = "http://www.inkscape.org/namespaces/inkscape";
@@ -15,6 +15,9 @@ pub struct Input {
 	/// colors as `{background}` and the grid colors as `{foreground}`, so
 	/// every color theme gets them.
 	pub named_view: Node,
+	/// The `index` layer style without `display`, with the `black` color
+	/// theme's colors turned into palette tokens.
+	pub index_style: Vec<(String, String)>,
 	/// The children of the `index` layer.
 	pub index: Vec<Node>,
 	/// The children of the `template` group.
@@ -54,6 +57,19 @@ pub fn read(path: &Path) -> Input {
 		width: view_box[2],
 		height: view_box[3],
 		named_view: tokenized(convert(named_view)),
+		index_style: parse_style(
+			group("index").attribute("style").unwrap_or_default(),
+		)
+		.into_iter()
+		.filter(|(property, _)| property != "display")
+		.map(|(property, value)| {
+			let value = Palette::ALL
+				.into_iter()
+				.find(|palette| ColorTheme::Black.hex(*palette) == value)
+				.map_or(value, |palette| palette.token());
+			(property, value)
+		})
+		.collect(),
 		index: elements(group("index")),
 		template: elements(group("template")),
 	}

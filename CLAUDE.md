@@ -221,21 +221,38 @@ Modules:
 | `production.rs` | `inkscape.svg` tree → `index.svg` tree                                 |
 | `export.rs`     | Prettier, Inkscape PNG export, ImageMagick favicon                     |
 | `icon.rs`       | the icon asset (Sharadox and generic)                                  |
-| `background.rs` | the background asset                                                   |
+| `background.rs` | the background asset, and fitting it to any canvas                     |
 
 ### Generated so far
 
 - **Icon**:
   - Input: `input/sharadox/icon/square/black/foreground/add/template/inkscape.svg`,
     a copy of the user's original, kept unchanged.
-  - Output: `sharadox/icon/square/<black|white|inherit>/foreground/`, plus each
-    one on `add/background/[<ratio>/]square/<same color theme>/background`, for
-    the padded, `1x1`, `16x9` and `9x16` canvases.
+  - Output: `sharadox/icon/square/<black|white|inherit>/foreground/`.
   - The artwork and the guide tree are copied from the input as drawn. Only
     the styling, transforms and viewBoxes change.
 - **Generic icon**: `icon/…`, the same tree with an empty `index` layer.
-- **Background**: `sharadox/background/[<ratio>/]square/<color theme>/background`.
-  The padded one is 64×64.
+- **Background**:
+  - Input: `input/sharadox/background/square/black/background/inkscape.svg`,
+    the padded background (64×64 = the 32×32 icon + 16 on every side).
+  - Output: `sharadox/background/[<ratio>/]square/<color theme>/background`.
+  - On another canvas (`background.rs`, `place`), every rect covering the
+    whole input (`background`, `border`) covers the whole canvas, and the
+    centered circle (`safe-area`) keeps its share of the side, on square
+    canvases only. Anything else in the input stops the generator with an
+    error, until a rule for it is added.
+- **Compositions** (`add/background/…`): each asset and the background are
+  generated **individually** from their own inputs; a composition is made by
+  **adding** them (`icon.rs`):
+  - the canvas is the background placed for the asset's size (padded, `1x1`,
+    `16x9`, `9x16`), in the same corner and color theme;
+  - `index`: the asset's layer style; the background's elements first, with
+    the background's own layer properties that differ moved onto them
+    (`fill: {background}`), then the asset, transformed;
+  - `template`: the asset's guides in a transformed group, then the
+    background's guides (`border` stays last).
+- Each input's `index` layer style is read from the input, with the `black`
+  colors turned back into palette tokens.
 - Not yet: the `rounded` and `circle` corner themes (the user will provide a
   base asset for them), other palettes on these assets, the generic
   background, name, letters, logotype, description, text.

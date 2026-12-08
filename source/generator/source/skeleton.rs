@@ -35,7 +35,7 @@ pub struct Layers {
 	pub width: f64,
 	pub height: f64,
 	/// `index` layer style, without `display`.
-	pub index_style: Vec<(&'static str, String)>,
+	pub index_style: Vec<(String, String)>,
 	pub index: Vec<Node>,
 	/// `template` group stroke width (`0.05` or `calc(0.05 * 33.75)`).
 	pub guide_stroke_width: String,
@@ -74,12 +74,9 @@ pub fn documents(
 		.collect()
 }
 
-fn hidden(
-	visible: bool,
-	mut properties: Vec<(&'static str, String)>,
-) -> String {
+fn hidden(visible: bool, mut properties: Vec<(String, String)>) -> String {
 	if !visible {
-		properties.insert(0, ("display", "none".to_string()));
+		properties.insert(0, ("display".to_string(), "none".to_string()));
 	}
 	style(&properties)
 }
@@ -101,9 +98,12 @@ pub fn document(layers: &Layers, variant: Variant) -> Node {
 			hidden(
 				variant != Variant::Index,
 				vec![
-					("fill", "none".to_string()),
-					("stroke", GUIDE.to_string()),
-					("stroke-width", layers.guide_stroke_width.clone()),
+					("fill".to_string(), "none".to_string()),
+					("stroke".to_string(), GUIDE.to_string()),
+					(
+						"stroke-width".to_string(),
+						layers.guide_stroke_width.clone(),
+					),
 				],
 			),
 		)
@@ -128,32 +128,4 @@ pub fn document(layers: &Layers, variant: Variant) -> Node {
 		.child(layers.named_view.clone())
 		.child(index)
 		.child(template)
-}
-
-/// `<rect x y width height rx ry …>` with every geometry attribute written.
-pub fn rectangle(width: f64, height: f64) -> Node {
-	Node::new("rect")
-		.attribute("x", "0")
-		.attribute("y", "0")
-		.attribute("width", number(width))
-		.attribute("height", number(height))
-		.attribute("rx", "0")
-		.attribute("ry", "0")
-}
-
-/// The canvas guides that close every template: the safe-area circle (square
-/// canvases only, radius 3/8 of the side) and the border, always last.
-pub fn canvas_guides(width: f64, height: f64) -> Vec<Node> {
-	let mut guides = Vec::new();
-	if width == height {
-		guides.push(
-			Node::new("circle")
-				.attribute("cx", number(width / 2.0))
-				.attribute("cy", number(height / 2.0))
-				.attribute("r", number(width * 3.0 / 8.0))
-				.attribute("inkscape:label", "safe-area"),
-		);
-	}
-	guides.push(rectangle(width, height).attribute("inkscape:label", "border"));
-	guides
 }

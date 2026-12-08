@@ -33,15 +33,18 @@ impl ColorTheme {
 			(ColorTheme::Black | ColorTheme::Inherit, Palette::Background) => {
 				"#000000"
 			}
-			(ColorTheme::Black | ColorTheme::Inherit, Palette::Foreground) => {
-				"#ffffff"
-			}
+			(
+				ColorTheme::Black | ColorTheme::Inherit,
+				Palette::Foreground | Palette::Brand,
+			) => "#ffffff",
 			(
 				ColorTheme::Black | ColorTheme::Inherit,
 				Palette::Middleground,
 			) => "#a1a1a1",
 			(ColorTheme::White, Palette::Background) => "#ffffff",
-			(ColorTheme::White, Palette::Foreground) => "#000000",
+			(ColorTheme::White, Palette::Foreground | Palette::Brand) => {
+				"#000000"
+			}
 			(ColorTheme::White, Palette::Middleground) => "#5e5e5e",
 		}
 	}
@@ -51,13 +54,16 @@ impl ColorTheme {
 pub enum Palette {
 	Background,
 	Foreground,
+	/// The brand color: Sharadox's is the same as `foreground`.
+	Brand,
 	Middleground,
 }
 
 impl Palette {
-	pub const ALL: [Palette; 3] = [
+	pub const ALL: [Palette; 4] = [
 		Palette::Background,
 		Palette::Foreground,
+		Palette::Brand,
 		Palette::Middleground,
 	];
 
@@ -65,6 +71,7 @@ impl Palette {
 		match self {
 			Palette::Background => "background",
 			Palette::Foreground => "foreground",
+			Palette::Brand => "brand",
 			Palette::Middleground => "middleground",
 		}
 	}

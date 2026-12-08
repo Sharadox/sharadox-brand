@@ -1,0 +1,399 @@
+<svg
+	xmlns="http://www.w3.org/2000/svg"
+	viewBox="0 0 1080 1080"
+	xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+	xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+>
+	<sodipodi:namedview
+		guidecolor="#00ffff"
+		guideopacity="1"
+		guidehicolor="#00ffff"
+		guidehiopacity="1"
+		showgrid="true"
+		pagecolor="#ffffff"
+		bordercolor="#00ffff"
+		borderopacity="1"
+		borderlayer="true"
+		showborder="true"
+		inkscape:document-units="px"
+		inkscape:deskcolor="#ffffff"
+		inkscape:pagecheckerboard="0"
+		inkscape:pageopacity="0"
+		inkscape:showpageshadow="0"
+		inkscape:export-bgcolor="#00000000"
+		inkscape:current-layer="index"
+	>
+		<inkscape:grid
+			units="px"
+			originx="0"
+			originy="0"
+			spacingx="1"
+			spacingy="1"
+			color="#000000"
+			opacity="0.15"
+			empspacing="8"
+			empcolor="#000000"
+			empopacity="0.3"
+			enabled="true"
+			visible="true"
+		/>
+	</sodipodi:namedview>
+	<g
+		style="
+			display: none;
+			font-family: Geist;
+			font-weight: 600;
+			font-size: 22px;
+			fill: #5e5e5e;
+			stroke: none;
+			stroke-width: 0;
+		"
+		inkscape:groupmode="layer"
+		inkscape:label="index"
+		inkscape:highlight-color="#000000"
+	>
+		<rect
+			x="0"
+			y="0"
+			width="1080"
+			height="1080"
+			rx="16.875"
+			ry="16.875"
+			style="fill: #ffffff"
+			inkscape:label="background"
+		/>
+		<g
+			transform="translate(270 521.369673969294) scale(1.164395376919)"
+			inkscape:label="description"
+		>
+			<g style="display: none" inkscape:label="description">
+				<g transform="translate(450.802 0)" inkscape:label="D">
+					<path
+						d="M 0 24 L 5.324 24 C 10.23 24 12.958 21.206 12.958 16.212 C 12.958 11.196 10.164 8.38 5.192 8.38 L 0 8.38 Z M 2.86 21.514 L 2.86 10.866 L 5.192 10.866 C 8.448 10.866 10.01 12.604 10.01 16.212 C 10.01 19.776 8.448 21.514 5.192 21.514 Z"
+						style="display: none"
+						inkscape:label="D"
+					/>
+					<text x="-1.76" y="24" inkscape:label="D">D</text>
+				</g>
+				<g transform="translate(438.746 0)" inkscape:label="L">
+					<path
+						d="M 0 24 L 10.274 24 L 10.274 21.514 L 2.86 21.514 L 2.86 8.38 L 0 8.38 Z"
+						style="display: none"
+						inkscape:label="L"
+					/>
+					<text x="-1.76" y="24" inkscape:label="L">L</text>
+				</g>
+				<g transform="translate(423.874 0)" inkscape:label="R">
+					<path
+						d="M 0 24 L 2.86 24 L 2.86 18.104 L 6.6 18.104 C 8.228 18.104 8.866 18.654 8.954 19.908 L 9.284 24 L 12.188 24 L 11.792 19.49 C 11.66 17.884 10.824 17.004 9.35 16.784 C 10.89 16.322 12.056 14.936 12.056 13.066 C 12.056 10.206 9.9 8.38 6.534 8.38 L 0 8.38 Z M 2.86 15.596 L 2.86 10.866 L 6.226 10.866 C 8.074 10.866 9.108 11.702 9.108 13.242 C 9.108 14.76 8.074 15.596 6.358 15.596 Z"
+						style="display: none"
+						inkscape:label="R"
+					/>
+					<text x="-1.76" y="24" inkscape:label="R">R</text>
+				</g>
+				<g transform="translate(406.076 0)" inkscape:label="O">
+					<path
+						d="M 7.436 24.352 C 12.1 24.352 14.894 21.25 14.894 16.212 C 14.894 11.174 12.1 8.028 7.436 8.028 C 2.794 8.028 0 11.174 0 16.212 C 0 21.25 2.794 24.352 7.436 24.352 Z M 7.436 21.866 C 4.642 21.866 2.948 19.776 2.948 16.212 C 2.948 12.648 4.642 10.514 7.436 10.514 C 10.274 10.514 11.946 12.648 11.946 16.212 C 11.946 19.776 10.274 21.866 7.436 21.866 Z"
+						style="display: none"
+						inkscape:label="O"
+					/>
+					<text x="-0.946" y="24" inkscape:label="O">O</text>
+				</g>
+				<g transform="translate(385.066 0)" inkscape:label="W">
+					<path
+						d="M 4.18 24 L 7.37 24 L 10.098 13.308 L 12.826 24 L 15.994 24 L 20.174 8.38 L 17.138 8.38 L 14.3 20.04 L 11.418 8.38 L 8.756 8.38 L 5.874 20.04 L 3.014 8.38 L 0 8.38 Z"
+						style="display: none"
+						inkscape:label="W"
+					/>
+					<text x="-0.814" y="24" inkscape:label="W">W</text>
+				</g>
+				<g transform="translate(367.29 0)" inkscape:label="E">
+					<path
+						d="M 0 24 L 10.692 24 L 10.692 21.514 L 2.86 21.514 L 2.86 17.4 L 10.252 17.4 L 10.252 14.936 L 2.86 14.936 L 2.86 10.866 L 10.516 10.866 L 10.516 8.38 L 0 8.38 Z"
+						style="display: none"
+						inkscape:label="E"
+					/>
+					<text x="-1.76" y="24" inkscape:label="E">E</text>
+				</g>
+				<g transform="translate(351.824 0)" inkscape:label="H">
+					<path
+						d="M 0 24 L 2.86 24 L 2.86 17.378 L 9.438 17.378 L 9.438 24 L 12.298 24 L 12.298 8.38 L 9.438 8.38 L 9.438 14.892 L 2.86 14.892 L 2.86 8.38 L 0 8.38 Z"
+						style="display: none"
+						inkscape:label="H"
+					/>
+					<text x="-1.76" y="24" inkscape:label="H">H</text>
+				</g>
+				<g transform="translate(337.942 0)" inkscape:label="T">
+					<path
+						d="M 4.752 24 L 7.612 24 L 7.612 10.866 L 12.342 10.866 L 12.342 8.38 L 0 8.38 L 0 10.866 L 4.752 10.866 Z"
+						style="display: none"
+						inkscape:label="T"
+					/>
+					<text x="-0.242" y="24" inkscape:label="T">T</text>
+				</g>
+				<g transform="translate(318.868 0)" inkscape:label="Y">
+					<path
+						d="M 5.456 24 L 8.338 24 L 8.338 17.84 L 13.794 8.38 L 10.582 8.38 L 6.908 15.024 L 3.212 8.38 L 0 8.38 L 5.456 17.84 Z"
+						style="display: none"
+						inkscape:label="Y"
+					/>
+					<text x="0.154" y="24" inkscape:label="Y">Y</text>
+				</g>
+				<g transform="translate(307.934 0)" inkscape:label="F">
+					<path
+						d="M 0 24 L 2.86 24 L 2.86 17.598 L 10.054 17.598 L 10.054 15.134 L 2.86 15.134 L 2.86 10.866 L 10.45 10.866 L 10.45 8.38 L 0 8.38 Z"
+						style="display: none"
+						inkscape:label="F"
+					/>
+					<text x="-1.76" y="24" inkscape:label="F">F</text>
+				</g>
+				<g transform="translate(301.906 0)" inkscape:label="I">
+					<path
+						d="M 0 24 L 2.86 24 L 2.86 8.38 L 0 8.38 Z"
+						style="display: none"
+						inkscape:label="I"
+					/>
+					<text x="-1.76" y="24" inkscape:label="I">I</text>
+				</g>
+				<g transform="translate(289.85 0)" inkscape:label="L">
+					<path
+						d="M 0 24 L 10.274 24 L 10.274 21.514 L 2.86 21.514 L 2.86 8.38 L 0 8.38 Z"
+						style="display: none"
+						inkscape:label="L"
+					/>
+					<text x="-1.76" y="24" inkscape:label="L">L</text>
+				</g>
+				<g transform="translate(275.242 0)" inkscape:label="P">
+					<path
+						d="M 0 24 L 2.86 24 L 2.86 18.368 L 6.05 18.368 C 9.702 18.368 11.88 16.476 11.88 13.352 C 11.88 10.25 9.702 8.38 6.05 8.38 L 0 8.38 Z M 2.86 15.882 L 2.86 10.866 L 5.918 10.866 C 7.876 10.866 8.932 11.724 8.932 13.352 C 8.932 15.024 7.854 15.882 5.918 15.882 Z"
+						style="display: none"
+						inkscape:label="P"
+					/>
+					<text x="-1.76" y="24" inkscape:label="P">P</text>
+				</g>
+				<g transform="translate(255.75 0)" inkscape:label="M">
+					<path
+						d="M 0 24 L 2.86 24 L 2.86 13.22 L 6.798 23.978 L 9.526 23.978 L 13.464 13.22 L 13.464 24 L 16.324 24 L 16.324 8.38 L 12.474 8.38 L 8.162 20.48 L 3.85 8.38 L 0 8.38 Z"
+						style="display: none"
+						inkscape:label="M"
+					/>
+					<text x="-1.76" y="24" inkscape:label="M">M</text>
+				</g>
+				<g transform="translate(249.722 0)" inkscape:label="I">
+					<path
+						d="M 0 24 L 2.86 24 L 2.86 8.38 L 0 8.38 Z"
+						style="display: none"
+						inkscape:label="I"
+					/>
+					<text x="-1.76" y="24" inkscape:label="I">I</text>
+				</g>
+				<g transform="translate(234.234 0)" inkscape:label="S">
+					<path
+						d="M 6.49 24.352 C 10.032 24.352 12.364 22.57 12.364 19.71 C 12.364 17.378 10.956 15.838 6.754 14.936 C 3.96 14.298 3.234 13.814 3.234 12.538 C 3.234 11.328 4.246 10.492 5.896 10.492 C 7.876 10.492 8.998 11.658 9.196 13.352 L 12.078 13.22 C 11.726 10.206 9.68 8.028 5.94 8.028 C 2.442 8.028 0.308 9.92 0.308 12.648 C 0.308 15.2 1.76 16.3 5.632 17.18 C 8.822 17.928 9.438 18.654 9.438 19.864 C 9.438 21.206 8.382 21.888 6.534 21.888 C 4.378 21.888 3.168 20.766 2.904 18.742 L 0 18.918 C 0.242 22.174 2.618 24.352 6.49 24.352 Z"
+						style="display: none"
+						inkscape:label="S"
+					/>
+					<text x="-1.166" y="24" inkscape:label="S">S</text>
+				</g>
+				<g transform="translate(215.27 0)" inkscape:label="T">
+					<path
+						d="M 4.752 24 L 7.612 24 L 7.612 10.866 L 12.342 10.866 L 12.342 8.38 L 0 8.38 L 0 10.866 L 4.752 10.866 Z"
+						style="display: none"
+						inkscape:label="T"
+					/>
+					<text x="-0.242" y="24" inkscape:label="T">T</text>
+				</g>
+				<g transform="translate(201.96 0)" inkscape:label="A">
+					<path
+						d="M 0 24 L 2.992 24 L 4.29 20.304 L 10.472 20.304 L 11.77 24 L 14.762 24 L 9.13 8.38 L 5.632 8.38 Z M 5.126 17.862 L 7.392 11.262 L 9.636 17.862 Z"
+						style="display: none"
+						inkscape:label="A"
+					/>
+					<text x="-0.418" y="24" inkscape:label="A">A</text>
+				</g>
+				<g transform="translate(187.704 0)" inkscape:label="H">
+					<path
+						d="M 0 24 L 2.86 24 L 2.86 17.378 L 9.438 17.378 L 9.438 24 L 12.298 24 L 12.298 8.38 L 9.438 8.38 L 9.438 14.892 L 2.86 14.892 L 2.86 8.38 L 0 8.38 Z"
+						style="display: none"
+						inkscape:label="H"
+					/>
+					<text x="-1.76" y="24" inkscape:label="H">H</text>
+				</g>
+				<g transform="translate(173.822 0)" inkscape:label="T">
+					<path
+						d="M 4.752 24 L 7.612 24 L 7.612 10.866 L 12.342 10.866 L 12.342 8.38 L 0 8.38 L 0 10.866 L 4.752 10.866 Z"
+						style="display: none"
+						inkscape:label="T"
+					/>
+					<text x="-0.242" y="24" inkscape:label="T">T</text>
+				</g>
+				<g transform="translate(154.858 0)" inkscape:label="S">
+					<path
+						d="M 6.49 24.352 C 10.032 24.352 12.364 22.57 12.364 19.71 C 12.364 17.378 10.956 15.838 6.754 14.936 C 3.96 14.298 3.234 13.814 3.234 12.538 C 3.234 11.328 4.246 10.492 5.896 10.492 C 7.876 10.492 8.998 11.658 9.196 13.352 L 12.078 13.22 C 11.726 10.206 9.68 8.028 5.94 8.028 C 2.442 8.028 0.308 9.92 0.308 12.648 C 0.308 15.2 1.76 16.3 5.632 17.18 C 8.822 17.928 9.438 18.654 9.438 19.864 C 9.438 21.206 8.382 21.888 6.534 21.888 C 4.378 21.888 3.168 20.766 2.904 18.742 L 0 18.918 C 0.242 22.174 2.618 24.352 6.49 24.352 Z"
+						style="display: none"
+						inkscape:label="S"
+					/>
+					<text x="-1.166" y="24" inkscape:label="S">S</text>
+				</g>
+				<g transform="translate(141.922 0)" inkscape:label="E">
+					<path
+						d="M 0 24 L 10.692 24 L 10.692 21.514 L 2.86 21.514 L 2.86 17.4 L 10.252 17.4 L 10.252 14.936 L 2.86 14.936 L 2.86 10.866 L 10.516 10.866 L 10.516 8.38 L 0 8.38 Z"
+						style="display: none"
+						inkscape:label="E"
+					/>
+					<text x="-1.76" y="24" inkscape:label="E">E</text>
+				</g>
+				<g transform="translate(135.894 0)" inkscape:label="I">
+					<path
+						d="M 0 24 L 2.86 24 L 2.86 8.38 L 0 8.38 Z"
+						style="display: none"
+						inkscape:label="I"
+					/>
+					<text x="-1.76" y="24" inkscape:label="I">I</text>
+				</g>
+				<g transform="translate(119.108 0)" inkscape:label="G">
+					<path
+						d="M 7.128 24.352 C 9.328 24.352 11.198 23.274 11.99 21.646 L 12.122 24 L 13.97 24 L 13.97 15.948 L 7.326 15.948 L 7.326 18.17 L 11.176 18.17 C 11.066 20.26 9.636 21.866 7.326 21.866 C 4.312 21.866 2.948 19.468 2.948 16.212 C 2.948 13.044 4.312 10.514 7.304 10.514 C 9.548 10.514 10.604 11.724 10.934 13.55 L 13.926 13.396 C 13.266 10.206 11.242 8.028 7.282 8.028 C 2.706 8.028 0 11.526 0 16.212 C 0 20.986 2.662 24.352 7.128 24.352 Z"
+						style="display: none"
+						inkscape:label="G"
+					/>
+					<text x="-0.946" y="24" inkscape:label="G">G</text>
+				</g>
+				<g transform="translate(102.322 0)" inkscape:label="O">
+					<path
+						d="M 7.436 24.352 C 12.1 24.352 14.894 21.25 14.894 16.212 C 14.894 11.174 12.1 8.028 7.436 8.028 C 2.794 8.028 0 11.174 0 16.212 C 0 21.25 2.794 24.352 7.436 24.352 Z M 7.436 21.866 C 4.642 21.866 2.948 19.776 2.948 16.212 C 2.948 12.648 4.642 10.514 7.436 10.514 C 10.274 10.514 11.946 12.648 11.946 16.212 C 11.946 19.776 10.274 21.866 7.436 21.866 Z"
+						style="display: none"
+						inkscape:label="O"
+					/>
+					<text x="-0.946" y="24" inkscape:label="O">O</text>
+				</g>
+				<g transform="translate(91.256 0)" inkscape:label="L">
+					<path
+						d="M 0 24 L 10.274 24 L 10.274 21.514 L 2.86 21.514 L 2.86 8.38 L 0 8.38 Z"
+						style="display: none"
+						inkscape:label="L"
+					/>
+					<text x="-1.76" y="24" inkscape:label="L">L</text>
+				</g>
+				<g transform="translate(73.942 0)" inkscape:label="O">
+					<path
+						d="M 7.436 24.352 C 12.1 24.352 14.894 21.25 14.894 16.212 C 14.894 11.174 12.1 8.028 7.436 8.028 C 2.794 8.028 0 11.174 0 16.212 C 0 21.25 2.794 24.352 7.436 24.352 Z M 7.436 21.866 C 4.642 21.866 2.948 19.776 2.948 16.212 C 2.948 12.648 4.642 10.514 7.436 10.514 C 10.274 10.514 11.946 12.648 11.946 16.212 C 11.946 19.776 10.274 21.866 7.436 21.866 Z"
+						style="display: none"
+						inkscape:label="O"
+					/>
+					<text x="-0.946" y="24" inkscape:label="O">O</text>
+				</g>
+				<g transform="translate(58.652 0)" inkscape:label="N">
+					<path
+						d="M 0 24 L 2.86 24 L 2.86 12.582 L 9.504 24 L 12.936 24 L 12.936 8.38 L 10.076 8.38 L 10.076 20.128 L 3.344 8.38 L 0 8.38 Z"
+						style="display: none"
+						inkscape:label="N"
+					/>
+					<text x="-1.76" y="24" inkscape:label="N">N</text>
+				</g>
+				<g transform="translate(43.186 0)" inkscape:label="H">
+					<path
+						d="M 0 24 L 2.86 24 L 2.86 17.378 L 9.438 17.378 L 9.438 24 L 12.298 24 L 12.298 8.38 L 9.438 8.38 L 9.438 14.892 L 2.86 14.892 L 2.86 8.38 L 0 8.38 Z"
+						style="display: none"
+						inkscape:label="H"
+					/>
+					<text x="-1.76" y="24" inkscape:label="H">H</text>
+				</g>
+				<g transform="translate(26.598 0)" inkscape:label="C">
+					<path
+						d="M 7.238 24.352 C 11.176 24.352 13.53 22.108 14.146 18.434 L 11.154 18.28 C 10.802 20.524 9.57 21.866 7.238 21.866 C 4.642 21.866 2.948 19.732 2.948 16.212 C 2.948 12.736 4.598 10.514 7.26 10.514 C 9.416 10.514 10.67 11.768 11.066 13.814 L 14.058 13.66 C 13.376 10.118 11.242 8.028 7.26 8.028 C 2.882 8.028 0 11.196 0 16.212 C 0 21.316 2.97 24.352 7.238 24.352 Z"
+						style="display: none"
+						inkscape:label="C"
+					/>
+					<text x="-0.946" y="24" inkscape:label="C">C</text>
+				</g>
+				<g transform="translate(13.882 0)" inkscape:label="E">
+					<path
+						d="M 0 24 L 10.692 24 L 10.692 21.514 L 2.86 21.514 L 2.86 17.4 L 10.252 17.4 L 10.252 14.936 L 2.86 14.936 L 2.86 10.866 L 10.516 10.866 L 10.516 8.38 L 0 8.38 Z"
+						style="display: none"
+						inkscape:label="E"
+					/>
+					<text x="-1.76" y="24" inkscape:label="E">E</text>
+				</g>
+				<g inkscape:label="T">
+					<path
+						d="M 4.752 24 L 7.612 24 L 7.612 10.866 L 12.342 10.866 L 12.342 8.38 L 0 8.38 L 0 10.866 L 4.752 10.866 Z"
+						style="display: none"
+						inkscape:label="T"
+					/>
+					<text x="-0.242" y="24" inkscape:label="T">T</text>
+				</g>
+			</g>
+			<text x="-0.242" y="24" inkscape:label="description">
+				TECHNOLOGIES THAT SIMPLIFY THE WORLD
+			</text>
+		</g>
+	</g>
+	<g
+		style="fill: none; stroke: #00ffff; stroke-width: calc(0.05 * 33.75)"
+		inkscape:label="template"
+		inkscape:highlight-color="#00ffff"
+		sodipodi:insensitive="true"
+	>
+		<g
+			transform="translate(270 521.369673969294) scale(1.164395376919)"
+			style="stroke-width: 0.05"
+			inkscape:label="description"
+		>
+			<g inkscape:label="line">
+				<g inkscape:label="horizontal-down">
+					<line
+						x1="0"
+						y1="24"
+						x2="463.76"
+						y2="24"
+						style="display: none"
+						inkscape:label="index"
+					/>
+					<path d="M 0 24 L 463.76 24" inkscape:label="index" />
+				</g>
+				<g inkscape:label="horizontal-center">
+					<line
+						x1="0"
+						y1="16"
+						x2="463.76"
+						y2="16"
+						style="display: none"
+						inkscape:label="index"
+					/>
+					<path d="M 0 16 L 463.76 16" inkscape:label="index" />
+				</g>
+				<g inkscape:label="horizontal-up">
+					<line
+						x1="0"
+						y1="8"
+						x2="463.76"
+						y2="8"
+						style="display: none"
+						inkscape:label="index"
+					/>
+					<path d="M 0 8 L 463.76 8" inkscape:label="index" />
+				</g>
+			</g>
+			<rect
+				x="0"
+				y="0"
+				width="463.76"
+				height="32"
+				rx="0"
+				ry="0"
+				inkscape:label="border"
+			/>
+		</g>
+		<circle cx="540" cy="540" r="405" inkscape:label="safe-area" />
+		<rect
+			x="0"
+			y="0"
+			width="1080"
+			height="1080"
+			rx="0"
+			ry="0"
+			inkscape:label="border"
+		/>
+	</g>
+</svg>

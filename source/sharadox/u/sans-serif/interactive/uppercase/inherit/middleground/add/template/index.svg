@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12.144 32">
+	<style>
+		:root > path {
+			fill: rgb(94 94 94);
+		}
+
+		@media (prefers-color-scheme: dark) {
+			:root > path {
+				fill: rgb(161 161 161);
+			}
+		}
+	</style>
+	<path
+		d="M 6.072 24.352 C 9.79 24.352 12.144 22.086 12.144 18.478 L 12.144 8.38 L 9.768 8.38 L 9.768 18.478 C 9.768 20.854 8.426 22.174 6.072 22.174 C 3.718 22.174 2.376 20.854 2.376 18.478 L 2.376 8.38 L 0 8.38 L 0 18.478 C 0 22.086 2.332 24.352 6.072 24.352 Z"
+		stroke="none"
+		stroke-width="0"
+	/>
+	<g fill="none" stroke="rgb(0 255 255)" stroke-width="0.05">
+		<g>
+			<line x1="0" y1="24" x2="12.144" y2="24" />
+			<line x1="0" y1="16" x2="12.144" y2="16" />
+			<line x1="0" y1="8" x2="12.144" y2="8" />
+		</g>
+		<rect x="0" y="0" width="12.144" height="32" rx="0" ry="0" />
+	</g>
+</svg>

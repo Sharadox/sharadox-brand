@@ -15,7 +15,7 @@ use crate::compose::compose;
 use crate::corner::CornerTheme;
 use crate::input::Input;
 use crate::skeleton::{Document, Layers, documents};
-use crate::theme::{ColorTheme, Palette};
+use crate::theme::{ColorTheme, Palette, repaint};
 
 /// `icon` is the icon input and `background` the background input; see
 /// `compose.rs` for how they are added together.
@@ -32,17 +32,21 @@ pub fn generate(
 		cornered.index = corner.artwork(&icon.index);
 		cornered.template = corner.guides(&icon.template);
 		let icon = &cornered;
-		for theme in ColorTheme::ALL {
+		// The Sharadox icon is drawn in `brand`; the generic icon has every
+		// combination: every palette, on every background corner theme.
+		let palettes = if drawn {
+			vec![Palette::Brand]
+		} else {
+			Palette::ALL.to_vec()
+		};
+		for (theme, palette) in ColorTheme::ALL.into_iter().flat_map(|theme| {
+			palettes.iter().map(move |&palette| (theme, palette))
+		}) {
 			let mut folder: Vec<String> =
 				prefix.iter().map(|part| part.to_string()).collect();
 			folder.extend(
-				[
-					"icon",
-					corner.folder(),
-					theme.folder(),
-					Palette::Brand.folder(),
-				]
-				.map(String::from),
+				["icon", corner.folder(), theme.folder(), palette.folder()]
+					.map(String::from),
 			);
 
 			// The icon alone: the input exactly as drawn.
@@ -50,7 +54,7 @@ pub fn generate(
 				named_view: icon.named_view.clone(),
 				width: icon.width,
 				height: icon.height,
-				index_style: icon.index_style.clone(),
+				index_style: repaint(&icon.index_style, palette),
 				index: if drawn {
 					icon.index.clone()
 				} else {
@@ -66,7 +70,8 @@ pub fn generate(
 			for (background_corner, canvas) in CornerTheme::ALL
 				.into_iter()
 				.filter(|&background_corner| {
-					background_corner == CornerTheme::Square
+					!drawn
+						|| background_corner == CornerTheme::Square
 						|| background_corner == corner
 				})
 				.flat_map(|corner| Canvas::ALL.map(|canvas| (corner, canvas)))

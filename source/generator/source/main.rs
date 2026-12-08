@@ -20,6 +20,7 @@ mod text;
 mod theme;
 
 use export::{Image, Job};
+use font::Casing;
 use skeleton::Document;
 use std::path::PathBuf;
 use theme::{ColorTheme, Palette};
@@ -78,21 +79,51 @@ fn main() {
 		true,
 	));
 	documents.extend(background::generate(&[], &background_input, false));
-	let name = std::fs::read_to_string(
-		generator.join("input/sharadox/name/index.txt"),
-	)
-	.expect("cannot read the name");
-	let text = text::generate(&name, &background_input);
+	let read = |path: &str| {
+		std::fs::read_to_string(generator.join(path))
+			.unwrap_or_else(|error| panic!("cannot read {path}: {error}"))
+	};
+	let mut phrases = vec![text::Phrase {
+		folder: vec!["sharadox".to_string(), "name".to_string()],
+		label: "name",
+		value: read("input/sharadox/name/index.txt"),
+		casings: Casing::ALL.to_vec(),
+		palette: Palette::Brand,
+	}];
+	for language in ["english", "portuguese"] {
+		phrases.push(text::Phrase {
+			folder: ["sharadox", "description", language]
+				.map(String::from)
+				.to_vec(),
+			label: "description",
+			value: read(&format!(
+				"input/sharadox/description/{language}/index.txt"
+			)),
+			casings: vec![Casing::Uppercase],
+			palette: Palette::Middleground,
+		});
+	}
+	let text = text::generate(&phrases, &background_input);
 	documents.extend(text.documents);
 	let mut generated: Vec<String> =
 		GENERATED.iter().map(|folder| folder.to_string()).collect();
 	generated.extend(text.folders);
 
+	// The old generated folders move to a cache instead of being deleted:
+	// images whose `inkscape.svg` did not change are reused, not exported
+	// again (the output is deterministic).
+	let cache = generator.join("target/image-cache");
+	if cache.exists() {
+		std::fs::remove_dir_all(&cache).expect("cannot clean the image cache");
+	}
 	for folder in &generated {
-		let folder = source.join(folder);
-		if folder.exists() {
-			std::fs::remove_dir_all(&folder)
-				.expect("cannot clean a generated folder");
+		let from = source.join(folder);
+		if from.exists() {
+			let to = cache.join(folder);
+			std::fs::create_dir_all(to.parent().unwrap())
+				.expect("cannot create the image cache");
+			std::fs::rename(&from, &to)
+				.expect("cannot move a generated folder to the cache");
 		}
 	}
 
@@ -113,15 +144,6 @@ fn main() {
 		std::fs::write(folder.join("index.svg"), node::serialize(&index))
 			.expect("cannot write index.svg");
 	}
-	for file in &text.files {
-		let folder = file
-			.folder
-			.iter()
-			.fold(source.clone(), |path, part| path.join(part));
-		// No trailing newline: the file holds exactly the value.
-		std::fs::write(folder.join("index.txt"), &file.value)
-			.expect("cannot write index.txt");
-	}
 	eprintln!("svg: {} folders", documents.len());
 
 	export::prettier(
@@ -132,6 +154,33 @@ fn main() {
 			.collect::<Vec<_>>(),
 	);
 	eprintln!("prettier: done");
+
+	// Reuse every cached image whose `inkscape.svg` is unchanged.
+	let mut reused = 0;
+	jobs.retain(|job| {
+		let relative = job.folder.strip_prefix(&source).unwrap();
+		let cached = cache.join(relative);
+		let same = std::fs::read(cached.join("inkscape.svg")).ok()
+			== std::fs::read(job.folder.join("inkscape.svg")).ok();
+		let mut files: Vec<String> =
+			job.images.iter().map(export::Image::name).collect();
+		if job.favicon {
+			files.push("favicon.ico".to_string());
+		}
+		if !same || !files.iter().all(|file| cached.join(file).exists()) {
+			return true;
+		}
+		for file in &files {
+			std::fs::rename(cached.join(file), job.folder.join(file))
+				.expect("cannot reuse a cached image");
+		}
+		reused += 1;
+		false
+	});
+	if cache.exists() {
+		std::fs::remove_dir_all(&cache).expect("cannot clean the image cache");
+	}
+	eprintln!("images: {reused} folders reused, {} to export", jobs.len());
 
 	if with_images {
 		export::images(jobs);

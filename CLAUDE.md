@@ -175,16 +175,10 @@ showing the guides. All of these, PNGs included, are committed to git.
 
 Other files:
 
-- `index.txt` holds a plain-text fact and has **no trailing newline**:
-  - `old/sharadox/name/index.txt` = `Sharadox`
-  - `old/sharadox/description/english/{title,sentence,subtitle}/index.txt`
-  - `old/sharadox/description/portuguese/index.txt`
-  - `old/sharadox/text/separator/index.txt` = `·`
-- Every file is named `index.<extension>`, except `inkscape.svg` (the source),
-  the extra PNG sizes named by their pixel size (`16x16.png`, `32x32.png`,
-  `48x48.png`, `180x180.png`, `192x192.png`, `512x512.png`) and
-  `favicon.ico`. The main PNG is `index.png`.
-- SVG files **end with a newline**, as Prettier writes them.
+- There are **no `index.txt` files** in the output (user rule, 2026-12-08). The
+  texts the generator writes are inputs in `source/generator/input/` (no
+  trailing newline): `sharadox/name/index.txt`,
+  `sharadox/description/<english|portuguese>/index.txt`.
 
 ## Generator
 
@@ -198,9 +192,11 @@ cargo run --release --manifest-path source/generator/Cargo.toml              # e
 cargo run --release --manifest-path source/generator/Cargo.toml -- --no-image # SVGs only, fast
 ```
 
-A `--no-image` run leaves the generated folders **without** PNGs and
-favicons, because generated folders are rebuilt from scratch. Always finish
-with a full run before committing.
+A run moves the old generated folders to `source/generator/target/image-cache`
+and reuses every PNG/favicon whose `inkscape.svg` is byte-identical, so only
+new or changed assets are exported. A `--no-image` run leaves the generated
+folders **without** PNGs (and empties the cache); restore unchanged ones with
+`git checkout` before the next full run, or do a full run before committing.
 
 What a run does:
 
@@ -230,7 +226,7 @@ Modules:
 | `canvas.rs`     | padded/ratio canvases, placement math, guide stroke width              |
 | `compose.rs`    | adding an asset to a background (`add/background/…`)                   |
 | `font.rs`       | typeface themes, weights, casings; shaping, outlines, ink extents      |
-| `text.rs`       | characters, the name and the generic `text`; `index.txt` files         |
+| `text.rs`       | phrases (name, descriptions), their characters and the generic `text`  |
 | `corner.rs`     | corner themes: rounding artwork corners and guide shapes               |
 | `skeleton.rs`   | the fixed `inkscape.svg` skeleton, variants, rectangles, canvas guides |
 | `input.rs`      | reads a hand-drawn input (its `index` artwork and `template` guides)   |
@@ -247,9 +243,11 @@ Modules:
   - Output: `sharadox/icon/square/<black|white|inherit>/brand/`.
   - The artwork and the guide tree are copied from the input as drawn. Only
     the styling, transforms and viewBoxes change.
-- **Generic icon**: `icon/…`, the same tree with an empty `index` layer.
+- **Generic icon**: `icon/…`, the same tree with an empty `index` layer, in
+  **every combination** (user rule: generics have all combinations): every
+  palette, and on every background corner theme.
 - **Generic background**: `background/…`, the same tree with an empty `index`
-  layer. Its `black` files matched the human's manual ones before those were
+  layer, in every palette. Its `black` files matched the human's manual ones before those were
   deleted from `source/old`.
 - **Background**:
   - Input: `input/sharadox/background/square/black/background/inkscape.svg`,
@@ -277,26 +275,26 @@ Modules:
   theme's background; see
   [Base unit and line thickness](#base-unit-and-line-thickness).
 - **Text** (`text.rs`, `font.rs`):
-  - Input: `input/sharadox/name/index.txt` (`Sharadox`) and the Geist fonts
+  - Input: `input/sharadox/name/index.txt` (`Sharadox`),
+    `input/sharadox/description/<language>/index.txt` and the Geist fonts
     installed in `/usr/share/fonts/OTF` (`FONTS` overrides it):
     `Geist[Mono]-<Regular|Medium|SemiBold>.otf` = weights 400/500/600.
-  - Characters are **made as needed** (user rule): every character an asset
-    writes, only in the variants that asset uses. Today that is the name: all
-    its characters in every typeface, weight and color theme, in `brand`,
-    at `sharadox/<character>/<typeface>/<weight>/[<lowercase|uppercase>]/<color theme>/brand`.
-    When a new asset needs a character (or a palette of it) that doesn't
-    exist yet, it gets created. A letter folder is the lowercase letter
-    (folders `S` and `s` would clash on case-insensitive file systems); the
-    casing folder picks the case. `full-stop` has no casing folder.
-    Characters get **no background compositions**; only the name does.
-  - Name: `sharadox/name/<typeface>/<weight>/<casing>/<color theme>/brand`,
-    with compositions on every canvas and every background corner theme.
-  - Generic: `text/<typeface>/<weight>/<casing>/<color theme>/<palette>`
-    (4 palettes), 32×32, guides only, with the same compositions.
-  - `index.txt` (no trailing newline) holds exactly the written text, at
-    the casing level: `sharadox/name/sans-serif/emphasis/text/index.txt` =
-    `Sharadox.`; `sharadox/s/…/uppercase/index.txt` = `S`;
-    `sharadox/full-stop/<typeface>/<weight>/index.txt` = `.`.
+  - Phrases (user rules, 2026-12-08), each with compositions on every
+    canvas and every background corner theme:
+    - Name: `sharadox/name/<typeface>/<weight>/<casing>/<color theme>/brand`,
+      every casing, **only `brand`**.
+    - Description: `sharadox/description/<english|portuguese>/<typeface>/<weight>/uppercase/<color theme>/middleground`,
+      **only `uppercase`, only `middleground`**.
+  - Characters are **made as needed**: every character a phrase writes, only
+    in the variants that phrase uses (palette, casing), at
+    `sharadox/<character>/<typeface>/<weight>/[<lowercase|uppercase>]/<color theme>/<palette>`.
+    A letter folder is the lowercase letter (folders `S` and `s` would clash
+    on case-insensitive file systems); the casing folder picks the case.
+    `full-stop` has no casing folder; spaces have no ink and no asset.
+    Characters get **no background compositions**.
+  - Generic: `text/<typeface>/<weight>/<casing>/<color theme>/<palette>`,
+    32×32, guides only, in **every combination** (all palettes, all
+    compositions).
   - Layout: glyphs are shaped with the font's kerning by `rustybuzz` (the
     same shaping as Inkscape). The canvas is "fit-content": from the first
     glyph's ink start to the last glyph's ink end (exact curve extrema), 32
@@ -305,7 +303,7 @@ Modules:
   - The black files matched the human's manual letters, name and generic
     text (numbers within 0.00013, the old files' Inkscape rounding noise)
     before those were deleted from `source/old`.
-- Not yet: other palettes on the icon, logotype, description.
+- Not yet: logotype, separator.
 - Check: the generated `black` `inkscape.svg` files were byte-identical to the
   human's manual files before those were deleted from `source/old`. Since
   then, on the user's request, `fill-rule: evenodd` sits on the composition
@@ -634,14 +632,8 @@ The gap between the icon and the name is 8. The name width (Wn) is
 - Manual sets:
   - logotype: 2 typeface themes × 4 directions, each with its 4 background
     compositions, both Sharadox and generic;
-  - description, english title/sentence/subtitle, sans-serif, in
-    middleground and foreground;
-  - `textOLD`.
-- Unfinished when the human stopped (on `sharadox/description`):
-  - the sentence composition on the padded background has only
-    `add/template`;
-  - description outline paths have no `d`;
-  - the Portuguese description has no SVGs.
+  - `textOLD`;
+  - `sharadox/text/separator/index.txt` (`·`).
 
 ## Formatting
 

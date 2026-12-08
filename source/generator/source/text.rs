@@ -1,28 +1,29 @@
-//! Text assets: every character, the name, and the generic `text` template.
+//! Text assets: phrases (the name, descriptions), their characters, and the
+//! generic `text` template.
 //!
 //! Generated folders:
-//! - characters, made as needed: every character an asset writes, in the
-//!   variants that asset uses (the name: `brand`, every typeface, weight and
-//!   color theme), at `sharadox/<character>/<typeface>/<weight>/[<lowercase |
-//!   uppercase>]/<color theme>/<palette>`, with no background compositions. A letter folder
-//!   is the lowercase letter (`a`), and the casing folder picks `a` or `A`;
-//!   the full stop (`full-stop`) has no casing.
-//! - the name: `sharadox/name/<typeface>/<weight>/<casing>/<color
-//!   theme>/brand`, plus its compositions on every background canvas and
-//!   corner theme (`add/background/…`).
+//! - phrases: `<item folders>/<typeface>/<weight>/<casing>/<color
+//!   theme>/<palette>`, plus their compositions on every background canvas
+//!   and corner theme (`add/background/…`):
+//!   - the name: `sharadox/name/…`, every casing, `brand`;
+//!   - the descriptions: `sharadox/description/<language>/…`, `uppercase`,
+//!     `middleground`.
+//! - characters, made as needed: every character a phrase writes, in the
+//!   variants that phrase uses, at `sharadox/<character>/<typeface>/<weight>/
+//!   [<lowercase | uppercase>]/<color theme>/<palette>`, with no background
+//!   compositions. A letter folder is the lowercase letter (`a`), and the
+//!   casing folder picks `a` or `A`; the full stop (`full-stop`) has no
+//!   casing. Spaces have no ink and no asset.
 //! - the generic template: `text/<typeface>/<weight>/<casing>/<color
-//!   theme>/<palette>`, 32×32 with only the guides, plus its compositions.
+//!   theme>/<palette>`, 32×32 with only the guides, in every combination.
 //!
-//! The canvas of a character or the name fits its ink ("fit-content"): from
+//! The canvas of a character or a phrase fits its ink ("fit-content"): from
 //! where the first glyph's ink starts to where the last one's ends, 32 tall.
 //! Each asset has an editable `<text>` (moved left by the side bearing, so
 //! the ink starts at x = 0, on the baseline y = 24) and, hidden next to it,
-//! the outline `<path>`, which is the production version. The name is built
+//! the outline `<path>`, which is the production version. A phrase is built
 //! from the character assets themselves (the same code everywhere), each
 //! placed where the font's layout and kerning put it.
-//!
-//! Every character and name variant gets an `index.txt` holding exactly the
-//! text it writes.
 
 use crate::canvas::Canvas;
 use crate::compose::compose;
@@ -35,23 +36,8 @@ use crate::node::{Node, number};
 use crate::skeleton::{Document, Layers, documents};
 use crate::theme::{ColorTheme, Palette};
 
-/// The palettes of the generic `text` template.
-const GENERIC_PALETTES: [Palette; 4] = [
-	Palette::Brand,
-	Palette::Foreground,
-	Palette::Middleground,
-	Palette::Background,
-];
-
-/// A plain-text file to write (`index.txt`): its folder and its value.
-pub struct TextFile {
-	pub folder: Vec<String>,
-	pub value: String,
-}
-
 pub struct Output {
 	pub documents: Vec<Document>,
-	pub files: Vec<TextFile>,
 	/// The folders (relative to `source/`) this module owns.
 	pub folders: Vec<String>,
 }
@@ -179,7 +165,7 @@ impl Asset<'_> {
 		&self,
 		folder: &[String],
 		palettes: &[Palette],
-		with_backgrounds: bool,
+		background_corners: Vec<CornerTheme>,
 		result: &mut Vec<Document>,
 	) {
 		for theme in ColorTheme::ALL {
@@ -202,10 +188,7 @@ impl Asset<'_> {
 					template: guides(self.width),
 				};
 				result.extend(documents(&path, theme, &alone));
-				if !with_backgrounds {
-					continue;
-				}
-				for corner in CornerTheme::ALL {
+				for &corner in &background_corners {
 					for canvas in Canvas::ALL {
 						let on_background = compose(
 							&alone,
@@ -238,11 +221,29 @@ impl Asset<'_> {
 	}
 }
 
-pub fn generate(name: &str, background: &Input) -> Output {
+/// A phrase asset: the name or a description, built from the character
+/// assets.
+pub struct Phrase {
+	/// The item folders, e.g. `sharadox/name` or
+	/// `sharadox/description/english`.
+	pub folder: Vec<String>,
+	pub label: &'static str,
+	/// The text, before casing.
+	pub value: String,
+	pub casings: Vec<Casing>,
+	pub palette: Palette,
+}
+
+pub fn generate(phrases: &[Phrase], background: &Input) -> Output {
 	let named_view = &background.named_view;
 	let mut documents = Vec::new();
-	let mut files = Vec::new();
-	let mut folders = vec!["sharadox/name".to_string(), "text".to_string()];
+	let mut folders = vec!["text".to_string()];
+	for phrase in phrases {
+		let folder = phrase.folder[..2].join("/");
+		if !folders.contains(&folder) {
+			folders.push(folder);
+		}
+	}
 
 	// Characters are made as needed: every character an asset writes, in
 	// the palettes that asset uses (`needed`, per font).
@@ -263,69 +264,68 @@ pub fn generate(name: &str, background: &Input) -> Output {
 				};
 
 			let mut needed: Vec<(char, Palette)> = Vec::new();
-			for casing in Casing::ALL {
-				// The name, built from the character assets.
-				let text = casing.apply(name);
-				let layout = font.layout(&text);
-				let mut letters = Vec::new();
-				for glyph in layout.glyphs.iter().rev() {
-					if !needed.contains(&(glyph.character, Palette::Brand)) {
-						needed.push((glyph.character, Palette::Brand));
-					}
-					let drawn = self::character(&font, glyph.character);
-					assert!(
-						(drawn.width - glyph.ink_width).abs() < 1e-9,
-						"`{}` is drawn differently inside `{text}`",
-						glyph.character
-					);
-					let mut group = Node::new("g");
-					if glyph.position != 0.0 {
-						group = group.attribute(
-							"transform",
-							format!("translate({} 0)", number(glyph.position)),
+			for phrase in phrases {
+				for &casing in &phrase.casings {
+					let text = casing.apply(&phrase.value);
+					let layout = font.layout(&text);
+					let mut letters = Vec::new();
+					for glyph in layout.glyphs.iter().rev() {
+						if !needed.contains(&(glyph.character, phrase.palette))
+						{
+							needed.push((glyph.character, phrase.palette));
+						}
+						let drawn = self::character(&font, glyph.character);
+						assert!(
+							(drawn.width - glyph.ink_width).abs() < 1e-9,
+							"`{}` is drawn differently inside `{text}`",
+							glyph.character
+						);
+						let mut group = Node::new("g");
+						if glyph.position != 0.0 {
+							group = group.attribute(
+								"transform",
+								format!(
+									"translate({} 0)",
+									number(glyph.position)
+								),
+							);
+						}
+						letters.push(
+							group
+								.attribute(
+									"inkscape:label",
+									character_label(glyph.character),
+								)
+								.children(drawn.nodes),
 						);
 					}
-					letters.push(
-						group
-							.attribute(
-								"inkscape:label",
-								character_label(glyph.character),
-							)
-							.children(drawn.nodes),
+					let index = vec![
+						Node::new("g")
+							.attribute("style", "display: none")
+							.attribute("inkscape:label", phrase.label)
+							.children(letters),
+						Node::new("text")
+							.attribute("x", number(-layout.glyphs[0].bearing))
+							.attribute("y", number(BASELINE))
+							.attribute("inkscape:label", phrase.label)
+							.text(text.clone()),
+					];
+					let mut folder = phrase.folder.clone();
+					folder.extend(
+						[typeface.folder(), weight.folder(), casing.folder()]
+							.map(String::from),
+					);
+					asset(layout.width, index, phrase.label).add(
+						&folder,
+						&[phrase.palette],
+						CornerTheme::ALL.to_vec(),
+						&mut documents,
 					);
 				}
-				let index = vec![
-					Node::new("g")
-						.attribute("style", "display: none")
-						.attribute("inkscape:label", "name")
-						.children(letters),
-					Node::new("text")
-						.attribute("x", number(-layout.glyphs[0].bearing))
-						.attribute("y", number(BASELINE))
-						.attribute("inkscape:label", "name")
-						.text(text.clone()),
-				];
-				let folder: Vec<String> = [
-					"sharadox",
-					"name",
-					typeface.folder(),
-					weight.folder(),
-					casing.folder(),
-				]
-				.map(String::from)
-				.to_vec();
-				files.push(TextFile {
-					folder: folder.clone(),
-					value: text,
-				});
-				asset(layout.width, index, "name").add(
-					&folder,
-					&[Palette::Brand],
-					true,
-					&mut documents,
-				);
+			}
 
-				// The generic template: 32×32, guides only.
+			// The generic template: 32×32, guides only, every combination.
+			for casing in Casing::ALL {
 				let folder: Vec<String> = [
 					"text",
 					typeface.folder(),
@@ -336,8 +336,8 @@ pub fn generate(name: &str, background: &Input) -> Output {
 				.to_vec();
 				asset(LINE_HEIGHT, Vec::new(), "text").add(
 					&folder,
-					&GENERIC_PALETTES,
-					true,
+					&Palette::ALL,
+					CornerTheme::ALL.to_vec(),
 					&mut documents,
 				);
 			}
@@ -367,24 +367,16 @@ pub fn generate(name: &str, background: &Input) -> Output {
 					weight.folder().to_string(),
 				];
 				folder.extend(casing.map(String::from));
-				files.push(TextFile {
-					folder: folder.clone(),
-					value: character.to_string(),
-				});
 				let drawn = self::character(&font, character);
 				asset(drawn.width, drawn.nodes, "character").add(
 					&folder,
 					&palettes,
-					false,
+					Vec::new(),
 					&mut documents,
 				);
 			}
 		}
 	}
 	folders.extend(character_folders);
-	Output {
-		documents,
-		files,
-		folders,
-	}
+	Output { documents, folders }
 }

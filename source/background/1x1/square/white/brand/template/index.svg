@@ -1,0 +1,10 @@
+<svg
+	xmlns="http://www.w3.org/2000/svg"
+	viewBox="0 0 1080 1080"
+	fill="none"
+	stroke="rgb(0 255 255)"
+	stroke-width="1.6875"
+>
+	<circle cx="540" cy="540" r="405" />
+	<rect x="0" y="0" width="1080" height="1080" rx="0" ry="0" />
+</svg>

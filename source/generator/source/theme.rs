@@ -88,6 +88,24 @@ impl Palette {
 	}
 }
 
+/// A layer style drawn in another palette: its `fill` becomes the palette's
+/// token. Generic templates use it to exist in every palette.
+pub fn repaint(
+	style: &[(String, String)],
+	palette: Palette,
+) -> Vec<(String, String)> {
+	style
+		.iter()
+		.map(|(key, value)| {
+			if key == "fill" {
+				(key.clone(), palette.token())
+			} else {
+				(key.clone(), value.clone())
+			}
+		})
+		.collect()
+}
+
 /// The guide color of every template. It is not a palette.
 pub const GUIDE: &str = "#00ffff";
 

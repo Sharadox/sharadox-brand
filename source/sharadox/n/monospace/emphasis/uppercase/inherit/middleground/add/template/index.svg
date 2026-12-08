@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10.296 32">
+	<style>
+		:root > path {
+			fill: rgb(94 94 94);
+		}
+
+		@media (prefers-color-scheme: dark) {
+			:root > path {
+				fill: rgb(161 161 161);
+			}
+		}
+	</style>
+	<path
+		d="M 0 24 L 2.64 24 L 2.64 12.78 L 7.37 24 L 10.296 24 L 10.296 8.38 L 7.656 8.38 L 7.656 19.6 L 2.926 8.38 L 0 8.38 Z"
+		stroke="none"
+		stroke-width="0"
+	/>
+	<g fill="none" stroke="rgb(0 255 255)" stroke-width="0.05">
+		<g>
+			<line x1="0" y1="24" x2="10.296" y2="24" />
+			<line x1="0" y1="16" x2="10.296" y2="16" />
+			<line x1="0" y1="8" x2="10.296" y2="8" />
+		</g>
+		<rect x="0" y="0" width="10.296" height="32" rx="0" ry="0" />
+	</g>
+</svg>

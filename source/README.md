@@ -19,6 +19,7 @@ Themes (users can choose them):
 Data about the item (not themes):
 
 - weight: text = font-weight: 400 (default), interactive = font-weight: 500, emphasis = font-weight: 600
+- casing: lowercase, uppercase, text = phrase case with full stop, emphasis = title case without full stop (casing and weight are different things)
 - palette (exists inside a color theme): brand, background, foreground, middleground, ...
   - black: brand 255 255 255, background 0 0 0, foreground 255 255 255, middleground 161 161 161
   - white: brand 0 0 0, background 255 255 255, foreground 0 0 0, middleground 94 94 94

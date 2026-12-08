@@ -1,2 +1,5 @@
 # Agent-only files (credentials and notes); never committed.
 artificial-intelligence/
+
+# Rust build output of the generator.
+source/generator/target/

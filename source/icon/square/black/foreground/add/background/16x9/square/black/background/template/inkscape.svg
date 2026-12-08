@@ -39,7 +39,13 @@
 		/>
 	</sodipodi:namedview>
 	<g
-		style="display: none; fill: #ffffff; stroke: none; stroke-width: 0"
+		style="
+			display: none;
+			fill: #ffffff;
+			fill-rule: evenodd;
+			stroke: none;
+			stroke-width: 0;
+		"
 		inkscape:groupmode="layer"
 		inkscape:label="index"
 		inkscape:highlight-color="#ffffff"

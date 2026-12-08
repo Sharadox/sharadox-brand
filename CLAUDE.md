@@ -258,7 +258,8 @@ Modules:
 - Each input's `index` layer style is read from the input, with the `black`
   colors turned back into palette tokens.
 - **Corner themes**: the icon and the background in `square`, `rounded` and
-  `circle`, every icon corner theme on every background corner theme; see
+  `circle`; each icon on the `square` background and on its own corner
+  theme's background; see
   [Base unit and line thickness](#base-unit-and-line-thickness).
 - Not yet: other palettes on these assets, name, letters, logotype, description, text.
 - Check: the generated `black` `inkscape.svg` files were byte-identical to the
@@ -463,9 +464,11 @@ Inkscape export (`production.rs`):
   get `rx`/`ry` = the radius the asset's corners have on that canvas: the
   corner theme radius × the asset's scale, so 1/2 on the padded canvas and
   16.875/33.75 on `1x1`, `16x9` and `9x16` (icon scale 16.875).
-- **Every asset corner theme is added to every background corner theme**
-  (`icon/rounded/…/add/background/[<ratio>/]<square|rounded|circle>/…`): all
-  9 pairings, in the same color theme.
+- **Pairings (user rule):** every asset is added to the `square` background
+  and to the background of its own corner theme, in the same color theme:
+  - `square` asset → `square` background;
+  - `rounded` asset → `square` and `rounded` backgrounds;
+  - `circle` asset → `square` and `circle` backgrounds.
 
 - The current Sharadox icon is one `path` labeled `icon`, using
   `fill-rule: evenodd`. It is in the generator input.
@@ -518,7 +521,7 @@ Inkscape export (`production.rs`):
   (it changes nothing on the background rect).
 - The background rect is first and overrides `fill`.
 - The icon and its background always share the color theme; the corner
-  themes are combined in all 9 pairings;
+  themes pair as described in [Corner themes](#base-unit-and-line-thickness);
   the icon uses `brand` and the background uses `background`.
 - On the padded canvas the transform is just `translate(16 16)`, with no
   `style` on the guide group.

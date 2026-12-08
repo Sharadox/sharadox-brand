@@ -2,9 +2,10 @@
 //!
 //! Generated folders, for every corner theme:
 //! - `<prefix>/icon/<corner theme>/<color theme>/brand`
-//! - `…/brand/add/background/[<ratio>/]<any corner theme>/<same color
-//!   theme>/background`: every icon corner theme on every background corner
-//!   theme.
+//! - `…/brand/add/background/[<ratio>/]<corner theme>/<same color
+//!   theme>/background`: every icon is added to the `square` background and
+//!   to the background of its own corner theme (`square` → square;
+//!   `rounded` → square, rounded; `circle` → square, circle).
 //!
 //! The Sharadox icon (`prefix` = `sharadox/`) draws the input artwork; the
 //! generic icon (no prefix) keeps the same guides with an empty `index` layer.
@@ -68,6 +69,10 @@ pub fn generate(
 			// The icon added to the background, on each canvas.
 			for (background_corner, canvas) in CornerTheme::ALL
 				.into_iter()
+				.filter(|&background_corner| {
+					background_corner == CornerTheme::Square
+						|| background_corner == corner
+				})
 				.flat_map(|corner| Canvas::ALL.map(|canvas| (corner, canvas)))
 			{
 				let base = background::place(

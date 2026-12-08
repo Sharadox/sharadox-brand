@@ -1,0 +1,21 @@
+<svg
+	xmlns="http://www.w3.org/2000/svg"
+	viewBox="0 0 10.582 32"
+	stroke="none"
+	stroke-width="0"
+>
+	<style>
+		:root {
+			fill: rgb(255 255 255);
+		}
+
+		@media (prefers-color-scheme: dark) {
+			:root {
+				fill: rgb(0 0 0);
+			}
+		}
+	</style>
+	<path
+		d="M 0 24 L 3.806 24 C 7.964 24 10.582 21.228 10.582 16.212 C 10.582 11.196 7.964 8.38 3.806 8.38 L 0 8.38 Z M 2.31 21.822 L 2.31 10.558 L 3.74 10.558 C 6.556 10.558 8.184 12.45 8.184 16.212 C 8.184 19.952 6.556 21.822 3.74 21.822 Z"
+	/>
+</svg>

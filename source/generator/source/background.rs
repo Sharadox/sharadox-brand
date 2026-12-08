@@ -22,9 +22,10 @@ use crate::skeleton::{Document, Layers, documents};
 use crate::theme::{ColorTheme, Palette};
 
 /// The background fitted to the canvas of an asset of the given size, in a
-/// corner theme. Its corner radius is the radius the asset's own corners have
-/// on that canvas: the corner theme radius × the asset's scale (1 on the
-/// padded canvas, 16.875 for the icon on the ratio canvases).
+/// corner theme. Its corner radius depends only on the background: the
+/// corner theme radius × the scale of the background's own asset (the input
+/// minus its padding, the 32×32 icon) on that canvas: 1 on the padded canvas,
+/// 16.875 on the ratio canvases. So every asset gets the same background.
 pub fn place(
 	input: &Input,
 	canvas: Canvas,
@@ -33,8 +34,13 @@ pub fn place(
 	asset_height: f64,
 ) -> Layers {
 	let (width, height) = canvas.size(asset_width, asset_height);
-	let radius =
-		corner.radius() * canvas.transform(asset_width, asset_height).scale;
+	let radius = corner.radius()
+		* canvas
+			.transform(
+				input.width - 2.0 * PADDING,
+				input.height - 2.0 * PADDING,
+			)
+			.scale;
 	let fit = |nodes: &[Node]| -> Vec<Node> {
 		nodes
 			.iter()

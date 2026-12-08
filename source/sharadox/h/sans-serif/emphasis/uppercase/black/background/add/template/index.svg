@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12.298 32">
+	<path
+		d="M 0 24 L 2.86 24 L 2.86 17.378 L 9.438 17.378 L 9.438 24 L 12.298 24 L 12.298 8.38 L 9.438 8.38 L 9.438 14.892 L 2.86 14.892 L 2.86 8.38 L 0 8.38 Z"
+		fill="rgb(0 0 0)"
+		stroke="none"
+		stroke-width="0"
+	/>
+	<g fill="none" stroke="rgb(0 255 255)" stroke-width="0.05">
+		<g>
+			<line x1="0" y1="24" x2="12.298" y2="24" />
+			<line x1="0" y1="16" x2="12.298" y2="16" />
+			<line x1="0" y1="8" x2="12.298" y2="8" />
+		</g>
+		<rect x="0" y="0" width="12.298" height="32" rx="0" ry="0" />
+	</g>
+</svg>

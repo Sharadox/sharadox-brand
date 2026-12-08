@@ -152,6 +152,9 @@ putting `display: none;` first in the layer's style. A composition
 | `16x16.png`    | square only      | no        | exported by the Inkscape command line                                                            |
 | `32x32.png`    | square only      | no        |                                                                                                  |
 | `48x48.png`    | square only      | no        |                                                                                                  |
+| `180x180.png`  | square only      | no        |                                                                                                  |
+| `192x192.png`  | square only      | no        |                                                                                                  |
+| `512x512.png`  | square only      | no        |                                                                                                  |
 | `favicon.ico`  | square only      | no        | 16, 32 and 48 packed by ImageMagick (`magick`)                                                   |
 | `index.png`    | yes              | no        | the main PNG: 1080×1080 on square assets, the canvas's own size otherwise (1920×1080, 1080×1920) |
 
@@ -168,7 +171,8 @@ Other files:
   - `old/sharadox/text/separator/index.txt` = `·`
 - Every file is named `index.<extension>`, except `inkscape.svg` (the source),
   the extra PNG sizes named by their pixel size (`16x16.png`, `32x32.png`,
-  `48x48.png`) and `favicon.ico`. The main PNG is `index.png`.
+  `48x48.png`, `180x180.png`, `192x192.png`, `512x512.png`) and
+  `favicon.ico`. The main PNG is `index.png`.
 - SVG files **end with a newline**, as Prettier writes them.
 
 ## Generator

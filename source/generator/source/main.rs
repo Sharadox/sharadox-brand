@@ -87,14 +87,15 @@ fn main() {
 	}
 }
 
-/// Square assets get 16, 32 and 48 PNGs plus a favicon, and a 1080×1080
-/// `index.png`; other canvases get one `index.png` at their own size.
+/// Square assets get 16, 32, 48, 180, 192 and 512 PNGs, a favicon (16, 32
+/// and 48) and a 1080×1080 `index.png`; other canvases get one `index.png`
+/// at their own size.
 fn job(folder: PathBuf, document: &Document) -> Job {
 	let (width, height) = (document.width as u32, document.height as u32);
 	if width == height {
 		Job {
 			folder,
-			images: [16, 32, 48, 1080]
+			images: [16, 32, 48, 180, 192, 512, 1080]
 				.map(|side| Image {
 					width: side,
 					height: side,

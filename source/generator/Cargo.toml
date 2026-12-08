@@ -1,0 +1,13 @@
+[package]
+name = "generator"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license-file = "../../LICENCA.md"
+
+[[bin]]
+name = "generator"
+path = "source/main.rs"
+
+[dependencies]
+roxmltree = "0.20"

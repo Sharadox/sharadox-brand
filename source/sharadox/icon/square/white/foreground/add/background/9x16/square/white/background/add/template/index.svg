@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+	<g fill="rgb(0 0 0)" stroke="none" stroke-width="0">
+		<rect
+			x="0"
+			y="0"
+			width="1080"
+			height="1920"
+			rx="0"
+			ry="0"
+			fill="rgb(255 255 255)"
+		/>
+		<path
+			d="M 0 0 L 32 0 L 32 2.828125 L 17.55078125 14.72265625 L 32 29.171875 L 32 32 L 0 32 L 0 29.171875 L 14.44921875 17.27734375 L 0 2.828125 Z M 6.828125 4 L 25.87890625 4 L 17.27734375 14.44921875 Z M 14.72265625 17.55078125 L 25.171875 28 L 6.12109375 28 Z"
+			transform="translate(270 690) scale(16.875)"
+			fill-rule="evenodd"
+		/>
+	</g>
+	<g fill="none" stroke="rgb(0 255 255)" stroke-width="1.6875">
+		<g transform="translate(270 690) scale(16.875)" stroke-width="0.05">
+			<path d="M 0 9.372583 L 32 22.627417" />
+			<path d="M 0 22.627417 L 32 9.372583" />
+			<path d="M 9.372583 0 L 22.627417 32" />
+			<path d="M 9.372583 32 L 22.627417 0" />
+			<path d="M 0 0 L 32 32" />
+			<path d="M 0 32 L 32 0" />
+			<path d="M 0 16 L 32 16" />
+			<path d="M 16 0 L 16 32" />
+			<rect x="8" y="10" width="16" height="12" rx="0" ry="0" />
+			<rect x="10" y="8" width="12" height="16" rx="0" ry="0" />
+			<circle cx="16" cy="16" r="8" />
+			<rect x="8" y="8" width="16" height="16" rx="0" ry="0" />
+			<rect x="0" y="4" width="32" height="24" rx="0" ry="0" />
+			<rect x="4" y="0" width="24" height="32" rx="0" ry="0" />
+			<circle cx="16" cy="16" r="16" />
+			<rect x="0" y="0" width="32" height="32" rx="0" ry="0" />
+			<rect x="0" y="0" width="32" height="32" rx="0" ry="0" />
+		</g>
+		<rect x="0" y="0" width="1080" height="1920" rx="0" ry="0" />
+	</g>
+</svg>

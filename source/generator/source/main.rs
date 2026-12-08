@@ -3,7 +3,7 @@
 //! `index.svg`, formats them with Prettier, then exports PNGs and favicons.
 //!
 //! Everything that is a brand choice is configured (`config.rs`): the
-//! built-in default is Sharadox's (`default/index.json`), and a brand
+//! built-in default is Sharadox's (`input/default/index.json`), and a brand
 //! overrides it with `input/index.json`.
 //!
 //! Run from anywhere: `cargo run --release --manifest-path source/generator/Cargo.toml`
@@ -93,7 +93,10 @@ fn main() {
 	for entry in std::fs::read_dir(&inputs).expect("cannot read input/") {
 		let entry = entry.unwrap();
 		let name = entry.file_name().to_string_lossy().to_string();
-		if entry.path().is_dir() && name != "text" && !generated.contains(&name)
+		if entry.path().is_dir()
+			&& name != "text"
+			&& name != "default"
+			&& !generated.contains(&name)
 		{
 			generated.push(name);
 		}

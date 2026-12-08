@@ -53,8 +53,10 @@ Since 2026-12-08 the assets are **generated**, one asset type at a time:
   the built-in default (see [Configuration](#configuration)).
 - `source/generator/input/` = the hand-drawn inputs the user provides. The
   generator never changes them.
-- `source/generator/default/` = the built-in defaults: `index.json` (the
-  configuration, Sharadox's) and the default background input.
+- `source/generator/input/default/index.json` = the built-in default
+  configuration (Sharadox's); `source/generator/input/index.json` = a brand's
+  override (Sharadox has none). `source/generator/default/` holds the default
+  background input.
 - `source/<item>/**` = the generated assets (no `sharadox/` folder since
   2026-12-08, user rule: the repository is the brand).
 - There are **no generic templates** (user rule, 2026-12-08: the generic
@@ -234,7 +236,7 @@ run. Inputs are the `add/template` version (artwork and guides visible).
 
 | Input          | Path                                                                    | Without it                                         |
 | -------------- | ----------------------------------------------------------------------- | -------------------------------------------------- |
-| configuration  | `index.json`                                                            | Sharadox's defaults (`default/index.json`)         |
+| configuration  | `index.json`                                                            | Sharadox's defaults (`input/default/index.json`)   |
 | icon           | `icon/square/<black\|white>/brand/add/template/inkscape.svg`            | no icon                                            |
 | background     | `background/square/<black\|white>/background/add/template/inkscape.svg` | the default (padded canvas filled with background) |
 | name           | `name/index.txt` (`Sharadox`)                                           | no name                                            |
@@ -253,7 +255,8 @@ run. Inputs are the `add/template` version (artwork and guides visible).
 
 ### Configuration
 
-`source/generator/default/index.json` is the built-in default: **Sharadox's**.
+`source/generator/input/default/index.json` is the built-in default:
+**Sharadox's** (compiled into the generator; `cargo run` rebuilds it).
 Another brand writes `source/generator/input/index.json` with only what
 differs; it is merged over the default as a JSON Merge Patch (RFC 7386):
 objects merge key by key, `null` removes a key, lists and values replace. Every
@@ -286,7 +289,7 @@ asset corner theme for the icon) and `canvases` (each canvas → the color
 themes made on it; a canvas left out gets no composition).
 
 Sharadox's current choices (user rules, 2026-12-08), all in
-`default/index.json`:
+`input/default/index.json`:
 
 - Icon: `brand`; `square`, `rounded`, `circle`; `black`, `white`, `inherit`;
   PNG + 16/32/48/180/192/512 + favicon 16/32/48; on the `square` background and
@@ -353,7 +356,7 @@ Sharadox's current choices (user rules, 2026-12-08), all in
    before acting.
 2. Put the input under `source/generator/input/<its path>`. Do not change the
    user's original.
-3. Add its settings to `config.rs` and `default/index.json` (variants,
+3. Add its settings to `config.rs` and `input/default/index.json` (variants,
    exports, backgrounds), a module like `icon.rs`, and add it to `GENERATED`
    and to `main.rs`.
 4. Check the generated `black` `inkscape.svg` files against the manual ones in

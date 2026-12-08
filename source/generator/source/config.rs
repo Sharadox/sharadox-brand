@@ -2,7 +2,7 @@
 //! rule of the system (colors, color themes, corner themes, typefaces,
 //! weights, canvases, which variants each asset gets and what it exports).
 //!
-//! `default/index.json` is the built-in default: Sharadox's. A brand changes
+//! `input/default/index.json` is the built-in default: Sharadox's. A brand changes
 //! it with an optional `input/index.json`, merged over the default as a
 //! JSON Merge Patch (RFC 7386): objects merge key by key, `null` removes a
 //! key, anything else (lists, numbers, text) replaces the default's value.
@@ -27,11 +27,11 @@ pub fn get() -> &'static Configuration {
 		.expect("the configuration is not loaded")
 }
 
-/// Loads `default/index.json`, merged with `input/index.json` if it exists.
+/// Loads `input/default/index.json`, merged with `input/index.json` if it exists.
 pub fn load(generator: &Path) {
 	let mut value: Value =
-		serde_json::from_str(include_str!("../default/index.json"))
-			.expect("default/index.json is not valid JSON");
+		serde_json::from_str(include_str!("../input/default/index.json"))
+			.expect("input/default/index.json is not valid JSON");
 	let brand = generator.join("input/index.json");
 	if let Ok(text) = std::fs::read_to_string(&brand) {
 		let overrides: Value =

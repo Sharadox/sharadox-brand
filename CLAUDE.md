@@ -75,8 +75,8 @@ Since 2026-12-08 the assets are **generated**, one asset type at a time:
 - Everything else is **data about the item**: weight, palette, direction,
   ratio, language, description kind and so on.
 - A color theme defines **color palettes** (also called color profiles; the
-  concept has no final name yet), for example `background`, `foreground`,
-  `middleground`; later perhaps `brand`, `information`, `success`, `warn`,
+  concept has no final name yet), for example `background`, `foreground`, `brand`,
+  `middleground`; later perhaps `information`, `success`, `warn`,
   `error`. A palette exists **inside** a color theme: see [Colors](#colors).
 - Font weights: `text` = 400 (the default), `interactive` = 500,
   `emphasis` = 600.
@@ -105,7 +105,7 @@ source/[sharadox/]<item>/<item data…>/<typeface theme>/<weight>/<corner theme>
 | weight                  | `text`, `interactive`, `emphasis` (**always present** when there is text)                                           | anything with text                                      |
 | corner theme            | `square`, `rounded`, `circle`                                                                                       | anything with drawn shapes (icon, logotype, background) |
 | color theme             | `black`, `white`, `inherit`                                                                                         | all                                                     |
-| palette                 | `foreground`, `middleground`, `background`, … (**always named explicitly**)                                         | all                                                     |
+| palette                 | `brand`, `foreground`, `middleground`, `background`, … (**always named explicitly**)                                | all                                                     |
 | direction               | `left-to-right`, `right-to-left`, `top-to-bottom`, `bottom-to-top`                                                  | logotype                                                |
 | composition             | `add/background/<full background path>`                                                                             | item placed on a background                             |
 | variant                 | none, `template`, `add/template`                                                                                    | all                                                     |
@@ -121,11 +121,11 @@ Position resolves the folder names that are used on more than one axis:
 Real examples:
 
 ```
-source/sharadox/icon/square/black/foreground/inkscape.svg
-source/sharadox/icon/square/white/foreground/add/background/16x9/square/white/background/template/index.svg
-source/sharadox/icon/square/inherit/foreground/add/template/index.svg
+source/sharadox/icon/square/black/brand/inkscape.svg
+source/sharadox/icon/square/white/brand/add/background/16x9/square/white/background/template/index.svg
+source/sharadox/icon/square/inherit/brand/add/template/index.svg
 source/sharadox/background/1x1/square/black/background/index.png
-source/icon/square/black/foreground/add/background/square/black/background/inkscape.svg
+source/icon/square/black/brand/add/background/square/black/background/inkscape.svg
 source/old/sharadox/name/monospace/emphasis/black/foreground/add/template/inkscape.svg
 ```
 
@@ -226,9 +226,9 @@ Modules:
 ### Generated so far
 
 - **Icon**:
-  - Input: `input/sharadox/icon/square/black/foreground/add/template/inkscape.svg`,
+  - Input: `input/sharadox/icon/square/black/brand/add/template/inkscape.svg`,
     a copy of the user's original, kept unchanged.
-  - Output: `sharadox/icon/square/<black|white|inherit>/foreground/`.
+  - Output: `sharadox/icon/square/<black|white|inherit>/brand/`.
   - The artwork and the guide tree are copied from the input as drawn. Only
     the styling, transforms and viewBoxes change.
 - **Generic icon**: `icon/…`, the same tree with an empty `index` layer.
@@ -353,7 +353,7 @@ Modules:
     `font-family: Geist; font-weight: 600; font-size: 22px; fill: …; stroke: none; stroke-width: 0`.
     Monospace uses `font-family: Geist Mono`.
   - Icon `index` layer (alone and in compositions):
-    `fill: {foreground}; fill-rule: evenodd; stroke: none; stroke-width: 0`.
+    `fill: {brand}; fill-rule: evenodd; stroke: none; stroke-width: 0`.
   - Background `index` layer: `fill: {background}; stroke: none; stroke-width: 0`.
   - `template` group: `fill: none; stroke: #00ffff; stroke-width: 0.05`.
     On 1080-based canvases the stroke width is `calc(0.05 * 33.75)`.
@@ -414,9 +414,15 @@ Inkscape export (`production.rs`):
 | -------------- | ----------------------- | --------------- |
 | `background`   | `#000000` (0 0 0)       | `#ffffff`       |
 | `foreground`   | `#ffffff` (255 255 255) | `#000000`       |
+| `brand`        | `#ffffff` (255 255 255) | `#000000`       |
 | `middleground` | `#a1a1a1` (161 161 161) | `#5e5e5e`       |
 
 - Template guides use `#00ffff` in every color theme. It is not a palette.
+- `brand` is the color the icon is drawn in. Sharadox's brand color has the
+  same values as `foreground`, but it is its own palette: the icon is
+  identified as `brand` (folder and token), never `foreground`. When two
+  palettes share a value, an input's colors are read as the palette in its
+  own path (`input::read`'s `palette`).
 - `inherit` = `white` by default, `black` in dark mode.
 - On the user's naming, colors are written in CSS as, for example:
   - `foreground-color-rgb 255 255 255`
@@ -473,7 +479,7 @@ Inkscape export (`production.rs`):
 ### Composition layout (`add/background/…`)
 
 ```svg
-<g style="fill: {foreground}; fill-rule: evenodd; stroke: none; stroke-width: 0" inkscape:groupmode="layer" inkscape:label="index" …>
+<g style="fill: {brand}; fill-rule: evenodd; stroke: none; stroke-width: 0" inkscape:groupmode="layer" inkscape:label="index" …>
 	<rect … style="fill: {background}" inkscape:label="background" />
 	<path d="…" transform="…" inkscape:label="icon" />
 	<!-- or, for a logotype or name: <g transform="…" inkscape:label="logotype|name">…</g> -->
@@ -489,7 +495,7 @@ Inkscape export (`production.rs`):
   (it changes nothing on the background rect).
 - The background rect is first and overrides `fill`.
 - The icon and its background always share the corner theme and color theme;
-  the icon uses `foreground` and the background uses `background`.
+  the icon uses `brand` and the background uses `background`.
 - On the padded canvas the transform is just `translate(16 16)`, with no
   `style` on the guide group.
 

@@ -1,8 +1,8 @@
 //! The icon: alone, and added to the background on every canvas.
 //!
 //! Generated folders (square corner theme only, for now):
-//! - `<prefix>/icon/square/<color theme>/foreground`
-//! - `…/foreground/add/background/[<ratio>/]square/<color theme>/background`
+//! - `<prefix>/icon/square/<color theme>/brand`
+//! - `…/brand/add/background/[<ratio>/]square/<color theme>/background`
 //!
 //! The Sharadox icon (`prefix` = `sharadox/`) draws the input artwork; the
 //! generic icon (no prefix) keeps the same guides with an empty `index` layer.
@@ -31,13 +31,8 @@ pub fn generate(
 		let mut folder: Vec<String> =
 			prefix.iter().map(|part| part.to_string()).collect();
 		folder.extend(
-			[
-				"icon",
-				"square",
-				theme.folder(),
-				Palette::Foreground.folder(),
-			]
-			.map(String::from),
+			["icon", "square", theme.folder(), Palette::Brand.folder()]
+				.map(String::from),
 		);
 
 		// The icon alone: the input exactly as drawn.

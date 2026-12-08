@@ -24,7 +24,10 @@ pub struct Input {
 	pub template: Vec<Node>,
 }
 
-pub fn read(path: &Path) -> Input {
+/// `palette` is the palette the input is drawn in (its path's palette): a
+/// color shared by several palettes (`brand` = `foreground`) becomes that
+/// palette's token.
+pub fn read(path: &Path, palette: Palette) -> Input {
 	let text = std::fs::read_to_string(path).unwrap_or_else(|error| {
 		panic!("cannot read {}: {error}", path.display())
 	});
@@ -63,8 +66,8 @@ pub fn read(path: &Path) -> Input {
 		.into_iter()
 		.filter(|(property, _)| property != "display")
 		.map(|(property, value)| {
-			let value = Palette::ALL
-				.into_iter()
+			let value = std::iter::once(palette)
+				.chain(Palette::ALL)
 				.find(|palette| ColorTheme::Black.hex(*palette) == value)
 				.map_or(value, |palette| palette.token());
 			(property, value)

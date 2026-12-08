@@ -19,9 +19,9 @@ Themes (users can choose them):
 Data about the item (not themes):
 
 - weight: text = font-weight: 400 (default), interactive = font-weight: 500, emphasis = font-weight: 600
-- palette (exists inside a color theme): background, foreground, middleground, ...
-  - black: background 0 0 0, foreground 255 255 255, middleground 161 161 161
-  - white: background 255 255 255, foreground 0 0 0, middleground 94 94 94
+- palette (exists inside a color theme): brand, background, foreground, middleground, ...
+  - black: brand 255 255 255, background 0 0 0, foreground 255 255 255, middleground 161 161 161
+  - white: brand 0 0 0, background 255 255 255, foreground 0 0 0, middleground 94 94 94
 - direction: left-to-right, right-to-left, top-to-bottom, bottom-to-top
 - ratio: 1x1, 16x9, 9x16
 

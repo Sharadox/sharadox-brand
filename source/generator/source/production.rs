@@ -7,9 +7,9 @@
 //! - turns `style` properties into SVG attributes, in the same order;
 //! - writes colors as `rgb(r g b)` and evaluates `calc(a * b)`;
 //! - keeps a `<g>` only when it is needed to select a part of the asset:
-//!   only the `index`/`template` groups may go (an empty one is dropped; when
-//!   only one is left, its attributes move up to `<svg>`). Deeper groups are
-//!   kept as they are;
+//!   an empty `index`/`template` group is dropped; when only one is left, its
+//!   attributes move up to `<svg>`; any other `<g>` with a single child is
+//!   removed and its attributes move down to that child;
 //! - `inherit`: the theme colors (the only thing that needs CSS) go into a
 //!   `<style>` on `:root`, or on a structural selector when one element needs
 //!   its own color. `white` is the default, `black` is inside
@@ -24,6 +24,7 @@ pub fn index(tree: &Node, theme: ColorTheme) -> Node {
 		.next()
 		.expect("the root is never hidden");
 	lift_single_group(&mut root);
+	root.children = root.children.into_iter().map(unwrap_single).collect();
 	let mut rules: Vec<(String, String, Palette)> = Vec::new();
 	colors(&mut root, ":root", theme, &mut rules);
 	if !rules.is_empty() {
@@ -41,6 +42,75 @@ fn lift_single_group(root: &mut Node) {
 		let group = root.children.remove(0);
 		root.attributes.extend(group.attributes);
 		root.children = group.children;
+	}
+}
+
+/// A `<g>` with exactly one child is not needed: it is removed and its
+/// attributes move down to the child (see [`merge`]). Applied bottom-up.
+fn unwrap_single(mut node: Node) -> Node {
+	node.children = node.children.into_iter().map(unwrap_single).collect();
+	if node.name == "g" && node.children.len() == 1 {
+		let child = node.children.remove(0);
+		return merge(&node.attributes, child);
+	}
+	node
+}
+
+/// Presentation attributes in the canonical style order.
+const PRESENTATION: [&str; 8] = [
+	"display",
+	"font-family",
+	"font-weight",
+	"font-size",
+	"fill",
+	"fill-rule",
+	"stroke",
+	"stroke-width",
+];
+
+/// Moves a removed group's attributes onto its child: the child keeps its
+/// geometry first, then `transform` (the group's, then the child's), then the
+/// presentation attributes in canonical order. The child's own values win,
+/// as they would in the browser.
+fn merge(group: &[(String, String)], child: Node) -> Node {
+	let find = |list: &[(String, String)], key: &str| {
+		list.iter()
+			.find(|(name, _)| name == key)
+			.map(|(_, value)| value.clone())
+	};
+	let mut attributes: Vec<(String, String)> = child
+		.attributes
+		.iter()
+		.filter(|(key, _)| {
+			key != "transform" && !PRESENTATION.contains(&key.as_str())
+		})
+		.cloned()
+		.collect();
+	let transform: Vec<String> = [
+		find(group, "transform"),
+		find(&child.attributes, "transform"),
+	]
+	.into_iter()
+	.flatten()
+	.collect();
+	if !transform.is_empty() {
+		attributes.push(("transform".to_string(), transform.join(" ")));
+	}
+	for key in PRESENTATION {
+		if let Some(value) =
+			find(&child.attributes, key).or_else(|| find(group, key))
+		{
+			attributes.push((key.to_string(), value));
+		}
+	}
+	for (key, value) in group.iter().chain(child.attributes.iter()) {
+		if !attributes.iter().any(|(name, _)| name == key) {
+			attributes.push((key.clone(), value.clone()));
+		}
+	}
+	Node {
+		attributes,
+		..child
 	}
 }
 

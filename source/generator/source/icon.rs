@@ -1,7 +1,8 @@
 //! The icon: alone, and added to the background on every canvas.
 //!
-//! Generated folders (square corner theme only, for now):
-//! - `<prefix>/icon/square/<color theme>/brand`
+//! Generated folders (every corner theme; the background is `square` only,
+//! for now):
+//! - `<prefix>/icon/<corner theme>/<color theme>/brand`
 //! - `…/brand/add/background/[<ratio>/]square/<color theme>/background`
 //!
 //! The Sharadox icon (`prefix` = `sharadox/`) draws the input artwork; the
@@ -9,6 +10,7 @@
 
 use crate::background;
 use crate::canvas::Canvas;
+use crate::corner::CornerTheme;
 use crate::input::Input;
 use crate::node::{Node, parse_style, style};
 use crate::skeleton::{Document, Layers, documents};
@@ -27,80 +29,98 @@ pub fn generate(
 	drawn: bool,
 ) -> Vec<Document> {
 	let mut result = Vec::new();
-	for theme in ColorTheme::ALL {
-		let mut folder: Vec<String> =
-			prefix.iter().map(|part| part.to_string()).collect();
-		folder.extend(
-			["icon", "square", theme.folder(), Palette::Brand.folder()]
+	for corner in CornerTheme::ALL {
+		// The input is drawn `square`; the other corner themes round it.
+		let mut cornered = icon.clone();
+		cornered.index = corner.artwork(&icon.index);
+		cornered.template = corner.guides(&icon.template);
+		let icon = &cornered;
+		for theme in ColorTheme::ALL {
+			let mut folder: Vec<String> =
+				prefix.iter().map(|part| part.to_string()).collect();
+			folder.extend(
+				[
+					"icon",
+					corner.folder(),
+					theme.folder(),
+					Palette::Brand.folder(),
+				]
 				.map(String::from),
-		);
-
-		// The icon alone: the input exactly as drawn.
-		let alone = Layers {
-			named_view: icon.named_view.clone(),
-			width: icon.width,
-			height: icon.height,
-			index_style: icon.index_style.clone(),
-			index: if drawn {
-				icon.index.clone()
-			} else {
-				Vec::new()
-			},
-			guide_stroke_width: "0.05".to_string(),
-			template: icon.template.clone(),
-		};
-		result.extend(documents(&folder, theme, &alone));
-
-		// The icon added to the background, on each canvas.
-		for canvas in Canvas::ALL {
-			let base =
-				background::place(background, canvas, icon.width, icon.height);
-			let transform = canvas.transform(icon.width, icon.height);
-			let mut index = Vec::new();
-			if drawn {
-				let own: Vec<(String, String)> = base
-					.index_style
-					.iter()
-					.filter(|property| !icon.index_style.contains(property))
-					.cloned()
-					.collect();
-				index.extend(base.index.iter().map(|node| styled(node, &own)));
-				index.extend(
-					icon.index
-						.iter()
-						.map(|node| placed(node, &transform.text())),
-				);
-			}
-			let mut guides =
-				Node::new("g").attribute("transform", transform.text());
-			if transform.scaled() {
-				guides = guides.attribute(
-					"style",
-					style(&[("stroke-width", "0.05".to_string())]),
-				);
-			}
-			let guides = guides
-				.attribute("inkscape:label", "icon")
-				.children(icon.template.clone());
-			let mut template = vec![guides];
-			template.extend(base.template);
-			let on_background = Layers {
-				named_view: icon.named_view.clone(),
-				width: base.width,
-				height: base.height,
-				index_style: icon.index_style.clone(),
-				index,
-				guide_stroke_width: base.guide_stroke_width,
-				template,
-			};
-			let mut composition = folder.clone();
-			composition.extend(["add", "background"].map(String::from));
-			composition.extend(canvas.folder().map(String::from));
-			composition.extend(
-				["square", theme.folder(), Palette::Background.folder()]
-					.map(String::from),
 			);
-			result.extend(documents(&composition, theme, &on_background));
+
+			// The icon alone: the input exactly as drawn.
+			let alone = Layers {
+				named_view: icon.named_view.clone(),
+				width: icon.width,
+				height: icon.height,
+				index_style: icon.index_style.clone(),
+				index: if drawn {
+					icon.index.clone()
+				} else {
+					Vec::new()
+				},
+				guide_stroke_width: "0.05".to_string(),
+				template: icon.template.clone(),
+			};
+			result.extend(documents(&folder, theme, &alone));
+
+			// The icon added to the background, on each canvas.
+			for canvas in Canvas::ALL {
+				let base = background::place(
+					background,
+					canvas,
+					icon.width,
+					icon.height,
+				);
+				let transform = canvas.transform(icon.width, icon.height);
+				let mut index = Vec::new();
+				if drawn {
+					let own: Vec<(String, String)> = base
+						.index_style
+						.iter()
+						.filter(|property| !icon.index_style.contains(property))
+						.cloned()
+						.collect();
+					index.extend(
+						base.index.iter().map(|node| styled(node, &own)),
+					);
+					index.extend(
+						icon.index
+							.iter()
+							.map(|node| placed(node, &transform.text())),
+					);
+				}
+				let mut guides =
+					Node::new("g").attribute("transform", transform.text());
+				if transform.scaled() {
+					guides = guides.attribute(
+						"style",
+						style(&[("stroke-width", "0.05".to_string())]),
+					);
+				}
+				let guides = guides
+					.attribute("inkscape:label", "icon")
+					.children(icon.template.clone());
+				let mut template = vec![guides];
+				template.extend(base.template);
+				let on_background = Layers {
+					named_view: icon.named_view.clone(),
+					width: base.width,
+					height: base.height,
+					index_style: icon.index_style.clone(),
+					index,
+					guide_stroke_width: base.guide_stroke_width,
+					template,
+				};
+				let mut composition = folder.clone();
+				composition.extend(["add", "background"].map(String::from));
+				composition.extend(canvas.folder().map(String::from));
+				composition.extend(
+					["square", theme.folder(), Palette::Background.folder()]
+						.map(String::from),
+				);
+				result.extend(documents(&composition, theme, &on_background));
+			}
 		}
 	}
 	result

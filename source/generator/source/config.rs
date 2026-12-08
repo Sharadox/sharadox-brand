@@ -3,10 +3,10 @@
 //! weights, canvases, which variants each asset gets and what it exports).
 //!
 //! `default/index.json` is the built-in default: Sharadox's. A brand changes
-//! it with an optional `input/index.json`, merged over the default: objects
-//! merge key by key, anything else (lists, numbers, text) replaces the
-//! default's value. So a brand writes only what differs, for example just
-//! `colorThemes`.
+//! it with an optional `input/index.json`, merged over the default as a
+//! JSON Merge Patch (RFC 7386): objects merge key by key, `null` removes a
+//! key, anything else (lists, numbers, text) replaces the default's value.
+//! So a brand writes only what differs, for example just `colorThemes`.
 //!
 //! Every name used in an asset (a color theme, palette, corner theme,
 //! typeface, weight, casing or canvas) must be defined; the run stops on an
@@ -52,6 +52,10 @@ fn merge(base: &mut Value, overrides: Value) {
 	match (base, overrides) {
 		(Value::Object(base), Value::Object(overrides)) => {
 			for (key, value) in overrides {
+				if value.is_null() {
+					base.remove(&key);
+					continue;
+				}
 				match base.get_mut(&key) {
 					Some(existing) => merge(existing, value),
 					None => {

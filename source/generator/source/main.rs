@@ -88,6 +88,16 @@ fn main() {
 	let mut generated: Vec<String> =
 		GENERATED.iter().map(|folder| folder.to_string()).collect();
 	generated.extend(text.folders);
+	// The output of every input folder is owned too, so a phrase removed from
+	// the configuration disappears.
+	for entry in std::fs::read_dir(&inputs).expect("cannot read input/") {
+		let entry = entry.unwrap();
+		let name = entry.file_name().to_string_lossy().to_string();
+		if entry.path().is_dir() && name != "text" && !generated.contains(&name)
+		{
+			generated.push(name);
+		}
+	}
 	// Characters no longer needed by any asset are deleted too.
 	for entry in std::fs::read_dir(&source).expect("cannot read source/") {
 		let name = entry.unwrap().file_name().to_string_lossy().to_string();

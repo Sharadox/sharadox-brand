@@ -1,16 +1,20 @@
-//! The icon: alone, and added to the background on every canvas.
+//! The icon: alone, and added to the background, as configured (`icon` in
+//! `config.rs`).
 //!
-//! Generated folders, for every corner theme:
-//! - `<prefix>/icon/<corner theme>/<color theme>/brand`
-//! - `…/brand/add/background/[<ratio>/]<corner theme>/<same color
-//!   theme>/background`: every icon is added to the `square` background and
-//!   to the background of its own corner theme (`square` → square;
-//!   `rounded` → square, rounded; `circle` → square, circle).
+//! Generated folders, for every configured corner theme and color theme:
+//! - `icon/<corner theme>/<color theme>/<palette>` (Sharadox: `brand`);
+//! - `…/add/background/[<ratio>/]<corner theme>/<same color
+//!   theme>/<background palette>`, on the configured background corner
+//!   themes (Sharadox: `square` → square; `rounded` → square, rounded;
+//!   `circle` → square, circle) and canvases (Sharadox: `inherit` is not made
+//!   on 16x9 and 9x16).
 //!
-//! `inherit` is not made on the 16x9 and 9x16 canvases.
+//! The input is `input/icon/<sharp corner theme>/<color
+//! theme>/<palette>/add/template/inkscape.svg`, drawn in any color theme.
 
-use crate::canvas::Canvas;
-use crate::compose::compose;
+use crate::background::composition_folder;
+use crate::compose::{compose, compositions};
+use crate::config;
 use crate::corner::CornerTheme;
 use crate::input::Input;
 use crate::skeleton::{Document, Layers, documents};
@@ -18,31 +22,21 @@ use crate::theme::{ColorTheme, Palette};
 
 /// `icon` is the icon input and `background` the background input; see
 /// `compose.rs` for how they are added together.
-pub fn generate(
-	prefix: &[&str],
-	icon: &Input,
-	background: &Input,
-) -> Vec<Document> {
+pub fn generate(icon: &Input, background: &Input) -> Vec<Document> {
+	let settings = &config::get().icon;
+	let palette = Palette::named(&settings.palette);
 	let mut result = Vec::new();
-	for corner in CornerTheme::ALL {
-		// The input is drawn `square`; the other corner themes round it.
+	for corner in CornerTheme::list(&settings.corner_themes) {
+		// The input is drawn sharp; the other corner themes round it.
 		let mut cornered = icon.clone();
 		cornered.index = corner.artwork(&icon.index);
 		cornered.template = corner.guides(&icon.template);
 		let icon = &cornered;
-		// The icon is drawn in `brand`.
-		for theme in ColorTheme::ALL {
-			let mut folder: Vec<String> =
-				prefix.iter().map(|part| part.to_string()).collect();
-			folder.extend(
-				[
-					"icon",
-					corner.folder(),
-					theme.folder(),
-					Palette::Brand.folder(),
-				]
-				.map(String::from),
-			);
+		for theme in ColorTheme::list(&settings.color_themes) {
+			let folder: Vec<String> =
+				["icon", corner.folder(), theme.folder(), palette.folder()]
+					.map(String::from)
+					.to_vec();
 
 			// The icon alone: the input exactly as drawn.
 			let alone = Layers {
@@ -54,25 +48,11 @@ pub fn generate(
 				guide_stroke_width: "0.05".to_string(),
 				template: icon.template.clone(),
 			};
-			result.extend(documents(&folder, theme, &alone));
+			result.extend(documents(&folder, theme, &alone, &settings.exports));
 
-			// The icon added to the `square` background and to the
-			// background of its own corner theme, on each canvas.
-			for (background_corner, canvas) in CornerTheme::ALL
-				.into_iter()
-				.filter(|&background_corner| {
-					background_corner == CornerTheme::Square
-						|| background_corner == corner
-				})
-				.flat_map(|corner| Canvas::ALL.map(|canvas| (corner, canvas)))
-				// `inherit` is not made on the 16x9 and 9x16 canvases.
-				.filter(|&(_, canvas)| {
-					theme != ColorTheme::Inherit
-						|| !matches!(
-							canvas,
-							Canvas::Ratio16x9 | Canvas::Ratio9x16
-						)
-				}) {
+			for (background_corner, canvas) in
+				compositions(&settings.backgrounds, Some(corner), theme)
+			{
 				let on_background = compose(
 					&alone,
 					"icon",
@@ -80,18 +60,17 @@ pub fn generate(
 					canvas,
 					background_corner,
 				);
-				let mut composition = folder.clone();
-				composition.extend(["add", "background"].map(String::from));
-				composition.extend(canvas.folder().map(String::from));
-				composition.extend(
-					[
-						background_corner.folder(),
-						theme.folder(),
-						Palette::Background.folder(),
-					]
-					.map(String::from),
-				);
-				result.extend(documents(&composition, theme, &on_background));
+				result.extend(documents(
+					&composition_folder(
+						&folder,
+						canvas,
+						background_corner,
+						theme,
+					),
+					theme,
+					&on_background,
+					&settings.exports,
+				));
 			}
 		}
 	}

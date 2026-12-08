@@ -1,6 +1,8 @@
 //! Reads a hand-drawn input `inkscape.svg`: the artwork of its `index` layer
 //! and the guides of its `template` group, kept exactly as drawn.
 
+use crate::config;
+use crate::corner::CornerTheme;
 use crate::node::{Node, parse_style};
 use crate::theme::{ColorTheme, Palette};
 use std::path::Path;
@@ -16,7 +18,7 @@ pub struct Input {
 	/// colors as `{background}` and the grid colors as `{foreground}`, so
 	/// every color theme gets them.
 	pub named_view: Node,
-	/// The `index` layer style without `display`, with the `black` color
+	/// The `index` layer style without `display`, with the input color
 	/// theme's colors turned into palette tokens.
 	pub index_style: Vec<(String, String)>,
 	/// The children of the `index` layer.
@@ -25,25 +27,52 @@ pub struct Input {
 	pub template: Vec<Node>,
 }
 
-/// `palette` is the palette the input is drawn in (its path's palette): a
-/// color shared by several palettes (`brand` = `foreground`) becomes that
-/// palette's token.
-pub fn read(path: &Path, palette: Palette) -> Input {
-	let text = std::fs::read_to_string(path).unwrap_or_else(|error| {
-		panic!("cannot read {}: {error}", path.display())
-	});
-	parse(&text, path, palette)
-}
-
-/// Reads the input at `path`, or, when there is none, the built-in default.
-pub fn read_or_default(path: &Path, default: &str, palette: Palette) -> Input {
-	match std::fs::read_to_string(path) {
-		Ok(text) => parse(&text, path, palette),
-		Err(_) => parse(default, Path::new("the built-in default"), palette),
+/// Reads the input of an asset drawn in `palette`:
+/// `<inputs>/<asset>/<sharp corner theme>/<color theme>/<palette>/add/template/inkscape.svg`,
+/// drawn in any color theme that has colors of its own (`black` or `white`).
+/// Its colors become palette tokens using that color theme; a color shared
+/// by several palettes (`brand` = `foreground`) becomes `palette`'s token.
+/// `None` when there is no input; two inputs (two color themes) stop the run.
+pub fn find(inputs: &Path, asset: &str, palette: Palette) -> Option<Input> {
+	let found: Vec<(ColorTheme, std::path::PathBuf)> = ColorTheme::drawable()
+		.into_iter()
+		.map(|theme| {
+			let path = inputs
+				.join(asset)
+				.join(CornerTheme::sharp().folder())
+				.join(theme.folder())
+				.join(palette.folder())
+				.join("add/template/inkscape.svg");
+			(theme, path)
+		})
+		.filter(|(_, path)| path.exists())
+		.collect();
+	match found.as_slice() {
+		[] => None,
+		[(theme, path)] => {
+			let text = std::fs::read_to_string(path).unwrap_or_else(|error| {
+				panic!("cannot read {}: {error}", path.display())
+			});
+			Some(parse(&text, path, Some(*theme), palette))
+		}
+		_ => panic!(
+			"the `{asset}` input exists in more than one color theme; keep one"
+		),
 	}
 }
 
-fn parse(text: &str, path: &Path, palette: Palette) -> Input {
+/// Reads a built-in default input. Its colors are not tied to a color theme:
+/// every color of the `index` layer style becomes `palette`'s token.
+pub fn default(text: &str, palette: Palette) -> Input {
+	parse(text, Path::new("the built-in default"), None, palette)
+}
+
+fn parse(
+	text: &str,
+	path: &Path,
+	theme: Option<ColorTheme>,
+	palette: Palette,
+) -> Input {
 	let document = roxmltree::Document::parse(text).unwrap_or_else(|error| {
 		panic!("cannot parse {}: {error}", path.display())
 	});
@@ -79,11 +108,14 @@ fn parse(text: &str, path: &Path, palette: Palette) -> Input {
 		.into_iter()
 		.filter(|(property, _)| property != "display")
 		.map(|(property, value)| {
-			let value = std::iter::once(palette)
-				.chain(Palette::ALL)
-				.find(|palette| ColorTheme::Black.hex(*palette) == value)
-				.map_or(value, |palette| palette.token());
-			(property, value)
+			let token = match theme {
+				Some(theme) => std::iter::once(palette)
+					.chain(Palette::all())
+					.find(|palette| theme.hex(*palette) == value)
+					.map(|palette| palette.token()),
+				None => value.starts_with('#').then(|| palette.token()),
+			};
+			(property, token.unwrap_or(value))
 		})
 		.collect(),
 		index: elements(group("index")),
@@ -91,13 +123,16 @@ fn parse(text: &str, path: &Path, palette: Palette) -> Input {
 	}
 }
 
-/// Page and desk colors take the background palette; grid colors take the
-/// foreground palette.
+/// Page and desk colors take the configured editor page palette
+/// (`background`); grid colors take the grid palette (`foreground`).
 fn tokenized(mut node: Node) -> Node {
+	let editor = &config::get().editor;
 	let token = |key: &str| match key {
-		"pagecolor" | "inkscape:deskcolor" => Some(Palette::Background.token()),
+		"pagecolor" | "inkscape:deskcolor" => {
+			Some(Palette::named(&editor.page).token())
+		}
 		"color" | "empcolor" if node.name == "inkscape:grid" => {
-			Some(Palette::Foreground.token())
+			Some(Palette::named(&editor.grid).token())
 		}
 		_ => None,
 	};

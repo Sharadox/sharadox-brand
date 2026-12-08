@@ -1,60 +1,75 @@
 //! Backgrounds an asset can be placed on, and the placement math.
+//!
+//! The `padded` canvas is the asset plus the configured padding on every
+//! side, unscaled. The ratio canvases (`1x1`, `16x9`, `9x16` by default) are
+//! configured with their pixel size.
 
+use crate::config;
 use crate::node::number;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Canvas {
-	/// No ratio: the asset plus 16 padding on every side, no scaling.
 	Padded,
-	Ratio1x1,
-	Ratio16x9,
-	Ratio9x16,
+	/// A configured ratio canvas (its position in `canvases`).
+	Ratio(usize),
 }
 
-/// Padding of the padded canvas: the minimum padding of every display asset.
-pub const PADDING: f64 = 16.0;
-
-/// Guide strokes on 1080-based canvases are scaled by this (1080 / 32).
-const GUIDE_SCALE: &str = "33.75";
+/// The guides are drawn for a 32-unit base: on a ratio canvas their stroke
+/// is scaled by the canvas's shorter side / 32 (1080 / 32 = 33.75).
+const GUIDE_BASE: f64 = 32.0;
 
 impl Canvas {
-	pub const ALL: [Canvas; 4] = [
-		Canvas::Padded,
-		Canvas::Ratio1x1,
-		Canvas::Ratio16x9,
-		Canvas::Ratio9x16,
-	];
+	/// `padded`, then every ratio canvas, in the configured order.
+	pub fn all() -> Vec<Canvas> {
+		std::iter::once(Canvas::Padded)
+			.chain((0..config::get().canvases.len()).map(Canvas::Ratio))
+			.collect()
+	}
+
+	/// The configuration name: `padded` or the ratio.
+	pub fn name(self) -> &'static str {
+		match self {
+			Canvas::Padded => "padded",
+			Canvas::Ratio(index) => &config::get().canvases[index].name,
+		}
+	}
 
 	/// The ratio folder, empty for the padded canvas.
 	pub fn folder(self) -> Option<&'static str> {
 		match self {
 			Canvas::Padded => None,
-			Canvas::Ratio1x1 => Some("1x1"),
-			Canvas::Ratio16x9 => Some("16x9"),
-			Canvas::Ratio9x16 => Some("9x16"),
+			Canvas::Ratio(_) => Some(self.name()),
 		}
 	}
 
 	/// The canvas size for an asset of the given size.
 	pub fn size(self, width: f64, height: f64) -> (f64, f64) {
 		match self {
-			Canvas::Padded => (width + 2.0 * PADDING, height + 2.0 * PADDING),
-			Canvas::Ratio1x1 => (1080.0, 1080.0),
-			Canvas::Ratio16x9 => (1920.0, 1080.0),
-			Canvas::Ratio9x16 => (1080.0, 1920.0),
+			Canvas::Padded => {
+				let padding = config::get().padding;
+				(width + 2.0 * padding, height + 2.0 * padding)
+			}
+			Canvas::Ratio(index) => {
+				let canvas = &config::get().canvases[index];
+				(canvas.width, canvas.height)
+			}
 		}
 	}
 
-	/// The asset transform: padded = `translate(16 16)`; ratios = as large as
-	/// possible without exceeding 50% of the canvas width or height, centered.
+	/// The asset transform: padded = `translate(padding padding)`; ratios =
+	/// as large as possible without exceeding 50% of the canvas width or
+	/// height, centered.
 	pub fn transform(self, width: f64, height: f64) -> Transform {
 		match self {
-			Canvas::Padded => Transform {
-				x: PADDING,
-				y: PADDING,
-				scale: 1.0,
-			},
-			_ => {
+			Canvas::Padded => {
+				let padding = config::get().padding;
+				Transform {
+					x: padding,
+					y: padding,
+					scale: 1.0,
+				}
+			}
+			Canvas::Ratio(_) => {
 				let (canvas_width, canvas_height) = self.size(width, height);
 				let scale = (canvas_width / 2.0 / width)
 					.min(canvas_height / 2.0 / height);
@@ -71,7 +86,13 @@ impl Canvas {
 	pub fn guide_stroke_width(self) -> String {
 		match self {
 			Canvas::Padded => "0.05".to_string(),
-			_ => format!("calc(0.05 * {GUIDE_SCALE})"),
+			Canvas::Ratio(_) => {
+				let (width, height) = self.size(0.0, 0.0);
+				format!(
+					"calc(0.05 * {})",
+					number(width.min(height) / GUIDE_BASE)
+				)
+			}
 		}
 	}
 }

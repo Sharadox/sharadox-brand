@@ -76,7 +76,7 @@ Since 2026-12-08 the assets are **generated**, one asset type at a time:
   ratio, language, description kind and so on.
 - A color theme defines **color palettes** (also called color profiles; the
   concept has no final name yet), for example `background`, `foreground`, `brand`,
-  `middleground`; later perhaps `brand`, `information`, `success`, `warn`,
+  `middleground`; later perhaps `information`, `success`, `warn`,
   `error`. A palette exists **inside** a color theme: see [Colors](#colors).
 - Font weights: `text` = 400 (the default), `interactive` = 500,
   `emphasis` = 600.

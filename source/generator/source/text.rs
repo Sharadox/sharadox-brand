@@ -170,7 +170,7 @@ impl Asset<'_> {
 		background_corners: Vec<CornerTheme>,
 		result: &mut Vec<Document>,
 	) {
-		for theme in ColorTheme::ALL {
+		for theme in ColorTheme::FIXED {
 			for &palette in palettes {
 				let mut path = folder.to_vec();
 				path.extend(

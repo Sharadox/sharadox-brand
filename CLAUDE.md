@@ -68,7 +68,9 @@ Since 2026-12-08 the assets are **generated**, one asset type at a time:
   was confusing. Say "theme".)
   - **color theme**: `black` (the dark theme, default), `white` (the light
     theme), `inherit` (follows the system preference: `white` by default,
-    `black` when dark mode is preferred).
+    `black` when dark mode is preferred). **`inherit` exists only on icons**
+    (Sharadox and generic, alone and on backgrounds; user rule,
+    2026-12-08); every other asset is `black` and `white` only.
   - **corner theme**: `square` (corner radius 0), `rounded` (radius 1),
     `circle` (radius 2).
   - **typeface theme**: `sans-serif` = Geist, `monospace` = Geist Mono.
@@ -294,10 +296,9 @@ Modules:
       **only the `emphasis` weight (600) and the `emphasis` casing
       (`Sharadox`)**, only `brand`, with compositions on every canvas and
       every background corner theme.
-    - Description: `sharadox/description/<english|portuguese>/sans-serif/text/uppercase/<color theme>/<middleground|foreground>`:
-      **only the `text` weight (400)**, only `uppercase`, in `middleground`
-      (no background compositions) and in `foreground` (with compositions on
-      every canvas and every background corner theme).
+    - Description: `sharadox/description/<english|portuguese>/sans-serif/text/uppercase/<color theme>/middleground`:
+      **only the `text` weight (400)**, only `uppercase`, only
+      `middleground`, **no background compositions**.
   - Text separator: `sharadox/text/separator/index.txt` (no trailing
     newline), written by the generator from
     `input/sharadox/text/separator/index.txt`, or the middle dot `·` when that

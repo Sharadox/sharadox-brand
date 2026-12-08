@@ -120,7 +120,7 @@ pub fn generate(prefix: &[&str], input: &Input, drawn: bool) -> Vec<Document> {
 	};
 	let mut result = Vec::new();
 	for corner in CornerTheme::ALL {
-		for theme in ColorTheme::ALL {
+		for theme in ColorTheme::FIXED {
 			for &palette in &palettes {
 				for canvas in Canvas::ALL {
 					let mut layers =

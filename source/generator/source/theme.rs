@@ -18,6 +18,10 @@ impl ColorTheme {
 	pub const ALL: [ColorTheme; 3] =
 		[ColorTheme::Black, ColorTheme::White, ColorTheme::Inherit];
 
+	/// The color themes of every asset that is not an icon: `inherit` exists
+	/// only on icons (user rule).
+	pub const FIXED: [ColorTheme; 2] = [ColorTheme::Black, ColorTheme::White];
+
 	pub fn folder(self) -> &'static str {
 		match self {
 			ColorTheme::Black => "black",

@@ -111,10 +111,7 @@ fn main() {
 			)),
 			weights: vec![Weight::Text],
 			casings: vec![Casing::Uppercase],
-			palettes: vec![
-				(Palette::Middleground, false),
-				(Palette::Foreground, true),
-			],
+			palettes: vec![(Palette::Middleground, false)],
 			typefaces: vec![Typeface::SansSerif],
 		});
 	}

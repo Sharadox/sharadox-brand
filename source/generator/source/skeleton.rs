@@ -1,5 +1,5 @@
 //! The fixed `inkscape.svg` skeleton shared by every asset: root, editor
-//! settings, the `index` layer (artwork) and the `template` group (guides),
+//! settings (read from the input), the `index` layer (artwork) and the `template` group (guides),
 //! plus the 3 variants of every asset folder.
 
 use crate::node::{Node, number, style};
@@ -30,6 +30,8 @@ impl Variant {
 
 /// Everything that differs between assets.
 pub struct Layers {
+	/// Editor settings, read from the input (`sodipodi:namedview`).
+	pub named_view: Node,
 	pub width: f64,
 	pub height: f64,
 	/// `index` layer style, without `display`.
@@ -123,48 +125,9 @@ pub fn document(layers: &Layers, variant: Variant) -> Node {
 			"xmlns:sodipodi",
 			"http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd",
 		)
-		.child(named_view())
+		.child(layers.named_view.clone())
 		.child(index)
 		.child(template)
-}
-
-/// Inkscape editor settings. Page and desk use the background palette; the
-/// grid uses the foreground palette.
-fn named_view() -> Node {
-	let background = Palette::Background.token();
-	let foreground = Palette::Foreground.token();
-	let grid = Node::new("inkscape:grid")
-		.attribute("units", "px")
-		.attribute("originx", "0")
-		.attribute("originy", "0")
-		.attribute("spacingx", "1")
-		.attribute("spacingy", "1")
-		.attribute("color", foreground.clone())
-		.attribute("opacity", "0.1")
-		.attribute("empspacing", "8")
-		.attribute("empcolor", foreground)
-		.attribute("empopacity", "0.2")
-		.attribute("enabled", "true")
-		.attribute("visible", "true");
-	Node::new("sodipodi:namedview")
-		.attribute("guidecolor", GUIDE)
-		.attribute("guideopacity", "1")
-		.attribute("guidehicolor", GUIDE)
-		.attribute("guidehiopacity", "1")
-		.attribute("showgrid", "true")
-		.attribute("pagecolor", background.clone())
-		.attribute("bordercolor", GUIDE)
-		.attribute("borderopacity", "1")
-		.attribute("borderlayer", "true")
-		.attribute("showborder", "true")
-		.attribute("inkscape:document-units", "px")
-		.attribute("inkscape:deskcolor", background)
-		.attribute("inkscape:pagecheckerboard", "0")
-		.attribute("inkscape:pageopacity", "0")
-		.attribute("inkscape:showpageshadow", "0")
-		.attribute("inkscape:export-bgcolor", "#00000000")
-		.attribute("inkscape:current-layer", "index")
-		.child(grid)
 }
 
 /// `<rect x y width height rx ry …>` with every geometry attribute written.

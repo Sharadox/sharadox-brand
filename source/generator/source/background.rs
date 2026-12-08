@@ -5,15 +5,21 @@
 //! The padded canvas is the icon size plus the padding: 64×64.
 
 use crate::canvas::Canvas;
+use crate::node::Node;
 use crate::skeleton::{Document, Layers, canvas_guides, documents, rectangle};
 use crate::theme::{ColorTheme, Palette};
 
-pub fn generate(icon_width: f64, icon_height: f64) -> Vec<Document> {
+pub fn generate(
+	icon_width: f64,
+	icon_height: f64,
+	named_view: &Node,
+) -> Vec<Document> {
 	let mut result = Vec::new();
 	for theme in ColorTheme::ALL {
 		for canvas in Canvas::ALL {
 			let (width, height) = canvas.size(icon_width, icon_height);
 			let layers = Layers {
+				named_view: named_view.clone(),
 				width,
 				height,
 				index_style: vec![

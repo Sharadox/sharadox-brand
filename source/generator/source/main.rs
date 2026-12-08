@@ -43,7 +43,11 @@ fn main() {
 	let mut documents: Vec<Document> = Vec::new();
 	documents.extend(icon::generate(&["sharadox"], &icon_input, true));
 	documents.extend(icon::generate(&[], &icon_input, false));
-	documents.extend(background::generate(icon_input.width, icon_input.height));
+	documents.extend(background::generate(
+		icon_input.width,
+		icon_input.height,
+		&icon_input.named_view,
+	));
 
 	for folder in GENERATED {
 		let folder = source.join(folder);
@@ -83,8 +87,8 @@ fn main() {
 	}
 }
 
-/// Square assets get 16, 32, 48 and 1080 PNGs plus a favicon; other canvases
-/// get one PNG at their own size.
+/// Square assets get 16, 32 and 48 PNGs plus a favicon, and a 1080×1080
+/// `index.png`; other canvases get one `index.png` at their own size.
 fn job(folder: PathBuf, document: &Document) -> Job {
 	let (width, height) = (document.width as u32, document.height as u32);
 	if width == height {
@@ -94,6 +98,7 @@ fn job(folder: PathBuf, document: &Document) -> Job {
 				.map(|side| Image {
 					width: side,
 					height: side,
+					index: side == 1080,
 				})
 				.into(),
 			favicon: true,
@@ -101,7 +106,11 @@ fn job(folder: PathBuf, document: &Document) -> Job {
 	} else {
 		Job {
 			folder,
-			images: vec![Image { width, height }],
+			images: vec![Image {
+				width,
+				height,
+				index: true,
+			}],
 			favicon: false,
 		}
 	}

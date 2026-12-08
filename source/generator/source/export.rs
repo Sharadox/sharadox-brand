@@ -62,15 +62,21 @@ pub fn prettier(repository: &Path, folders: &[PathBuf]) {
 	run(&mut command);
 }
 
-/// One PNG to export: its size and file name (`<width>x<height>.png`).
+/// One PNG to export: its size, and whether it is the asset's main PNG
+/// (`index.png`); the others are named `<width>x<height>.png`.
 pub struct Image {
 	pub width: u32,
 	pub height: u32,
+	pub index: bool,
 }
 
 impl Image {
 	pub fn name(&self) -> String {
-		format!("{}x{}.png", self.width, self.height)
+		if self.index {
+			"index.png".to_string()
+		} else {
+			format!("{}x{}.png", self.width, self.height)
+		}
 	}
 }
 

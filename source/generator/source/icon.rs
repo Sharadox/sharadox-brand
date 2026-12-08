@@ -75,7 +75,14 @@ pub fn generate(
 						|| background_corner == corner
 				})
 				.flat_map(|corner| Canvas::ALL.map(|canvas| (corner, canvas)))
-			{
+				// `inherit` is not made on the 16x9 and 9x16 canvases.
+				.filter(|&(_, canvas)| {
+					theme != ColorTheme::Inherit
+						|| !matches!(
+							canvas,
+							Canvas::Ratio16x9 | Canvas::Ratio9x16
+						)
+				}) {
 				let on_background = compose(
 					&alone,
 					"icon",

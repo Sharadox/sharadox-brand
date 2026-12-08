@@ -69,8 +69,8 @@ Since 2026-12-08 the assets are **generated**, one asset type at a time:
   - **color theme**: `black` (the dark theme, default), `white` (the light
     theme), `inherit` (follows the system preference: `white` by default,
     `black` when dark mode is preferred). **`inherit` exists only on icons**
-    (Sharadox and generic, alone and on backgrounds; user rule,
-    2026-12-08); every other asset is `black` and `white` only.
+    (Sharadox and generic, alone and on the padded and 1x1 backgrounds, not
+    on 16x9 or 9x16; user rule, 2026-12-08); every other asset is `black` and `white` only.
   - **corner theme**: `square` (corner radius 0), `rounded` (radius 1),
     `circle` (radius 2).
   - **typeface theme**: `sans-serif` = Geist, `monospace` = Geist Mono.

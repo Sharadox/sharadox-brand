@@ -13,9 +13,20 @@ use crate::node::{Node, style};
 use crate::skeleton::{Document, Layers, canvas_guides, documents, rectangle};
 use crate::theme::{ColorTheme, Palette};
 
+/// The `index` layer style, alone and in compositions. `fill-rule` sits on
+/// the layer (the highest element possible); on the background rect it
+/// changes nothing.
+fn index_style() -> Vec<(&'static str, String)> {
+	vec![
+		("fill", Palette::Foreground.token()),
+		("fill-rule", "evenodd".to_string()),
+		("stroke", "none".to_string()),
+		("stroke-width", "0".to_string()),
+	]
+}
+
 pub fn generate(prefix: &[&str], input: &Input, drawn: bool) -> Vec<Document> {
 	let mut result = Vec::new();
-	let foreground = Palette::Foreground.token();
 	let background = Palette::Background.token();
 	for theme in ColorTheme::ALL {
 		let mut folder: Vec<String> =
@@ -34,12 +45,7 @@ pub fn generate(prefix: &[&str], input: &Input, drawn: bool) -> Vec<Document> {
 		let alone = Layers {
 			width: input.width,
 			height: input.height,
-			index_style: vec![
-				("fill", foreground.clone()),
-				("fill-rule", "evenodd".to_string()),
-				("stroke", "none".to_string()),
-				("stroke-width", "0".to_string()),
-			],
+			index_style: index_style(),
 			index: if drawn {
 				input.index.clone()
 			} else {
@@ -64,13 +70,12 @@ pub fn generate(prefix: &[&str], input: &Input, drawn: bool) -> Vec<Document> {
 						)
 						.attribute("inkscape:label", "background"),
 				);
-				index.extend(input.index.iter().map(|node| {
-					placed(
-						node,
-						&transform.text(),
-						&[("fill-rule", "evenodd".to_string())],
-					)
-				}));
+				index.extend(
+					input
+						.index
+						.iter()
+						.map(|node| placed(node, &transform.text())),
+				);
 			}
 			let mut guides =
 				Node::new("g").attribute("transform", transform.text());
@@ -88,11 +93,7 @@ pub fn generate(prefix: &[&str], input: &Input, drawn: bool) -> Vec<Document> {
 			let on_background = Layers {
 				width,
 				height,
-				index_style: vec![
-					("fill", foreground.clone()),
-					("stroke", "none".to_string()),
-					("stroke-width", "0".to_string()),
-				],
+				index_style: index_style(),
 				index,
 				guide_stroke_width: canvas.guide_stroke_width(),
 				template,
@@ -110,35 +111,20 @@ pub fn generate(prefix: &[&str], input: &Input, drawn: bool) -> Vec<Document> {
 	result
 }
 
-/// Adds a transform and style properties to a drawn element, keeping the
-/// attribute order: geometry, `transform`, `style`, then `inkscape:*`.
-fn placed(node: &Node, transform: &str, properties: &[(&str, String)]) -> Node {
+/// Adds a transform to a drawn element, keeping the attribute order:
+/// geometry, `transform`, `style`, then `inkscape:*`.
+fn placed(node: &Node, transform: &str) -> Node {
 	let mut result = Node::new(&node.name);
 	let mut added = false;
 	for (key, value) in &node.attributes {
 		if !added && (key == "style" || key.contains(':')) {
 			result = result.attribute("transform", transform);
-			if key != "style" {
-				result = result.attribute("style", style(properties));
-			}
 			added = true;
 		}
-		if key == "style" {
-			let mut merged = crate::node::parse_style(value);
-			merged.extend(
-				properties
-					.iter()
-					.map(|(key, value)| (key.to_string(), value.clone())),
-			);
-			result = result.attribute("style", style(&merged));
-		} else {
-			result = result.attribute(key, value.clone());
-		}
+		result = result.attribute(key, value.clone());
 	}
 	if !added {
-		result = result
-			.attribute("transform", transform)
-			.attribute("style", style(properties));
+		result = result.attribute("transform", transform);
 	}
 	result.children(node.children.clone())
 }

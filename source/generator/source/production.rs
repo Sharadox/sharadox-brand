@@ -1,58 +1,129 @@
 //! Turns an `inkscape.svg` tree into the production `index.svg` tree, by
 //! editing the code directly (no Inkscape export):
 //! - drops the editor settings and every `inkscape:`/`sodipodi:` attribute;
-//! - drops hidden elements (`display: none`);
+//! - guides become `<line>`s: inkscape.svg keeps a hidden `<line>` next to an
+//!   editable `<path>` (Inkscape only edits paths); index.svg keeps the line;
+//! - drops other hidden elements (`display: none`);
 //! - turns `style` properties into SVG attributes, in the same order;
 //! - writes colors as `rgb(r g b)` and evaluates `calc(a * b)`;
-//! - unwraps groups left without attributes, and drops empty groups;
-//! - `inherit`: palette colors become CSS classes in a `<style>` that shows
-//!   the `white` color theme by default and `black` in dark mode.
+//! - keeps a `<g>` only when it is needed to select a part of the asset:
+//!   groups without attributes are unwrapped, empty groups dropped, and when
+//!   only one of the `index`/`template` groups is left, its attributes move up
+//!   to `<svg>`;
+//! - `inherit`: the theme colors (the only thing that needs CSS) go into a
+//!   `<style>` on `:root`, or on a structural selector when one element needs
+//!   its own color. `white` is the default, `black` is inside
+//!   `@media (prefers-color-scheme: dark)`. No classes.
 
 use crate::node::{Node, number, parse_style};
-use crate::theme::{ColorTheme, Palette, resolve, rgb};
+use crate::theme::{ColorTheme, Palette, rgb};
 
 pub fn index(tree: &Node, theme: ColorTheme) -> Node {
-	let mut classes: Vec<(String, String, Palette)> = Vec::new();
-	let source = if theme == ColorTheme::Inherit {
-		tree.clone()
-	} else {
-		resolve(tree, theme)
-	};
-	let mut root = convert(&source, &mut classes)
+	let mut root = convert(tree)
 		.into_iter()
 		.next()
 		.expect("the root is never hidden");
-	if !classes.is_empty() {
+	lift_single_group(&mut root);
+	let mut rules: Vec<(String, String, Palette)> = Vec::new();
+	colors(&mut root, ":root", theme, &mut rules);
+	if !rules.is_empty() {
 		root.children
-			.insert(0, Node::new("style").text(css(&classes)));
+			.insert(0, Node::new("style").text(css(&rules)));
 	}
 	root
 }
 
-fn css(classes: &[(String, String, Palette)]) -> String {
-	let rules = |theme: ColorTheme| {
-		classes
+/// `index` and `template` are both kept only when both are present: each
+/// can then be selected on its own. A single one is not needed: `<svg>`
+/// selects it, so its attributes move up to `<svg>`.
+fn lift_single_group(root: &mut Node) {
+	if root.children.len() == 1 && root.children[0].name == "g" {
+		let group = root.children.remove(0);
+		root.attributes.extend(group.attributes);
+		root.children = group.children;
+	}
+}
+
+/// Resolves palette tokens: `rgb(…)` for `black` and `white`; for `inherit`,
+/// a CSS rule on the element's selector (the attribute is removed).
+fn colors(
+	node: &mut Node,
+	selector: &str,
+	theme: ColorTheme,
+	rules: &mut Vec<(String, String, Palette)>,
+) {
+	let mut kept = Vec::new();
+	for (key, value) in node.attributes.drain(..) {
+		match Palette::from_token(&value) {
+			Some(palette) if theme == ColorTheme::Inherit => {
+				rules.push((selector.to_string(), key, palette));
+			}
+			Some(palette) => {
+				kept.push((key, rgb(theme.hex(palette)).unwrap()));
+			}
+			None => kept.push((key, value)),
+		}
+	}
+	node.attributes = kept;
+	let names: Vec<String> = node
+		.children
+		.iter()
+		.map(|child| child.name.clone())
+		.collect();
+	for (position, child) in node.children.iter_mut().enumerate() {
+		let same: Vec<usize> = (0..names.len())
+			.filter(|&other| names[other] == child.name)
+			.collect();
+		let mut part = child.name.clone();
+		if same.len() > 1 {
+			let order =
+				same.iter().position(|&other| other == position).unwrap();
+			if order == 0 {
+				part.push_str(":first-of-type");
+			} else {
+				part.push_str(&format!(":nth-of-type({})", order + 1));
+			}
+		}
+		colors(child, &format!("{selector} > {part}"), theme, rules);
+	}
+}
+
+/// The default (`white`) rules, a blank line, then the dark-mode (`black`)
+/// rules. Prettier formats it afterwards.
+fn css(rules: &[(String, String, Palette)]) -> String {
+	let block = |theme: ColorTheme, indent: &str| {
+		let mut selectors: Vec<&str> = Vec::new();
+		for (selector, ..) in rules {
+			if !selectors.contains(&selector.as_str()) {
+				selectors.push(selector);
+			}
+		}
+		selectors
 			.iter()
-			.map(|(class, property, palette)| {
-				format!(
-					".{class} {{ {property}: {}; }}",
-					rgb(theme.hex(*palette)).unwrap()
-				)
+			.map(|selector| {
+				let declarations: Vec<String> = rules
+					.iter()
+					.filter(|(other, ..)| other == selector)
+					.map(|(_, property, palette)| {
+						format!(
+							"{property}: {};",
+							rgb(theme.hex(*palette)).unwrap()
+						)
+					})
+					.collect();
+				format!("{indent}{selector} {{ {} }}", declarations.join(" "))
 			})
 			.collect::<Vec<_>>()
-			.join(" ")
+			.join("\n")
 	};
 	format!(
-		"{} @media (prefers-color-scheme: dark) {{ {} }}",
-		rules(ColorTheme::White),
-		rules(ColorTheme::Black)
+		"\n{}\n\n@media (prefers-color-scheme: dark) {{\n{}\n}}\n",
+		block(ColorTheme::White, ""),
+		block(ColorTheme::Black, "\t")
 	)
 }
 
-fn convert(
-	node: &Node,
-	classes: &mut Vec<(String, String, Palette)>,
-) -> Vec<Node> {
+fn convert(node: &Node) -> Vec<Node> {
 	if node.name.contains(':') {
 		return Vec::new();
 	}
@@ -68,31 +139,16 @@ fn convert(
 			attributes.push((key.clone(), value.clone()));
 			continue;
 		}
-		let mut class_names = Vec::new();
-		let mut presentation = Vec::new();
 		for (property, value) in parse_style(value) {
 			if property == "display" && value == "none" {
 				return Vec::new();
 			}
-			if let Some(palette) = Palette::from_token(&value) {
-				let class = format!("{}-{property}", palette.folder());
-				if !classes.iter().any(|(name, ..)| *name == class) {
-					classes.push((class.clone(), property.clone(), palette));
-				}
-				class_names.push(class);
-			} else {
-				presentation.push((property, attribute_value(&value)));
-			}
+			attributes.push((property, attribute_value(&value)));
 		}
-		if !class_names.is_empty() {
-			attributes.push(("class".to_string(), class_names.join(" ")));
-		}
-		attributes.extend(presentation);
 	}
-	let children: Vec<Node> = node
-		.children
+	let children: Vec<Node> = guide_lines(&node.children)
 		.iter()
-		.flat_map(|child| convert(child, classes))
+		.flat_map(convert)
 		.collect();
 	if node.name == "g" {
 		if children.is_empty() {
@@ -108,6 +164,85 @@ fn convert(
 		children,
 		text: node.text.clone(),
 	}]
+}
+
+/// Among siblings, a hidden `<line>` and a `<path d="M x1 y1 L x2 y2">` with
+/// the same points are one guide: the line is kept (made visible) and the
+/// path is dropped.
+fn guide_lines(children: &[Node]) -> Vec<Node> {
+	let points = |line: &Node| -> Option<String> {
+		let value = |key: &str| {
+			line.attributes
+				.iter()
+				.find(|(name, _)| name == key)
+				.map(|(_, value)| value.clone())
+		};
+		Some(format!(
+			"M {} {} L {} {}",
+			value("x1")?,
+			value("y1")?,
+			value("x2")?,
+			value("y2")?
+		))
+	};
+	let path_d = |path: &Node| {
+		path.attributes
+			.iter()
+			.find(|(name, _)| name == "d")
+			.map(|(_, value)| value.clone())
+	};
+	let lines: Vec<String> = children
+		.iter()
+		.filter(|child| child.name == "line")
+		.filter_map(points)
+		.collect();
+	let paths: Vec<String> = children
+		.iter()
+		.filter(|child| child.name == "path")
+		.filter_map(path_d)
+		.collect();
+	children
+		.iter()
+		.filter(|child| {
+			!(child.name == "path"
+				&& path_d(child).is_some_and(|d| lines.contains(&d)))
+		})
+		.map(|child| {
+			if child.name == "line"
+				&& points(child).is_some_and(|d| paths.contains(&d))
+			{
+				visible(child)
+			} else {
+				child.clone()
+			}
+		})
+		.collect()
+}
+
+/// Removes `display: none` from an element's style.
+fn visible(node: &Node) -> Node {
+	let mut result = node.clone();
+	result.attributes = node
+		.attributes
+		.iter()
+		.filter_map(|(key, value)| {
+			if key != "style" {
+				return Some((key.clone(), value.clone()));
+			}
+			let properties: Vec<(String, String)> = parse_style(value)
+				.into_iter()
+				.filter(|(property, value)| {
+					!(property == "display" && value == "none")
+				})
+				.collect();
+			if properties.is_empty() {
+				None
+			} else {
+				Some((key.clone(), crate::node::style(&properties)))
+			}
+		})
+		.collect();
+	result
 }
 
 fn attribute_value(value: &str) -> String {

@@ -237,7 +237,9 @@ Modules:
   base asset for them), other palettes on these assets, the generic
   background, name, letters, logotype, description, text.
 - Check: the generated `black` `inkscape.svg` files were byte-identical to the
-  human's manual files before those were deleted from `source/old`.
+  human's manual files before those were deleted from `source/old`. Since
+  then, on the user's request, `fill-rule: evenodd` sits on the composition
+  `index` layer instead of on the icon path (it renders the same).
 
 ### Adding a new asset type
 
@@ -315,14 +317,16 @@ Modules:
   groups.
 - When the item contains text, the 3 font properties `font-family`,
   `font-weight` and `font-size` always appear together, on the `index` layer.
-- Inner elements carry only the overrides they need: `style="display: none"`,
-  `style="fill-rule: evenodd"`, `style="fill: {background}"`,
+- **Styling goes on the highest element possible.** In `inkscape.svg` that is
+  the `index` layer and the `template` group, never `<svg>`, because the
+  Inkscape GUI ignores styles there. Inner elements carry only the overrides
+  they need: `style="display: none"`, `style="fill: {background}"`,
   `style="stroke-width: 0.05"`.
 - Layer styles by kind:
   - Text `index` layer:
     `font-family: Geist; font-weight: 600; font-size: 22px; fill: …; stroke: none; stroke-width: 0`.
     Monospace uses `font-family: Geist Mono`.
-  - Icon `index` layer (icon file alone):
+  - Icon `index` layer (alone and in compositions):
     `fill: {foreground}; fill-rule: evenodd; stroke: none; stroke-width: 0`.
   - Background `index` layer: `fill: {background}; stroke: none; stroke-width: 0`.
   - `template` group: `fill: none; stroke: #00ffff; stroke-width: 0.05`.
@@ -346,20 +350,33 @@ Inkscape export (`production.rs`):
 - The root keeps only `xmlns` and `viewBox`, with no width or height.
 - The editor settings and every `inkscape:`, `sodipodi:` and `xmlns:`
   attribute are removed.
-- Hidden elements (`display: none`) are removed: the hidden layer and the
-  duplicate guide `<line>`s, keeping the `<path>`s. For text, the outline
-  paths will be kept instead of the `<text>`.
+- Guides are `<line>`s, never `<path>`s. `inkscape.svg` draws each straight
+  guide twice, a hidden `<line>` plus a `<path>`, only because Inkscape can
+  edit paths but not lines. `index.svg` keeps the line (made visible) and
+  drops the path.
+- Other hidden elements (`display: none`) are removed, such as the hidden
+  layer. For text, the outline paths will be kept instead of the `<text>`.
 - `style` becomes SVG presentation attributes, in the same order:
   `fill="rgb(255 255 255)" fill-rule="evenodd" stroke="none" stroke-width="0"`.
 - Colors are written as `rgb(r g b)`, with spaces and no commas. `calc(a * b)`
   is evaluated (`1.6875`).
 - `x`, `y`, `rx` and `ry` are always present, even when they are 0.
-- Groups left without attributes are unwrapped, and empty groups are dropped.
-- **`inherit`**: this is the only file of an `inherit` folder. Palette colors
-  become classes named `<palette>-<property>` (e.g. `foreground-fill`). A
-  `<style>` shows the `white` values by default and the `black` values inside
-  `@media (prefers-color-scheme: dark)`. It is the only `index.svg` that uses
-  CSS.
+- **A `<g>` is kept only when it is needed to select a part of the asset.**
+  - When both the `index` and `template` groups are present (`add/template`),
+    both are kept, so each can be selected on its own.
+  - When only one is left, it is dropped and its attributes move up to
+    `<svg>` (the highest element possible).
+  - Groups without attributes are unwrapped and empty groups are dropped. A
+    group that carries something its children need (such as the guide
+    group's `transform`) stays.
+- **`inherit`**: this is the only file of an `inherit` folder.
+  - `<style>` is used only for what strictly needs CSS: the theme colors.
+    Everything else stays SVG attributes.
+  - No classes or ids. Rules target the highest element possible: `:root` by
+    default, otherwise a structural selector such as `:root > rect` or
+    `:root > g:first-of-type > rect`.
+  - The `white` rules come first, then a blank line, then the `black` rules
+    inside `@media (prefers-color-scheme: dark)`.
 
 ## Colors
 
@@ -426,9 +443,9 @@ Inkscape export (`production.rs`):
 ### Composition layout (`add/background/…`)
 
 ```svg
-<g style="fill: {foreground}; stroke: none; stroke-width: 0" inkscape:groupmode="layer" inkscape:label="index" …>
+<g style="fill: {foreground}; fill-rule: evenodd; stroke: none; stroke-width: 0" inkscape:groupmode="layer" inkscape:label="index" …>
 	<rect … style="fill: {background}" inkscape:label="background" />
-	<path d="…" transform="…" style="fill-rule: evenodd" inkscape:label="icon" />
+	<path d="…" transform="…" inkscape:label="icon" />
 	<!-- or, for a logotype or name: <g transform="…" inkscape:label="logotype|name">…</g> -->
 </g>
 <g style="<template style for the canvas>" inkscape:label="template" …>
@@ -438,8 +455,8 @@ Inkscape export (`production.rs`):
 </g>
 ```
 
-- The `index` layer keeps the asset's own layer style, with one exception: for
-  the icon, `fill-rule: evenodd` moves from the layer to the icon path.
+- The `index` layer keeps the asset's own layer style, `fill-rule` included
+  (it changes nothing on the background rect).
 - The background rect is first and overrides `fill`.
 - The icon and its background always share the corner theme and color theme;
   the icon uses `foreground` and the background uses `background`.

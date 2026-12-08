@@ -124,7 +124,7 @@ Real examples:
 source/sharadox/icon/square/black/foreground/inkscape.svg
 source/sharadox/icon/square/white/foreground/add/background/16x9/square/white/background/template/index.svg
 source/sharadox/icon/square/inherit/foreground/add/template/index.svg
-source/sharadox/background/1x1/square/black/background/1080x1080.png
+source/sharadox/background/1x1/square/black/background/index.png
 source/icon/square/black/foreground/add/background/square/black/background/inkscape.svg
 source/old/sharadox/name/monospace/emphasis/black/foreground/add/template/inkscape.svg
 ```
@@ -145,16 +145,15 @@ putting `display: none;` first in the layer's style. A composition
 
 ### Files in every variant folder
 
-| File            | `black`, `white` | `inherit` | What it is                                                          |
-| --------------- | ---------------- | --------- | ------------------------------------------------------------------- |
-| `inkscape.svg`  | yes              | no        | the Inkscape source; everything else is made from it                |
-| `index.svg`     | yes              | **only**  | the production SVG (see [`index.svg` format](#indexsvg-format))     |
-| `16x16.png`     | square only      | no        | exported by the Inkscape command line                               |
-| `32x32.png`     | square only      | no        |                                                                     |
-| `48x48.png`     | square only      | no        |                                                                     |
-| `favicon.ico`   | square only      | no        | 16, 32 and 48 packed by ImageMagick (`magick`)                      |
-| `1080x1080.png` | square only      | no        |                                                                     |
-| `<W>x<H>.png`   | non-square only  | no        | one PNG at the canvas's own size (`1920x1080.png`, `1080x1920.png`) |
+| File           | `black`, `white` | `inherit` | What it is                                                                                       |
+| -------------- | ---------------- | --------- | ------------------------------------------------------------------------------------------------ |
+| `inkscape.svg` | yes              | no        | the Inkscape source; everything else is made from it                                             |
+| `index.svg`    | yes              | **only**  | the production SVG (see [`index.svg` format](#indexsvg-format))                                  |
+| `16x16.png`    | square only      | no        | exported by the Inkscape command line                                                            |
+| `32x32.png`    | square only      | no        |                                                                                                  |
+| `48x48.png`    | square only      | no        |                                                                                                  |
+| `favicon.ico`  | square only      | no        | 16, 32 and 48 packed by ImageMagick (`magick`)                                                   |
+| `index.png`    | yes              | no        | the main PNG: 1080×1080 on square assets, the canvas's own size otherwise (1920×1080, 1080×1920) |
 
 "Square" means the asset's viewBox is square: the icon (32×32), the padded
 canvas (64×64) and `1x1` (1080×1080). Template variants get the same files,
@@ -167,9 +166,9 @@ Other files:
   - `old/sharadox/description/english/{title,sentence,subtitle}/index.txt`
   - `old/sharadox/description/portuguese/index.txt`
   - `old/sharadox/text/separator/index.txt` = `·`
-- Every file is named `index.<extension>`, except `inkscape.svg` (the source)
-  and the image files named by their pixel size (`16x16.png`, …,
-  `favicon.ico`).
+- Every file is named `index.<extension>`, except `inkscape.svg` (the source),
+  the extra PNG sizes named by their pixel size (`16x16.png`, `32x32.png`,
+  `48x48.png`) and `favicon.ico`. The main PNG is `index.png`.
 - SVG files **end with a newline**, as Prettier writes them.
 
 ## Generator

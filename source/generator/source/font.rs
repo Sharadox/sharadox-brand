@@ -1,10 +1,12 @@
-//! Typeface themes, font weights and text casings, and the text layout: the
+//! Typefaces, font weights and text casings, and the text layout: the
 //! glyphs of a text shaped with the font's kerning (rustybuzz, the same
 //! shaping Inkscape uses), with their outlines and exact ink extents.
 //!
-//! Fonts are read from `/usr/share/fonts/OTF` (`FONTS` overrides it):
-//! `Geist-<Regular|Medium|SemiBold>.otf` and `GeistMono-<…>.otf`.
+//! Typefaces and weights are configured (`config.rs`); Sharadox's are Geist
+//! (`sans-serif`, the default) and Geist Mono (`monospace`). Font files are
+//! read from the configured `fonts` folder (`FONTS` overrides it).
 
+use crate::config;
 use crate::node::number;
 use rustybuzz::ttf_parser::{GlyphId, OutlineBuilder};
 use rustybuzz::{Face, UnicodeBuffer};
@@ -14,95 +16,103 @@ pub const FONT_SIZE: f64 = 22.0;
 pub const BASELINE: f64 = 24.0;
 pub const LINE_HEIGHT: f64 = 32.0;
 
+/// A configured typeface (its position in `typefaces`).
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum Typeface {
-	SansSerif,
-	Monospace,
-}
+pub struct Typeface(usize);
 
 impl Typeface {
-	pub const ALL: [Typeface; 2] = [Typeface::SansSerif, Typeface::Monospace];
+	pub fn named(name: &str) -> Typeface {
+		Typeface(
+			config::get()
+				.typefaces
+				.iter()
+				.position(|typeface| typeface.name == name)
+				.unwrap_or_else(|| panic!("unknown typeface `{name}`")),
+		)
+	}
+
+	pub fn list(names: &[String]) -> Vec<Typeface> {
+		names.iter().map(|name| Typeface::named(name)).collect()
+	}
+
+	/// Every configured typeface.
+	pub fn all() -> Vec<Typeface> {
+		(0..config::get().typefaces.len()).map(Typeface).collect()
+	}
 
 	pub fn folder(self) -> &'static str {
-		match self {
-			Typeface::SansSerif => "sans-serif",
-			Typeface::Monospace => "monospace",
-		}
+		&config::get().typefaces[self.0].name
 	}
 
 	pub fn family(self) -> &'static str {
-		match self {
-			Typeface::SansSerif => "Geist",
-			Typeface::Monospace => "Geist Mono",
-		}
-	}
-
-	fn file(self) -> &'static str {
-		match self {
-			Typeface::SansSerif => "Geist",
-			Typeface::Monospace => "GeistMono",
-		}
+		&config::get().typefaces[self.0].family
 	}
 }
 
+/// A configured font weight (its position in `weights`).
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum Weight {
-	Text,
-	Interactive,
-	Emphasis,
-}
+pub struct Weight(usize);
 
 impl Weight {
-	pub const ALL: [Weight; 3] =
-		[Weight::Text, Weight::Interactive, Weight::Emphasis];
+	pub fn named(name: &str) -> Weight {
+		Weight(
+			config::get()
+				.weights
+				.iter()
+				.position(|weight| weight.name == name)
+				.unwrap_or_else(|| panic!("unknown weight `{name}`")),
+		)
+	}
+
+	pub fn list(names: &[String]) -> Vec<Weight> {
+		names.iter().map(|name| Weight::named(name)).collect()
+	}
+
+	/// Every configured weight.
+	pub fn all() -> Vec<Weight> {
+		(0..config::get().weights.len()).map(Weight).collect()
+	}
 
 	pub fn folder(self) -> &'static str {
-		match self {
-			Weight::Text => "text",
-			Weight::Interactive => "interactive",
-			Weight::Emphasis => "emphasis",
-		}
+		&config::get().weights[self.0].name
 	}
 
-	pub fn value(self) -> &'static str {
-		match self {
-			Weight::Text => "400",
-			Weight::Interactive => "500",
-			Weight::Emphasis => "600",
-		}
-	}
-
-	fn file(self) -> &'static str {
-		match self {
-			Weight::Text => "Regular",
-			Weight::Interactive => "Medium",
-			Weight::Emphasis => "SemiBold",
-		}
+	pub fn value(self) -> String {
+		config::get().weights[self.0].value.to_string()
 	}
 }
 
 /// Text casings. They are not weights: `text` and `emphasis` here are the
-/// casing names, independent of the font weight. Every casing is part of the
-/// brand's vocabulary, even when no asset uses it yet.
-#[allow(dead_code)]
+/// casing names, independent of the font weight.
+///
+/// Inputs are written in title case without a full stop (`emphasis`), e.g.
+/// `Technologies That Simplify the World`; every other casing is made from
+/// it.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Casing {
 	Lowercase,
 	Uppercase,
-	/// Phrase case with a full stop: `Sharadox.`
+	/// Sentence case with a full stop: `Technologies that simplify the
+	/// world.`
 	Text,
-	/// Title case without a full stop: `Sharadox`
+	/// Title case without a full stop, the input as written.
 	Emphasis,
 }
 
-#[allow(dead_code)]
 impl Casing {
-	pub const ALL: [Casing; 4] = [
-		Casing::Lowercase,
-		Casing::Uppercase,
-		Casing::Text,
-		Casing::Emphasis,
-	];
+	pub fn named(name: &str) -> Casing {
+		match name {
+			"lowercase" => Casing::Lowercase,
+			"uppercase" => Casing::Uppercase,
+			"text" => Casing::Text,
+			"emphasis" => Casing::Emphasis,
+			_ => panic!("unknown casing `{name}`"),
+		}
+	}
+
+	pub fn list(names: &[String]) -> Vec<Casing> {
+		names.iter().map(|name| Casing::named(name)).collect()
+	}
 
 	pub fn folder(self) -> &'static str {
 		match self {
@@ -113,26 +123,23 @@ impl Casing {
 		}
 	}
 
+	/// The input (title case, no full stop) in this casing.
 	pub fn apply(self, value: &str) -> String {
-		let capitalized = |word: &str| {
-			let mut characters = word.chars();
-			match characters.next() {
-				Some(first) => {
-					first.to_uppercase().collect::<String>()
-						+ &characters.as_str().to_lowercase()
-				}
-				None => String::new(),
-			}
-		};
 		match self {
 			Casing::Lowercase => value.to_lowercase(),
 			Casing::Uppercase => value.to_uppercase(),
-			Casing::Text => capitalized(value) + ".",
-			Casing::Emphasis => value
-				.split(' ')
-				.map(capitalized)
-				.collect::<Vec<_>>()
-				.join(" "),
+			Casing::Text => {
+				let mut characters = value.chars();
+				match characters.next() {
+					Some(first) => {
+						first.to_uppercase().collect::<String>()
+							+ &characters.as_str().to_lowercase()
+							+ "."
+					}
+					None => String::new(),
+				}
+			}
+			Casing::Emphasis => value.to_string(),
 		}
 	}
 }
@@ -161,10 +168,13 @@ pub struct Font {
 
 impl Font {
 	pub fn load(typeface: Typeface, weight: Weight) -> Font {
+		let configuration = config::get();
 		let folder = std::env::var("FONTS")
-			.unwrap_or_else(|_| "/usr/share/fonts/OTF".to_string());
-		let path =
-			format!("{folder}/{}-{}.otf", typeface.file(), weight.file());
+			.unwrap_or_else(|_| configuration.fonts.clone());
+		let file = configuration.typefaces[typeface.0]
+			.file
+			.replace("{weight}", &configuration.weights[weight.0].file);
+		let path = format!("{folder}/{file}");
 		Font {
 			data: std::fs::read(&path)
 				.unwrap_or_else(|error| panic!("cannot read {path}: {error}")),

@@ -1,17 +1,16 @@
-//! Text assets: phrases (the name, descriptions) and their characters.
+//! Text assets: phrases (the name, descriptions…) and their characters.
 //!
 //! Generated folders:
-//! - phrases: `<item folders>/<typeface>/<weight>/<casing>/<color
-//!   theme>/<palette>`, and, when wanted, their compositions on every
-//!   background canvas and corner theme (`add/background/…`):
-//!   - the name: `sharadox/name/…`, `sans-serif`, `emphasis` weight and
-//!     casing, `brand`, on every background;
-//!   - the descriptions: `sharadox/description/<language>/…`, `sans-serif`,
-//!     `text` weight, `uppercase`, `middleground`, on no background.
-//!
-//! Only `black` and `white`: `inherit` exists only on icons.
+//! - phrases, as configured (`phrases` in `config.rs`), read from
+//!   `input/<phrase>/index.txt` or `input/<phrase>/<item data>/index.txt`
+//!   (one per language): `<phrase>/[<item data>/]<typeface>/<weight>/<casing>/<color
+//!   theme>/<palette>`, plus their configured compositions
+//!   (`add/background/…`). The input `index.txt` is copied to the output.
+//!   Sharadox: the name (`sans-serif`, `emphasis` weight and casing, `brand`,
+//!   on every background) and the descriptions (`sans-serif`, `text` weight,
+//!   `uppercase`, `middleground`, on no background).
 //! - characters, made as needed: every character a phrase writes, in the
-//!   variants that phrase uses, at `sharadox/<character>/<typeface>/<weight>/
+//!   variants that phrase uses, at `<character>/<typeface>/<weight>/
 //!   [<lowercase | uppercase>]/<color theme>/<palette>`, with no background
 //!   compositions. A letter folder is the lowercase letter (`a`), and the
 //!   casing folder picks `a` or `A`; the full stop (`full-stop`) has no
@@ -26,9 +25,9 @@
 //! from the character assets themselves (the same code everywhere), each
 //! placed where the font's layout and kerning put it.
 
-use crate::canvas::Canvas;
-use crate::compose::compose;
-use crate::corner::CornerTheme;
+use crate::background::composition_folder;
+use crate::compose::{compose, compositions};
+use crate::config::{self, Backgrounds, Exports, PhraseSettings};
 use crate::font::{
 	BASELINE, Casing, FONT_SIZE, Font, LINE_HEIGHT, Typeface, Weight,
 };
@@ -36,6 +35,7 @@ use crate::input::Input;
 use crate::node::{Node, number};
 use crate::skeleton::{Document, Layers, documents};
 use crate::theme::{ColorTheme, Palette};
+use std::path::Path;
 
 pub struct Output {
 	pub documents: Vec<Document>,
@@ -150,7 +150,8 @@ fn character(font: &Font, character: char) -> Character {
 	}
 }
 
-/// Adds every color theme and palette of one asset, and its compositions.
+/// One text asset at one font: adds its color themes and palettes, and its
+/// compositions.
 struct Asset<'a> {
 	named_view: &'a Node,
 	background: &'a Input,
@@ -165,81 +166,95 @@ impl Asset<'_> {
 	fn add(
 		&self,
 		folder: &[String],
-		palettes: &[Palette],
-		background_corners: Vec<CornerTheme>,
+		variants: &[(ColorTheme, Palette)],
+		backgrounds: &Option<Backgrounds>,
+		exports: &'static Exports,
 		result: &mut Vec<Document>,
 	) {
-		for theme in ColorTheme::FIXED {
-			for &palette in palettes {
-				let mut path = folder.to_vec();
-				path.extend(
-					[theme.folder(), palette.folder()].map(String::from),
+		for &(theme, palette) in variants {
+			let mut path = folder.to_vec();
+			path.extend([theme.folder(), palette.folder()].map(String::from));
+			let alone = Layers {
+				named_view: self.named_view.clone(),
+				width: self.width,
+				height: LINE_HEIGHT,
+				index_style: layer_style(self.typeface, self.weight, palette),
+				index: self.index.clone(),
+				guide_stroke_width: "0.05".to_string(),
+				template: guides(self.width),
+			};
+			result.extend(documents(&path, theme, &alone, exports));
+			for (corner, canvas) in compositions(backgrounds, None, theme) {
+				let on_background = compose(
+					&alone,
+					self.label,
+					self.background,
+					canvas,
+					corner,
 				);
-				let alone = Layers {
-					named_view: self.named_view.clone(),
-					width: self.width,
-					height: LINE_HEIGHT,
-					index_style: layer_style(
-						self.typeface,
-						self.weight,
-						palette,
-					),
-					index: self.index.clone(),
-					guide_stroke_width: "0.05".to_string(),
-					template: guides(self.width),
-				};
-				result.extend(documents(&path, theme, &alone));
-				for &corner in &background_corners {
-					for canvas in Canvas::ALL {
-						let on_background = compose(
-							&alone,
-							self.label,
-							self.background,
-							canvas,
-							corner,
-						);
-						let mut composition = path.clone();
-						composition
-							.extend(["add", "background"].map(String::from));
-						composition.extend(canvas.folder().map(String::from));
-						composition.extend(
-							[
-								corner.folder(),
-								theme.folder(),
-								Palette::Background.folder(),
-							]
-							.map(String::from),
-						);
-						result.extend(documents(
-							&composition,
-							theme,
-							&on_background,
-						));
-					}
-				}
+				result.extend(documents(
+					&composition_folder(&path, canvas, corner, theme),
+					theme,
+					&on_background,
+					exports,
+				));
 			}
 		}
 	}
 }
 
-/// A phrase asset: the name or a description, built from the character
-/// assets.
+/// A phrase asset (the name, a description…), read from its input and
+/// built from the character assets.
 pub struct Phrase {
-	/// The item folders, e.g. `sharadox/name` or
-	/// `sharadox/description/english`.
+	/// The item folders: `name`, or `description/english`.
 	pub folder: Vec<String>,
-	pub label: &'static str,
-	/// The text, before casing.
+	/// The text as written in the input: title case, no full stop.
 	pub value: String,
-	pub casings: Vec<Casing>,
-	/// Each palette it is drawn in, and whether that palette is also added
-	/// to the backgrounds (`add/background/…`).
-	pub palettes: Vec<(Palette, bool)>,
-	pub typefaces: Vec<Typeface>,
-	pub weights: Vec<Weight>,
+	pub settings: &'static PhraseSettings,
 }
 
-/// Whether a folder in `sharadox/` holds a character asset: a single
+/// Every configured phrase with an input: `input/<name>/index.txt`, or one
+/// per item data folder, `input/<name>/<item data>/index.txt` (e.g. one per
+/// language). A phrase without input is not generated.
+pub fn phrases(inputs: &Path) -> Vec<Phrase> {
+	let mut result = Vec::new();
+	for settings in &config::get().phrases {
+		let folder = inputs.join(&settings.name);
+		let read = |path: &Path| {
+			std::fs::read_to_string(path).unwrap_or_else(|error| {
+				panic!("cannot read {}: {error}", path.display())
+			})
+		};
+		if folder.join("index.txt").exists() {
+			result.push(Phrase {
+				folder: vec![settings.name.clone()],
+				value: read(&folder.join("index.txt")),
+				settings,
+			});
+			continue;
+		}
+		let Ok(entries) = std::fs::read_dir(&folder) else {
+			eprintln!("{}: no input, not generated", settings.name);
+			continue;
+		};
+		let mut items: Vec<String> = entries
+			.filter_map(|entry| entry.ok())
+			.filter(|entry| entry.path().join("index.txt").exists())
+			.map(|entry| entry.file_name().to_string_lossy().to_string())
+			.collect();
+		items.sort();
+		for item in items {
+			result.push(Phrase {
+				folder: vec![settings.name.clone(), item.clone()],
+				value: read(&folder.join(&item).join("index.txt")),
+				settings,
+			});
+		}
+	}
+	result
+}
+
+/// Whether a folder in `source/` holds a character asset: a single
 /// character, or a named one (`full-stop`). Every run deletes them all and
 /// makes only the characters still needed, so unused ones disappear.
 pub fn is_character_folder(name: &str) -> bool {
@@ -251,18 +266,25 @@ pub fn generate(phrases: &[Phrase], background: &Input) -> Output {
 	let mut documents = Vec::new();
 	let mut folders: Vec<String> = Vec::new();
 	for phrase in phrases {
-		let folder = phrase.folder[..2].join("/");
-		if !folders.contains(&folder) {
-			folders.push(folder);
+		if !folders.contains(&phrase.folder[0]) {
+			folders.push(phrase.folder[0].clone());
 		}
 	}
 
-	// Characters are made as needed: every character an asset writes, in
-	// the palettes that asset uses (`needed`, per font).
+	// Characters are made as needed: every character a phrase writes, in
+	// the color themes and palettes that phrase uses (`needed`, per font).
 	let mut character_folders: Vec<String> = Vec::new();
+	let character_exports = &config::get().characters.exports;
 
-	for typeface in Typeface::ALL {
-		for weight in Weight::ALL {
+	for typeface in Typeface::all() {
+		for weight in Weight::all() {
+			let used = phrases.iter().any(|phrase| {
+				Typeface::list(&phrase.settings.typefaces).contains(&typeface)
+					&& Weight::list(&phrase.settings.weights).contains(&weight)
+			});
+			if !used {
+				continue;
+			}
 			let font = Font::load(typeface, weight);
 			let asset =
 				|width: f64, index: Vec<Node>, label: &'static str| Asset {
@@ -275,19 +297,31 @@ pub fn generate(phrases: &[Phrase], background: &Input) -> Output {
 					label,
 				};
 
-			let mut needed: Vec<(char, Palette)> = Vec::new();
+			let mut needed: Vec<(char, ColorTheme, Palette)> = Vec::new();
 			for phrase in phrases.iter().filter(|phrase| {
-				phrase.typefaces.contains(&typeface)
-					&& phrase.weights.contains(&weight)
+				Typeface::list(&phrase.settings.typefaces).contains(&typeface)
+					&& Weight::list(&phrase.settings.weights).contains(&weight)
 			}) {
-				for &casing in &phrase.casings {
+				let settings = phrase.settings;
+				let label = settings.name.as_str();
+				let variants: Vec<(ColorTheme, Palette)> =
+					ColorTheme::list(&settings.color_themes)
+						.into_iter()
+						.flat_map(|theme| {
+							Palette::list(&settings.palettes)
+								.into_iter()
+								.map(move |palette| (theme, palette))
+						})
+						.collect();
+				for casing in Casing::list(&settings.casings) {
 					let text = casing.apply(&phrase.value);
 					let layout = font.layout(&text);
 					let mut letters = Vec::new();
 					for glyph in layout.glyphs.iter().rev() {
-						for &(palette, _) in &phrase.palettes {
-							if !needed.contains(&(glyph.character, palette)) {
-								needed.push((glyph.character, palette));
+						for &(theme, palette) in &variants {
+							let key = (glyph.character, theme, palette);
+							if !needed.contains(&key) {
+								needed.push(key);
 							}
 						}
 						let drawn = self::character(&font, glyph.character);
@@ -318,12 +352,12 @@ pub fn generate(phrases: &[Phrase], background: &Input) -> Output {
 					let index = vec![
 						Node::new("g")
 							.attribute("style", "display: none")
-							.attribute("inkscape:label", phrase.label)
+							.attribute("inkscape:label", label)
 							.children(letters),
 						Node::new("text")
 							.attribute("x", number(-layout.glyphs[0].bearing))
 							.attribute("y", number(BASELINE))
-							.attribute("inkscape:label", phrase.label)
+							.attribute("inkscape:label", label)
 							.text(text.clone()),
 					];
 					let mut folder = phrase.folder.clone();
@@ -331,41 +365,34 @@ pub fn generate(phrases: &[Phrase], background: &Input) -> Output {
 						[typeface.folder(), weight.folder(), casing.folder()]
 							.map(String::from),
 					);
-					for &(palette, on_backgrounds) in &phrase.palettes {
-						asset(layout.width, index.clone(), phrase.label).add(
-							&folder,
-							&[palette],
-							if on_backgrounds {
-								CornerTheme::ALL.to_vec()
-							} else {
-								Vec::new()
-							},
-							&mut documents,
-						);
-					}
+					asset(layout.width, index, label).add(
+						&folder,
+						&variants,
+						&settings.backgrounds,
+						&settings.exports,
+						&mut documents,
+					);
 				}
 			}
 
-			// Characters, as needed by the assets above.
+			// Characters, as needed by the phrases above.
 			let mut characters: Vec<char> = Vec::new();
-			for &(character, _) in &needed {
+			for &(character, ..) in &needed {
 				if !characters.contains(&character) {
 					characters.push(character);
 				}
 			}
 			for character in characters {
-				let palettes: Vec<Palette> = needed
+				let variants: Vec<(ColorTheme, Palette)> = needed
 					.iter()
-					.filter(|(other, _)| *other == character)
-					.map(|&(_, palette)| palette)
+					.filter(|(other, ..)| *other == character)
+					.map(|&(_, theme, palette)| (theme, palette))
 					.collect();
 				let (name_folder, casing) = character_folder(character);
-				let item = format!("sharadox/{name_folder}");
-				if !character_folders.contains(&item) {
-					character_folders.push(item);
+				if !character_folders.contains(&name_folder) {
+					character_folders.push(name_folder.clone());
 				}
 				let mut folder = vec![
-					"sharadox".to_string(),
 					name_folder,
 					typeface.folder().to_string(),
 					weight.folder().to_string(),
@@ -374,8 +401,9 @@ pub fn generate(phrases: &[Phrase], background: &Input) -> Output {
 				let drawn = self::character(&font, character);
 				asset(drawn.width, drawn.nodes, "character").add(
 					&folder,
-					&palettes,
-					Vec::new(),
+					&variants,
+					&None,
+					character_exports,
 					&mut documents,
 				);
 			}

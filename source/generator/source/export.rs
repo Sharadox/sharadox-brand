@@ -54,6 +54,8 @@ pub fn prettier(repository: &Path, folders: &[PathBuf]) {
 		.current_dir(repository)
 		.arg(prettier_location())
 		.arg("--write")
+		// Folders without SVGs (`text/separator`) are fine.
+		.arg("--no-error-on-unmatched-pattern")
 		.arg("--log-level")
 		.arg("warn");
 	for folder in folders {
@@ -83,7 +85,8 @@ impl Image {
 pub struct Job {
 	pub folder: PathBuf,
 	pub images: Vec<Image>,
-	pub favicon: bool,
+	/// The sizes packed into `favicon.ico` (none: no favicon).
+	pub favicon: Vec<u32>,
 }
 
 /// Exports every job's PNGs from its `inkscape.svg`, in parallel.
@@ -145,12 +148,12 @@ fn export(job: &Job) {
 			panic!("inkscape failed 3 times on {}", job.folder.display());
 		}
 	}
-	if job.favicon {
-		run(Command::new("magick").current_dir(&job.folder).args([
-			"16x16.png",
-			"32x32.png",
-			"48x48.png",
-			"favicon.ico",
-		]));
+	if !job.favicon.is_empty() {
+		let mut magick = Command::new("magick");
+		magick.current_dir(&job.folder);
+		for side in &job.favicon {
+			magick.arg(format!("{side}x{side}.png"));
+		}
+		run(magick.arg("favicon.ico"));
 	}
 }

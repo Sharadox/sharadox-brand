@@ -78,13 +78,14 @@ only when it does not apply to the item, for example no typeface or weight on
 an icon:
 
 ```
-source/<item>/<item data…>/<typeface theme>/<weight>/<casing>/<corner theme>/<color theme>/<palette>/<direction>/[add/background/<background path>]/[template | add/template]/<file>
+source/<item>/<item data…>/<typeface theme>/<weight>/<casing>/<corner theme>/<color theme>/<palette>/[add/background/<background path>]/[template | add/template]/<file>
 ```
 
 | Axis                    | Values                                                                                                                               | Applies to                                              |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
 | item                    | `background`, `icon`, `logotype`, `name`, `description`, `text`, characters (`s`, `h`, `a`, …, `full-stop`)                          | all                                                     |
 | item data               | for example `description/english` (the language)                                                                                     | when needed                                             |
+| direction (logotype)    | `left-to-right`, `right-to-left`, `top-to-bottom`, `bottom-to-top`                                                                   | logotype                                                |
 | ratio (background only) | none (padded, see below), `1x1`, `16x9`, `9x16`                                                                                      | background                                              |
 | typeface theme          | `sans-serif`, `monospace`                                                                                                            | anything with text                                      |
 | weight                  | `text`, `interactive`, `emphasis` (**always present** when there is text)                                                            | anything with text                                      |
@@ -92,11 +93,13 @@ source/<item>/<item data…>/<typeface theme>/<weight>/<casing>/<corner theme>/<
 | corner theme            | `square`, `rounded`, `circle`                                                                                                        | anything with drawn shapes (icon, logotype, background) |
 | color theme             | `black`, `white`, `inherit`                                                                                                          | all                                                     |
 | palette                 | `brand`, `foreground`, `middleground`, `background`, … (**always named explicitly**)                                                 | all                                                     |
-| direction               | `left-to-right`, `right-to-left`, `top-to-bottom`, `bottom-to-top`                                                                   | logotype                                                |
 | composition             | `add/background/<full background path>`                                                                                              | item placed on a background                             |
 | variant                 | none, `template`, `add/template`                                                                                                     | all                                                     |
 
 The ratio sits right after `background`: `background/16x9/square/black/background`.
+The direction sits right after `logotype` (user rule, 2026-12-08: an item's own
+data comes before the themes, so every path ends with the same theme folders):
+`logotype/left-to-right/sans-serif/emphasis/emphasis/square/black/brand`.
 
 Position resolves the folder names that are used on more than one axis:
 

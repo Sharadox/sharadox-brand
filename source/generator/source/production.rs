@@ -7,9 +7,9 @@
 //! - turns `style` properties into SVG attributes, in the same order;
 //! - writes colors as `rgb(r g b)` and evaluates `calc(a * b)`;
 //! - keeps a `<g>` only when it is needed to select a part of the asset:
-//!   groups without attributes are unwrapped, empty groups dropped, and when
-//!   only one of the `index`/`template` groups is left, its attributes move up
-//!   to `<svg>`;
+//!   only the `index`/`template` groups may go (an empty one is dropped; when
+//!   only one is left, its attributes move up to `<svg>`). Deeper groups are
+//!   kept as they are;
 //! - `inherit`: the theme colors (the only thing that needs CSS) go into a
 //!   `<style>` on `:root`, or on a structural selector when one element needs
 //!   its own color. `white` is the default, `black` is inside
@@ -19,7 +19,7 @@ use crate::node::{Node, number, parse_style};
 use crate::theme::{ColorTheme, Palette, rgb};
 
 pub fn index(tree: &Node, theme: ColorTheme) -> Node {
-	let mut root = convert(tree)
+	let mut root = convert(tree, 0)
 		.into_iter()
 		.next()
 		.expect("the root is never hidden");
@@ -123,7 +123,9 @@ fn css(rules: &[(String, String, Palette)]) -> String {
 	)
 }
 
-fn convert(node: &Node) -> Vec<Node> {
+/// `depth` 0 is `<svg>`; depth 1 holds the `index` and `template` groups,
+/// the only groups that may be dropped. Deeper groups are kept as they are.
+fn convert(node: &Node, depth: usize) -> Vec<Node> {
 	if node.name.contains(':') {
 		return Vec::new();
 	}
@@ -148,9 +150,9 @@ fn convert(node: &Node) -> Vec<Node> {
 	}
 	let children: Vec<Node> = guide_lines(&node.children)
 		.iter()
-		.flat_map(convert)
+		.flat_map(|child| convert(child, depth + 1))
 		.collect();
-	if node.name == "g" {
+	if node.name == "g" && depth == 1 {
 		if children.is_empty() {
 			return Vec::new();
 		}

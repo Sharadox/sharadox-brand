@@ -366,9 +366,10 @@ Inkscape export (`production.rs`):
     both are kept, so each can be selected on its own.
   - When only one is left, it is dropped and its attributes move up to
     `<svg>` (the highest element possible).
-  - Groups without attributes are unwrapped and empty groups are dropped. A
-    group that carries something its children need (such as the guide
-    group's `transform`) stays.
+  - An empty `index` or `template` group is dropped.
+  - **Every deeper `<g>` is kept as it is**, even without attributes, so the
+    guide tree keeps its structure. Only the `index`/`template` groups may be
+    dropped.
 - **`inherit`**: this is the only file of an `inherit` folder.
   - `<style>` is used only for what strictly needs CSS: the theme colors.
     Everything else stays SVG attributes.

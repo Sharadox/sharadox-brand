@@ -160,18 +160,20 @@ putting `display: none;` first in the layer's style. A composition
 | -------------- | ---------------- | --------- | -------------------------------------------------------------------------------------------------------------------------- |
 | `inkscape.svg` | yes              | no        | the Inkscape source; everything else is made from it                                                                       |
 | `index.svg`    | yes              | **only**  | the production SVG (see [`index.svg` format](#indexsvg-format))                                                            |
-| `16x16.png`    | square only      | no        | exported by the Inkscape command line                                                                                      |
-| `32x32.png`    | square only      | no        |                                                                                                                            |
-| `48x48.png`    | square only      | no        |                                                                                                                            |
-| `180x180.png`  | square only      | no        |                                                                                                                            |
-| `192x192.png`  | square only      | no        |                                                                                                                            |
-| `512x512.png`  | square only      | no        |                                                                                                                            |
-| `favicon.ico`  | square only      | no        | 16, 32 and 48 packed by ImageMagick (`magick`)                                                                             |
+| `16x16.png`    | square icon only | no        | exported by the Inkscape command line                                                                                      |
+| `32x32.png`    | square icon only | no        |                                                                                                                            |
+| `48x48.png`    | square icon only | no        |                                                                                                                            |
+| `180x180.png`  | square icon only | no        |                                                                                                                            |
+| `192x192.png`  | square icon only | no        |                                                                                                                            |
+| `512x512.png`  | square icon only | no        |                                                                                                                            |
+| `favicon.ico`  | square icon only | no        | 16, 32 and 48 packed by ImageMagick (`magick`)                                                                             |
 | `index.png`    | yes              | no        | the main PNG: longest side 1080 (e.g. the name 1080×351); canvases already that big keep their size (1920×1080, 1080×1920) |
 
-"Square" means the asset's viewBox is square: the icon (32×32), the padded
-canvas (64×64) and `1x1` (1080×1080). Template variants get the same files,
-showing the guides. All of these, PNGs included, are committed to git.
+"Square icon" means an icon asset (`sharadox/icon/…` or `icon/…`, alone or
+on a background) whose viewBox is square: alone, padded, or 1x1. Only icons
+get the favicon sizes (user rule, 2026-12-08); every other asset, square or
+not, gets only `index.png`. Template variants get the same files, showing the guides. All of
+these, PNGs included, are committed to git.
 
 Other files:
 
@@ -292,9 +294,10 @@ Modules:
       **only the `emphasis` weight (600) and the `emphasis` casing
       (`Sharadox`)**, only `brand`, with compositions on every canvas and
       every background corner theme.
-    - Description: `sharadox/description/<english|portuguese>/sans-serif/text/uppercase/<color theme>/middleground`:
-      **only the `text` weight (400)**, only `uppercase`, only `middleground`,
-      no background compositions.
+    - Description: `sharadox/description/<english|portuguese>/sans-serif/text/uppercase/<color theme>/<middleground|foreground>`:
+      **only the `text` weight (400)**, only `uppercase`, in `middleground`
+      (no background compositions) and in `foreground` (with compositions on
+      every canvas and every background corner theme).
   - Text separator: `sharadox/text/separator/index.txt` (no trailing
     newline), written by the generator from
     `input/sharadox/text/separator/index.txt`, or the middle dot `·` when that

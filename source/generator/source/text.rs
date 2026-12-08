@@ -233,11 +233,11 @@ pub struct Phrase {
 	/// The text, before casing.
 	pub value: String,
 	pub casings: Vec<Casing>,
-	pub palette: Palette,
+	/// Each palette it is drawn in, and whether that palette is also added
+	/// to the backgrounds (`add/background/…`).
+	pub palettes: Vec<(Palette, bool)>,
 	pub typefaces: Vec<Typeface>,
 	pub weights: Vec<Weight>,
-	/// Whether it is also added to the backgrounds (`add/background/…`).
-	pub on_backgrounds: bool,
 }
 
 /// Whether a folder in `sharadox/` holds a character asset: a single
@@ -286,9 +286,10 @@ pub fn generate(phrases: &[Phrase], background: &Input) -> Output {
 					let layout = font.layout(&text);
 					let mut letters = Vec::new();
 					for glyph in layout.glyphs.iter().rev() {
-						if !needed.contains(&(glyph.character, phrase.palette))
-						{
-							needed.push((glyph.character, phrase.palette));
+						for &(palette, _) in &phrase.palettes {
+							if !needed.contains(&(glyph.character, palette)) {
+								needed.push((glyph.character, palette));
+							}
 						}
 						let drawn = self::character(&font, glyph.character);
 						assert!(
@@ -331,16 +332,18 @@ pub fn generate(phrases: &[Phrase], background: &Input) -> Output {
 						[typeface.folder(), weight.folder(), casing.folder()]
 							.map(String::from),
 					);
-					asset(layout.width, index, phrase.label).add(
-						&folder,
-						&[phrase.palette],
-						if phrase.on_backgrounds {
-							CornerTheme::ALL.to_vec()
-						} else {
-							Vec::new()
-						},
-						&mut documents,
-					);
+					for &(palette, on_backgrounds) in &phrase.palettes {
+						asset(layout.width, index.clone(), phrase.label).add(
+							&folder,
+							&[palette],
+							if on_backgrounds {
+								CornerTheme::ALL.to_vec()
+							} else {
+								Vec::new()
+							},
+							&mut documents,
+						);
+					}
 				}
 			}
 

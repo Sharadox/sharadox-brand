@@ -97,9 +97,8 @@ fn main() {
 		value: read("input/sharadox/name/index.txt"),
 		weights: vec![Weight::Emphasis],
 		casings: vec![Casing::Emphasis],
-		palette: Palette::Brand,
+		palettes: vec![(Palette::Brand, true)],
 		typefaces: vec![Typeface::SansSerif],
-		on_backgrounds: true,
 	}];
 	for language in ["english", "portuguese"] {
 		phrases.push(text::Phrase {
@@ -112,9 +111,11 @@ fn main() {
 			)),
 			weights: vec![Weight::Text],
 			casings: vec![Casing::Uppercase],
-			palette: Palette::Middleground,
+			palettes: vec![
+				(Palette::Middleground, false),
+				(Palette::Foreground, true),
+			],
 			typefaces: vec![Typeface::SansSerif],
-			on_backgrounds: false,
 		});
 	}
 	let text = text::generate(&phrases, &background_input);
@@ -168,7 +169,10 @@ fn main() {
 			let tree = theme::resolve(&document.tree, document.theme);
 			std::fs::write(folder.join("inkscape.svg"), node::serialize(&tree))
 				.expect("cannot write inkscape.svg");
-			jobs.push(job(folder.clone(), document));
+			// Only icons (alone and on backgrounds) get the favicon sizes.
+			let icon =
+				document.folder.iter().take(2).any(|part| part == "icon");
+			jobs.push(job(folder.clone(), document, icon));
 		}
 		let index = production::index(&document.tree, document.theme);
 		std::fs::write(folder.join("index.svg"), node::serialize(&index))
@@ -224,9 +228,9 @@ fn main() {
 }
 
 /// `index.png` has its longest side at 1080 (canvases that are already
-/// that big keep their own size). Square assets also get 16, 32, 48, 180,
-/// 192 and 512 PNGs and a favicon (16, 32 and 48).
-fn job(folder: PathBuf, document: &Document) -> Job {
+/// that big keep their own size). Square icons (alone and on backgrounds)
+/// also get 16, 32, 48, 180, 192 and 512 PNGs and a favicon (16, 32, 48).
+fn job(folder: PathBuf, document: &Document, icon: bool) -> Job {
 	let longest = document.width.max(document.height);
 	let scale = if longest >= PNG_SIDE {
 		1.0
@@ -237,7 +241,7 @@ fn job(folder: PathBuf, document: &Document) -> Job {
 		(document.width * scale).round() as u32,
 		(document.height * scale).round() as u32,
 	);
-	if width == height {
+	if icon && width == height {
 		Job {
 			folder,
 			images: [16, 32, 48, 180, 192, 512, width]

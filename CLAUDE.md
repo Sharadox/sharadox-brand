@@ -280,12 +280,15 @@ Modules:
   - Input: `input/sharadox/name/index.txt` (`Sharadox`) and the Geist fonts
     installed in `/usr/share/fonts/OTF` (`FONTS` overrides it):
     `Geist[Mono]-<Regular|Medium|SemiBold>.otf` = weights 400/500/600.
-  - Characters: every character the name writes in any casing, at
-    `sharadox/<character>/<typeface>/<weight>/[<lowercase|uppercase>]/<color theme>/<palette>`,
-    in all 4 palettes (`brand`, `foreground`, `middleground`, `background`).
-    A letter folder is the lowercase letter (folders `S` and `s` would clash
-    on case-insensitive file systems); the casing folder picks the case.
-    `full-stop` has no casing folder. No background compositions (yet).
+  - Characters are **made as needed** (user rule): every character an asset
+    writes, only in the variants that asset uses. Today that is the name: all
+    its characters in every typeface, weight and color theme, in `brand`,
+    at `sharadox/<character>/<typeface>/<weight>/[<lowercase|uppercase>]/<color theme>/brand`.
+    When a new asset needs a character (or a palette of it) that doesn't
+    exist yet, it gets created. A letter folder is the lowercase letter
+    (folders `S` and `s` would clash on case-insensitive file systems); the
+    casing folder picks the case. `full-stop` has no casing folder.
+    Characters get **no background compositions**; only the name does.
   - Name: `sharadox/name/<typeface>/<weight>/<casing>/<color theme>/brand`,
     with compositions on every canvas and every background corner theme.
   - Generic: `text/<typeface>/<weight>/<casing>/<color theme>/<palette>`

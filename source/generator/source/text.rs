@@ -1,8 +1,10 @@
 //! Text assets: every character, the name, and the generic `text` template.
 //!
 //! Generated folders:
-//! - characters: `sharadox/<character>/<typeface>/<weight>/[<lowercase |
-//!   uppercase>]/<color theme>/<palette>` in every palette. A letter folder
+//! - characters, made as needed: every character an asset writes, in the
+//!   variants that asset uses (the name: `brand`, every typeface, weight and
+//!   color theme), at `sharadox/<character>/<typeface>/<weight>/[<lowercase |
+//!   uppercase>]/<color theme>/<palette>`, with no background compositions. A letter folder
 //!   is the lowercase letter (`a`), and the casing folder picks `a` or `A`;
 //!   the full stop (`full-stop`) has no casing.
 //! - the name: `sharadox/name/<typeface>/<weight>/<casing>/<color
@@ -33,8 +35,8 @@ use crate::node::{Node, number};
 use crate::skeleton::{Document, Layers, documents};
 use crate::theme::{ColorTheme, Palette};
 
-/// Every palette a character is drawn in.
-const CHARACTER_PALETTES: [Palette; 4] = [
+/// The palettes of the generic `text` template.
+const GENERIC_PALETTES: [Palette; 4] = [
 	Palette::Brand,
 	Palette::Foreground,
 	Palette::Middleground,
@@ -242,21 +244,9 @@ pub fn generate(name: &str, background: &Input) -> Output {
 	let mut files = Vec::new();
 	let mut folders = vec!["sharadox/name".to_string(), "text".to_string()];
 
-	// Every character the name writes, in any casing.
-	let mut characters: Vec<char> = Vec::new();
-	for casing in Casing::ALL {
-		for character in casing.apply(name).chars() {
-			if !characters.contains(&character) {
-				characters.push(character);
-			}
-		}
-	}
-	for &character in &characters {
-		let folder = format!("sharadox/{}", character_folder(character).0);
-		if !folders.contains(&folder) {
-			folders.push(folder);
-		}
-	}
+	// Characters are made as needed: every character an asset writes, in
+	// the palettes that asset uses (`needed`, per font).
+	let mut character_folders: Vec<String> = Vec::new();
 
 	for typeface in Typeface::ALL {
 		for weight in Weight::ALL {
@@ -272,35 +262,16 @@ pub fn generate(name: &str, background: &Input) -> Output {
 					label,
 				};
 
-			// Characters.
-			for &character in &characters {
-				let (name_folder, casing) = character_folder(character);
-				let mut folder = vec![
-					"sharadox".to_string(),
-					name_folder,
-					typeface.folder().to_string(),
-					weight.folder().to_string(),
-				];
-				folder.extend(casing.map(String::from));
-				files.push(TextFile {
-					folder: folder.clone(),
-					value: character.to_string(),
-				});
-				let drawn = self::character(&font, character);
-				asset(drawn.width, drawn.nodes, "character").add(
-					&folder,
-					&CHARACTER_PALETTES,
-					false,
-					&mut documents,
-				);
-			}
-
+			let mut needed: Vec<(char, Palette)> = Vec::new();
 			for casing in Casing::ALL {
 				// The name, built from the character assets.
 				let text = casing.apply(name);
 				let layout = font.layout(&text);
 				let mut letters = Vec::new();
 				for glyph in layout.glyphs.iter().rev() {
+					if !needed.contains(&(glyph.character, Palette::Brand)) {
+						needed.push((glyph.character, Palette::Brand));
+					}
 					let drawn = self::character(&font, glyph.character);
 					assert!(
 						(drawn.width - glyph.ink_width).abs() < 1e-9,
@@ -365,13 +336,52 @@ pub fn generate(name: &str, background: &Input) -> Output {
 				.to_vec();
 				asset(LINE_HEIGHT, Vec::new(), "text").add(
 					&folder,
-					&CHARACTER_PALETTES,
+					&GENERIC_PALETTES,
 					true,
+					&mut documents,
+				);
+			}
+
+			// Characters, as needed by the assets above.
+			let mut characters: Vec<char> = Vec::new();
+			for &(character, _) in &needed {
+				if !characters.contains(&character) {
+					characters.push(character);
+				}
+			}
+			for character in characters {
+				let palettes: Vec<Palette> = needed
+					.iter()
+					.filter(|(other, _)| *other == character)
+					.map(|&(_, palette)| palette)
+					.collect();
+				let (name_folder, casing) = character_folder(character);
+				let item = format!("sharadox/{name_folder}");
+				if !character_folders.contains(&item) {
+					character_folders.push(item);
+				}
+				let mut folder = vec![
+					"sharadox".to_string(),
+					name_folder,
+					typeface.folder().to_string(),
+					weight.folder().to_string(),
+				];
+				folder.extend(casing.map(String::from));
+				files.push(TextFile {
+					folder: folder.clone(),
+					value: character.to_string(),
+				});
+				let drawn = self::character(&font, character);
+				asset(drawn.width, drawn.nodes, "character").add(
+					&folder,
+					&palettes,
+					false,
 					&mut documents,
 				);
 			}
 		}
 	}
+	folders.extend(character_folders);
 	Output {
 		documents,
 		files,

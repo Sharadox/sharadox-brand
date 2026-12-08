@@ -20,7 +20,7 @@ mod text;
 mod theme;
 
 use export::{Image, Job};
-use font::{Casing, Typeface};
+use font::{Casing, Typeface, Weight};
 use skeleton::Document;
 use std::path::PathBuf;
 use theme::{ColorTheme, Palette};
@@ -34,6 +34,9 @@ const GENERATED: [&str; 4] =
 /// The longest side of an asset's `index.png`, unless its canvas is already
 /// that big (`1x1`, `16x9`, `9x16` keep their own size).
 const PNG_SIDE: f64 = 1080.0;
+
+/// The text separator when the input has none.
+const DEFAULT_SEPARATOR: &str = "·";
 
 fn main() {
 	let with_images =
@@ -55,9 +58,14 @@ fn main() {
 		Palette::Brand,
 	);
 	let mut documents: Vec<Document> = Vec::new();
-	let background_input = input::read(
+	// Without a background input, the default background is used: the
+	// padded canvas filled with the background color, like Sharadox's.
+	let background_input = input::read_or_default(
 		&generator.join(
 			"input/sharadox/background/square/black/background/inkscape.svg",
+		),
+		include_str!(
+			"../default/sharadox/background/square/black/background/inkscape.svg"
 		),
 		Palette::Background,
 	);
@@ -87,7 +95,8 @@ fn main() {
 		folder: vec!["sharadox".to_string(), "name".to_string()],
 		label: "name",
 		value: read("input/sharadox/name/index.txt"),
-		casings: Casing::ALL.to_vec(),
+		weights: vec![Weight::Emphasis],
+		casings: vec![Casing::Emphasis],
 		palette: Palette::Brand,
 		typefaces: vec![Typeface::SansSerif],
 		on_backgrounds: true,
@@ -101,6 +110,7 @@ fn main() {
 			value: read(&format!(
 				"input/sharadox/description/{language}/index.txt"
 			)),
+			weights: vec![Weight::Text],
 			casings: vec![Casing::Uppercase],
 			palette: Palette::Middleground,
 			typefaces: vec![Typeface::SansSerif],
@@ -108,6 +118,12 @@ fn main() {
 		});
 	}
 	let text = text::generate(&phrases, &background_input);
+
+	// The text separator: the input's, or the middle dot by default.
+	let separator = std::fs::read_to_string(
+		generator.join("input/sharadox/text/separator/index.txt"),
+	)
+	.unwrap_or_else(|_| DEFAULT_SEPARATOR.to_string());
 	documents.extend(text.documents);
 	let mut generated: Vec<String> =
 		GENERATED.iter().map(|folder| folder.to_string()).collect();
@@ -158,6 +174,12 @@ fn main() {
 		std::fs::write(folder.join("index.svg"), node::serialize(&index))
 			.expect("cannot write index.svg");
 	}
+	let separator_folder = source.join("sharadox/text/separator");
+	std::fs::create_dir_all(&separator_folder)
+		.expect("cannot create the separator folder");
+	// No trailing newline: the file holds exactly the separator.
+	std::fs::write(separator_folder.join("index.txt"), &separator)
+		.expect("cannot write the separator");
 	eprintln!("svg: {} folders", documents.len());
 
 	export::prettier(

@@ -235,6 +235,7 @@ pub struct Phrase {
 	pub casings: Vec<Casing>,
 	pub palette: Palette,
 	pub typefaces: Vec<Typeface>,
+	pub weights: Vec<Weight>,
 	/// Whether it is also added to the backgrounds (`add/background/…`).
 	pub on_backgrounds: bool,
 }
@@ -276,10 +277,10 @@ pub fn generate(phrases: &[Phrase], background: &Input) -> Output {
 				};
 
 			let mut needed: Vec<(char, Palette)> = Vec::new();
-			for phrase in phrases
-				.iter()
-				.filter(|phrase| phrase.typefaces.contains(&typeface))
-			{
+			for phrase in phrases.iter().filter(|phrase| {
+				phrase.typefaces.contains(&typeface)
+					&& phrase.weights.contains(&weight)
+			}) {
 				for &casing in &phrase.casings {
 					let text = casing.apply(&phrase.value);
 					let layout = font.layout(&text);

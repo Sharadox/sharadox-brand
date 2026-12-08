@@ -179,7 +179,7 @@ Other files:
   `index.svg` is for production (browsers, apps), so it keeps the CSS Color 4
   `rgb(r g b)` form even though Inkscape cannot read it.
 - There are **no generated `index.txt` files** (user rule, 2026-12-08); the only
-  one kept is the human's `sharadox/text/separator/index.txt` (`·`). The
+  one is the generated text separator `sharadox/text/separator/index.txt`. The
   texts the generator writes are inputs in `source/generator/input/` (no
   trailing newline): `sharadox/name/index.txt`,
   `sharadox/description/<english|portuguese>/index.txt`.
@@ -254,7 +254,11 @@ Modules:
   layer, in every palette. Its `black` files matched the human's manual ones before those were
   deleted from `source/old`.
 - **Background**:
-  - Input: `input/sharadox/background/square/black/background/inkscape.svg`,
+  - Input: `input/sharadox/background/square/black/background/inkscape.svg`;
+    when it does not exist, the built-in default
+    `source/generator/default/sharadox/background/square/black/background/inkscape.svg`
+    (compiled in; the same as Sharadox's: the padded canvas filled with the
+    background color) is used, so the background is always generated. The input is
     the padded background (64×64 = the 32×32 icon + 16 on every side).
   - Output: `sharadox/background/[<ratio>/]square/<color theme>/background`.
   - On another canvas (`background.rs`, `place`), every rect covering the
@@ -284,11 +288,17 @@ Modules:
     installed in `/usr/share/fonts/OTF` (`FONTS` overrides it):
     `Geist[Mono]-<Regular|Medium|SemiBold>.otf` = weights 400/500/600.
   - Phrases (user rules, 2026-12-08), **only `sans-serif`**:
-    - Name: `sharadox/name/sans-serif/<weight>/<casing>/<color theme>/brand`,
-      every casing, **only `brand`**, with compositions on every canvas and
+    - Name: `sharadox/name/sans-serif/emphasis/emphasis/<color theme>/brand`:
+      **only the `emphasis` weight (600) and the `emphasis` casing
+      (`Sharadox`)**, only `brand`, with compositions on every canvas and
       every background corner theme.
-    - Description: `sharadox/description/<english|portuguese>/sans-serif/<weight>/uppercase/<color theme>/middleground`,
-      **only `uppercase`, only `middleground`, no background compositions**.
+    - Description: `sharadox/description/<english|portuguese>/sans-serif/text/uppercase/<color theme>/middleground`:
+      **only the `text` weight (400)**, only `uppercase`, only `middleground`,
+      no background compositions.
+  - Text separator: `sharadox/text/separator/index.txt` (no trailing
+    newline), written by the generator from
+    `input/sharadox/text/separator/index.txt`, or the middle dot `·` when that
+    input does not exist (`DEFAULT_SEPARATOR` in `main.rs`).
   - Characters are **made as needed**: every character a phrase writes, only
     in the variants that phrase uses (palette, casing), at
     `sharadox/<character>/<typeface>/<weight>/[<lowercase|uppercase>]/<color theme>/<palette>`.
@@ -313,7 +323,7 @@ Modules:
   - The black files matched the human's manual letters, name and generic
     text (numbers within 0.00013, the old files' Inkscape rounding noise)
     before those were deleted from `source/old`.
-- Not yet: logotype, separator.
+- Not yet: logotype.
 - Check: the generated `black` `inkscape.svg` files were byte-identical to the
   human's manual files before those were deleted from `source/old`. Since
   then, on the user's request, `fill-rule: evenodd` sits on the composition
@@ -643,8 +653,7 @@ The gap between the icon and the name is 8. The name width (Wn) is
   - logotype: 2 typeface themes × 4 directions, each with its 4 background
     compositions, both Sharadox and generic;
   - `textOLD`.
-- `source/sharadox/text/separator/index.txt` (`·`) is the human's, kept by
-  user rule; it is not generated and the generator never touches it.
+- `source/sharadox/text/separator/index.txt` is generated (see Text).
 
 ## Formatting
 

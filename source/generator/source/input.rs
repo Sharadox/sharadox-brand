@@ -32,7 +32,19 @@ pub fn read(path: &Path, palette: Palette) -> Input {
 	let text = std::fs::read_to_string(path).unwrap_or_else(|error| {
 		panic!("cannot read {}: {error}", path.display())
 	});
-	let document = roxmltree::Document::parse(&text).unwrap_or_else(|error| {
+	parse(&text, path, palette)
+}
+
+/// Reads the input at `path`, or, when there is none, the built-in default.
+pub fn read_or_default(path: &Path, default: &str, palette: Palette) -> Input {
+	match std::fs::read_to_string(path) {
+		Ok(text) => parse(&text, path, palette),
+		Err(_) => parse(default, Path::new("the built-in default"), palette),
+	}
+}
+
+fn parse(text: &str, path: &Path, palette: Palette) -> Input {
+	let document = roxmltree::Document::parse(text).unwrap_or_else(|error| {
 		panic!("cannot parse {}: {error}", path.display())
 	});
 	let root = document.root_element();

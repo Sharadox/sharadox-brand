@@ -1,14 +1,15 @@
-//! Text assets: phrases (the name, descriptions), their characters, and the
-//! generic `text` template.
+//! Text assets: phrases (the name, descriptions) and their characters.
 //!
 //! Generated folders:
 //! - phrases: `<item folders>/<typeface>/<weight>/<casing>/<color
 //!   theme>/<palette>`, and, when wanted, their compositions on every
 //!   background canvas and corner theme (`add/background/…`):
-//!   - the name: `sharadox/name/…`, `sans-serif`, every casing, `brand`,
-//!     on every background;
+//!   - the name: `sharadox/name/…`, `sans-serif`, `emphasis` weight and
+//!     casing, `brand`, on every background;
 //!   - the descriptions: `sharadox/description/<language>/…`, `sans-serif`,
-//!     `uppercase`, `middleground`, on no background.
+//!     `text` weight, `uppercase`, `middleground`, on no background.
+//!
+//! Only `black` and `white`: `inherit` exists only on icons.
 //! - characters, made as needed: every character a phrase writes, in the
 //!   variants that phrase uses, at `sharadox/<character>/<typeface>/<weight>/
 //!   [<lowercase | uppercase>]/<color theme>/<palette>`, with no background
@@ -16,8 +17,6 @@
 //!   casing folder picks `a` or `A`; the full stop (`full-stop`) has no
 //!   casing. Spaces have no ink and no asset. Characters no longer needed
 //!   are deleted.
-//! - the generic template: `text/<typeface>/<weight>/<casing>/<color
-//!   theme>/<palette>`, 32×32 with only the guides, in every combination.
 //!
 //! The canvas of a character or a phrase fits its ink ("fit-content"): from
 //! where the first glyph's ink starts to where the last one's ends, 32 tall.
@@ -250,7 +249,7 @@ pub fn is_character_folder(name: &str) -> bool {
 pub fn generate(phrases: &[Phrase], background: &Input) -> Output {
 	let named_view = &background.named_view;
 	let mut documents = Vec::new();
-	let mut folders = vec!["text".to_string()];
+	let mut folders: Vec<String> = Vec::new();
 	for phrase in phrases {
 		let folder = phrase.folder[..2].join("/");
 		if !folders.contains(&folder) {
@@ -345,24 +344,6 @@ pub fn generate(phrases: &[Phrase], background: &Input) -> Output {
 						);
 					}
 				}
-			}
-
-			// The generic template: 32×32, guides only, every combination.
-			for casing in Casing::ALL {
-				let folder: Vec<String> = [
-					"text",
-					typeface.folder(),
-					weight.folder(),
-					casing.folder(),
-				]
-				.map(String::from)
-				.to_vec();
-				asset(LINE_HEIGHT, Vec::new(), "text").add(
-					&folder,
-					&Palette::ALL,
-					CornerTheme::ALL.to_vec(),
-					&mut documents,
-				);
 			}
 
 			// Characters, as needed by the assets above.

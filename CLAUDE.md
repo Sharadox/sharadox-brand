@@ -53,8 +53,9 @@ Since 2026-12-08 the assets are **generated**, one asset type at a time:
   an `inkscape.svg` drawn in the square corner theme and the black color
   theme. The generator never changes them.
 - `source/sharadox/**` = the generated Sharadox assets.
-- `source/<item>/**` (no `sharadox/`) = the generated **generic** templates:
-  the same tree with an empty `index` layer and only guides.
+- There are **no generic templates** (user rule, 2026-12-08: the generic
+  `icon`, `background` and `text` were deleted). Git history has them
+  (commit `918e40c2`) if they are ever wanted back.
 - `source/old/**` = the assets the human made by hand, moved there on
   2026-12-08. When an asset type is generated successfully, its manual version
   is deleted from `source/old`. What is left there has not been generated yet.
@@ -69,7 +70,7 @@ Since 2026-12-08 the assets are **generated**, one asset type at a time:
   - **color theme**: `black` (the dark theme, default), `white` (the light
     theme), `inherit` (follows the system preference: `white` by default,
     `black` when dark mode is preferred). **`inherit` exists only on icons**
-    (Sharadox and generic, alone and on the padded and 1x1 backgrounds, not
+    (alone and on the padded and 1x1 backgrounds, not
     on 16x9 or 9x16; user rule, 2026-12-08); every other asset is `black` and `white` only.
   - **corner theme**: `square` (corner radius 0), `rounded` (radius 1),
     `circle` (radius 2).
@@ -211,9 +212,9 @@ What a run does:
 1. Reads the inputs from `source/generator/input/`.
 2. Builds every asset variant as a tree with palette tokens (`{foreground}`,
    `{background}`, `{middleground}`).
-3. **Deletes and rebuilds** the folders it owns (`GENERATED` in `main.rs`: `sharadox/icon`, `sharadox/background`, `icon`,
-   `background`; plus, from `text.rs`, `sharadox/name`, every character
-   folder and `text`). Never hand-edit files in
+3. **Deletes and rebuilds** the folders it owns (`GENERATED` in `main.rs`: `sharadox/icon`, `sharadox/background`;
+   plus, from `text.rs`, `sharadox/name`, `sharadox/description` and every
+   character folder). `sharadox/text/separator/index.txt` is rewritten. Never hand-edit files in
    them; change the generator or the input instead.
 4. Writes `inkscape.svg` (tokens become the color theme's hex) and
    `index.svg`.
@@ -234,13 +235,13 @@ Modules:
 | `canvas.rs`     | padded/ratio canvases, placement math, guide stroke width              |
 | `compose.rs`    | adding an asset to a background (`add/background/…`)                   |
 | `font.rs`       | typeface themes, weights, casings; shaping, outlines, ink extents      |
-| `text.rs`       | phrases (name, descriptions), their characters and the generic `text`  |
+| `text.rs`       | phrases (name, descriptions) and their characters                      |
 | `corner.rs`     | corner themes: rounding artwork corners and guide shapes               |
 | `skeleton.rs`   | the fixed `inkscape.svg` skeleton, variants, rectangles, canvas guides |
 | `input.rs`      | reads a hand-drawn input (its `index` artwork and `template` guides)   |
 | `production.rs` | `inkscape.svg` tree → `index.svg` tree                                 |
 | `export.rs`     | Prettier, Inkscape PNG export, ImageMagick favicon                     |
-| `icon.rs`       | the icon asset (Sharadox and generic)                                  |
+| `icon.rs`       | the icon asset                                                         |
 | `background.rs` | the background asset, and fitting it to any canvas                     |
 
 ### Generated so far
@@ -251,12 +252,6 @@ Modules:
   - Output: `sharadox/icon/square/<black|white|inherit>/brand/`.
   - The artwork and the guide tree are copied from the input as drawn. Only
     the styling, transforms and viewBoxes change.
-- **Generic icon**: `icon/…`, the same tree with an empty `index` layer, in
-  **every combination** (user rule: generics have all combinations): every
-  palette, and on every background corner theme.
-- **Generic background**: `background/…`, the same tree with an empty `index`
-  layer, in every palette. Its `black` files matched the human's manual ones before those were
-  deleted from `source/old`.
 - **Background**:
   - Input: `input/sharadox/background/square/black/background/inkscape.svg`;
     when it does not exist, the built-in default
@@ -313,19 +308,12 @@ Modules:
     needed anywhere are **deleted**: every run deletes every character folder
     in `sharadox/` (a single character, or `full-stop`) and makes only the
     needed ones.
-  - **Generics are always in every combination** (every typeface, weight,
-    casing, color theme, palette and composition), whatever the Sharadox
-    assets use.
-  - Generic: `text/<typeface>/<weight>/<casing>/<color theme>/<palette>`,
-    32×32, guides only, in **every combination** (all palettes, all
-    compositions).
   - Layout: glyphs are shaped with the font's kerning by `rustybuzz` (the
     same shaping as Inkscape). The canvas is "fit-content": from the first
     glyph's ink start to the last glyph's ink end (exact curve extrema), 32
     tall. The name is built from the character assets themselves, each at
     the ink position the layout gives it (same code everywhere).
-  - The black files matched the human's manual letters, name and generic
-    text (numbers within 0.00013, the old files' Inkscape rounding noise)
+  - The black files matched the human's manual letters and name (numbers within 0.00013, the old files' Inkscape rounding noise)
     before those were deleted from `source/old`.
 - Not yet: logotype.
 - Check: the generated `black` `inkscape.svg` files were byte-identical to the
@@ -525,7 +513,7 @@ Inkscape export (`production.rs`):
   - guides: every `rect` shape gets `rx`/`ry` = the radius, except `border`,
     which delimits the element's canvas, not its shape. Lines and circles
     don't change.
-- The icon and the background (Sharadox and generic) have all 3 corner
+- The icon and the background have all 3 corner
   themes. The background's own shapes (its `background` rect, not `border`)
   get `rx`/`ry` = the corner theme radius × the scale the background's own
   asset (the 32×32 icon) has on that canvas: 1/2 on the padded canvas and

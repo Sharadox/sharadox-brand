@@ -28,8 +28,7 @@ use theme::{ColorTheme, Palette};
 /// Folders (relative to `source/`) the generator owns completely: they are
 /// deleted and rebuilt on every run. `text.rs` adds the name, the characters
 /// and the generic `text`.
-const GENERATED: [&str; 4] =
-	["sharadox/icon", "sharadox/background", "icon", "background"];
+const GENERATED: [&str; 2] = ["sharadox/icon", "sharadox/background"];
 
 /// The longest side of an asset's `index.png`, unless its canvas is already
 /// that big (`1x1`, `16x9`, `9x16` keep their own size).
@@ -73,20 +72,8 @@ fn main() {
 		&["sharadox"],
 		&icon_input,
 		&background_input,
-		true,
 	));
-	documents.extend(icon::generate(
-		&[],
-		&icon_input,
-		&background_input,
-		false,
-	));
-	documents.extend(background::generate(
-		&["sharadox"],
-		&background_input,
-		true,
-	));
-	documents.extend(background::generate(&[], &background_input, false));
+	documents.extend(background::generate(&["sharadox"], &background_input));
 	let read = |path: &str| {
 		std::fs::read_to_string(generator.join(path))
 			.unwrap_or_else(|error| panic!("cannot read {path}: {error}"))

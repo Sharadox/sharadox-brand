@@ -82,7 +82,9 @@ impl Weight {
 }
 
 /// Text casings. They are not weights: `text` and `emphasis` here are the
-/// casing names, independent of the font weight.
+/// casing names, independent of the font weight. Every casing is part of the
+/// brand's vocabulary, even when no asset uses it yet.
+#[allow(dead_code)]
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Casing {
 	Lowercase,
@@ -93,6 +95,7 @@ pub enum Casing {
 	Emphasis,
 }
 
+#[allow(dead_code)]
 impl Casing {
 	pub const ALL: [Casing; 4] = [
 		Casing::Lowercase,

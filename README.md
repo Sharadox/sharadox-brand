@@ -1,6 +1,6 @@
 # Sharadox Brand
 
-The Sharadox brand assets: name, icon, logotype, descriptions and backgrounds, generated from hand-drawn Inkscape sources by a Rust generator (`source/generator`), as Inkscape SVG, production SVG, PNG and favicon files. See [`source/README.md`](source/README.md).
+The Sharadox brand assets: name, icon, logotype, descriptions and backgrounds, generated from hand-drawn Inkscape sources (`source/generator/input`) by [Sharadox Brand Generator](https://github.com/Sharadox/sharadox-brand-generator), as Inkscape SVG, production SVG, PNG and favicon files. See [`source/README.md`](source/README.md).
 
 ## License
 

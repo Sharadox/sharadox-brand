@@ -43,7 +43,11 @@ fn main() {
 	let mut documents: Vec<Document> = Vec::new();
 	documents.extend(icon::generate(&["sharadox"], &icon_input, true));
 	documents.extend(icon::generate(&[], &icon_input, false));
-	documents.extend(background::generate(icon_input.width, icon_input.height));
+	documents.extend(background::generate(
+		icon_input.width,
+		icon_input.height,
+		&icon_input.named_view,
+	));
 
 	for folder in GENERATED {
 		let folder = source.join(folder);

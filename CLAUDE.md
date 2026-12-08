@@ -281,9 +281,13 @@ Modules:
 </svg>
 ```
 
-- The editor settings (`named_view()` in `skeleton.rs`) are fixed, except
-  that `pagecolor` and `inkscape:deskcolor` take the background palette, and
-  the grid `color` and `empcolor` take the foreground palette.
+- The editor settings (`sodipodi:namedview` and its `inkscape:grid`) are
+  **read from the input** (`input.rs`), so an edit there (e.g. grid opacity)
+  reaches every generated file on the next run. Only the colors change per
+  color theme: `pagecolor` and `inkscape:deskcolor` take the background
+  palette, and the grid `color` and `empcolor` take the foreground palette.
+- Edit the input, never a generated file: generated folders are rebuilt on
+  every run.
 - The `index` layer is the artwork. When it is empty it is written as
   `></g>`.
 - The `template` group holds the guides. It is **not** an Inkscape layer (no

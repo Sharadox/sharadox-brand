@@ -1,9 +1,10 @@
 //! The icon: alone, and added to the background on every canvas.
 //!
-//! Generated folders (every corner theme; the background is `square` only,
-//! for now):
+//! Generated folders, for every corner theme:
 //! - `<prefix>/icon/<corner theme>/<color theme>/brand`
-//! - `…/brand/add/background/[<ratio>/]square/<color theme>/background`
+//! - `…/brand/add/background/[<ratio>/]<same corner theme>/<same color
+//!   theme>/background`: an icon is only added to the background of its own
+//!   corner theme.
 //!
 //! The Sharadox icon (`prefix` = `sharadox/`) draws the input artwork; the
 //! generic icon (no prefix) keeps the same guides with an empty `index` layer.
@@ -69,6 +70,7 @@ pub fn generate(
 				let base = background::place(
 					background,
 					canvas,
+					corner,
 					icon.width,
 					icon.height,
 				);
@@ -116,8 +118,12 @@ pub fn generate(
 				composition.extend(["add", "background"].map(String::from));
 				composition.extend(canvas.folder().map(String::from));
 				composition.extend(
-					["square", theme.folder(), Palette::Background.folder()]
-						.map(String::from),
+					[
+						corner.folder(),
+						theme.folder(),
+						Palette::Background.folder(),
+					]
+					.map(String::from),
 				);
 				result.extend(documents(&composition, theme, &on_background));
 			}

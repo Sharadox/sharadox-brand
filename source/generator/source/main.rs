@@ -18,7 +18,7 @@ mod theme;
 use export::{Image, Job};
 use skeleton::Document;
 use std::path::PathBuf;
-use theme::ColorTheme;
+use theme::{ColorTheme, Palette};
 
 /// Folders (relative to `source/`) the generator owns completely: they are
 /// deleted and rebuilt on every run.
@@ -38,13 +38,19 @@ fn main() {
 		.expect("source lives in the repository")
 		.to_path_buf();
 
-	let icon_input = input::read(&generator.join(
-		"input/sharadox/icon/square/black/foreground/add/template/inkscape.svg",
-	));
+	let icon_input = input::read(
+		&generator.join(
+			"input/sharadox/icon/square/black/brand/add/template/inkscape.svg",
+		),
+		Palette::Brand,
+	);
 	let mut documents: Vec<Document> = Vec::new();
-	let background_input = input::read(&generator.join(
-		"input/sharadox/background/square/black/background/inkscape.svg",
-	));
+	let background_input = input::read(
+		&generator.join(
+			"input/sharadox/background/square/black/background/inkscape.svg",
+		),
+		Palette::Background,
+	);
 	documents.extend(icon::generate(
 		&["sharadox"],
 		&icon_input,

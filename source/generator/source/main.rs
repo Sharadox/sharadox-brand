@@ -22,7 +22,8 @@ use theme::ColorTheme;
 
 /// Folders (relative to `source/`) the generator owns completely: they are
 /// deleted and rebuilt on every run.
-const GENERATED: [&str; 3] = ["sharadox/icon", "sharadox/background", "icon"];
+const GENERATED: [&str; 4] =
+	["sharadox/icon", "sharadox/background", "icon", "background"];
 
 fn main() {
 	let with_images =
@@ -56,7 +57,12 @@ fn main() {
 		&background_input,
 		false,
 	));
-	documents.extend(background::generate(&background_input));
+	documents.extend(background::generate(
+		&["sharadox"],
+		&background_input,
+		true,
+	));
+	documents.extend(background::generate(&[], &background_input, false));
 
 	for folder in GENERATED {
 		let folder = source.join(folder);

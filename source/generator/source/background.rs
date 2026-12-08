@@ -2,7 +2,11 @@
 //! the base that other assets are added to (`add/background/…`).
 //!
 //! Generated folders (square corner theme only, for now):
-//! `sharadox/background/[<ratio>/]square/<color theme>/background`.
+//! `<prefix>/background/[<ratio>/]square/<color theme>/background`.
+//!
+//! The Sharadox background (`prefix` = `sharadox/`) draws the input artwork;
+//! the generic background (no prefix) keeps the same guides with an empty
+//! `index` layer.
 //!
 //! The input is the padded background: an asset plus 16 on every side (64×64
 //! for the 32×32 icon). On another canvas, every rect that covers the whole
@@ -92,15 +96,19 @@ fn fitted(node: &Node, input: &Input, width: f64, height: f64) -> Option<Node> {
 }
 
 /// The background alone. Its padded canvas is the input itself.
-pub fn generate(input: &Input) -> Vec<Document> {
+pub fn generate(prefix: &[&str], input: &Input, drawn: bool) -> Vec<Document> {
 	let asset_width = input.width - 2.0 * PADDING;
 	let asset_height = input.height - 2.0 * PADDING;
 	let mut result = Vec::new();
 	for theme in ColorTheme::ALL {
 		for canvas in Canvas::ALL {
-			let layers = place(input, canvas, asset_width, asset_height);
+			let mut layers = place(input, canvas, asset_width, asset_height);
+			if !drawn {
+				layers.index.clear();
+			}
 			let mut folder: Vec<String> =
-				["sharadox", "background"].map(String::from).to_vec();
+				prefix.iter().map(|part| part.to_string()).collect();
+			folder.push("background".to_string());
 			folder.extend(canvas.folder().map(String::from));
 			folder.extend(
 				["square", theme.folder(), Palette::Background.folder()]

@@ -196,8 +196,8 @@ What a run does:
 1. Reads the inputs from `source/generator/input/`.
 2. Builds every asset variant as a tree with palette tokens (`{foreground}`,
    `{background}`, `{middleground}`).
-3. **Deletes and rebuilds** the folders it owns (`GENERATED` in `main.rs`:
-   `sharadox/icon`, `sharadox/background`, `icon`). Never hand-edit files in
+3. **Deletes and rebuilds** the folders it owns (`GENERATED` in `main.rs`: `sharadox/icon`, `sharadox/background`, `icon`,
+   `background`). Never hand-edit files in
    them; change the generator or the input instead.
 4. Writes `inkscape.svg` (tokens become the color theme's hex) and
    `index.svg`.
@@ -232,6 +232,9 @@ Modules:
   - The artwork and the guide tree are copied from the input as drawn. Only
     the styling, transforms and viewBoxes change.
 - **Generic icon**: `icon/…`, the same tree with an empty `index` layer.
+- **Generic background**: `background/…`, the same tree with an empty `index`
+  layer. Its `black` files matched the human's manual ones before those were
+  deleted from `source/old`.
 - **Background**:
   - Input: `input/sharadox/background/square/black/background/inkscape.svg`,
     the padded background (64×64 = the 32×32 icon + 16 on every side).
@@ -254,8 +257,7 @@ Modules:
 - Each input's `index` layer style is read from the input, with the `black`
   colors turned back into palette tokens.
 - Not yet: the `rounded` and `circle` corner themes (the user will provide a
-  base asset for them), other palettes on these assets, the generic
-  background, name, letters, logotype, description, text.
+  base asset for them), other palettes on these assets, name, letters, logotype, description, text.
 - Check: the generated `black` `inkscape.svg` files were byte-identical to the
   human's manual files before those were deleted from `source/old`. Since
   then, on the user's request, `fill-rule: evenodd` sits on the composition
@@ -558,7 +560,6 @@ The gap between the icon and the name is 8. The name width (Wn) is
 ### State of `source/old`
 
 - Manual sets:
-  - generic background (padded, 1x1, 16x9, 9x16);
   - logotype: 2 typeface themes × 4 directions, each with its 4 background
     compositions, both Sharadox and generic;
   - name: 2 typeface themes, each with its 4 background compositions;

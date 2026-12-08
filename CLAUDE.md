@@ -257,9 +257,11 @@ Modules:
     background's guides (`border` stays last).
 - Each input's `index` layer style is read from the input, with the `black`
   colors turned back into palette tokens.
-- **Corner themes**: the icon in `square`, `rounded` and `circle`; see
+- **Corner themes**: the icon and the background in `square`, `rounded` and
+  `circle`; each icon on the `square` background and on its own corner
+  theme's background; see
   [Base unit and line thickness](#base-unit-and-line-thickness).
-- Not yet: `rounded` and `circle` backgrounds, other palettes on these assets, name, letters, logotype, description, text.
+- Not yet: other palettes on these assets, name, letters, logotype, description, text.
 - Check: the generated `black` `inkscape.svg` files were byte-identical to the
   human's manual files before those were deleted from `source/old`. Since
   then, on the user's request, `fill-rule: evenodd` sits on the composition
@@ -457,9 +459,16 @@ Inkscape export (`production.rs`):
   - guides: every `rect` shape gets `rx`/`ry` = the radius, except `border`,
     which delimits the element's canvas, not its shape. Lines and circles
     don't change.
-- Only the icon (Sharadox and generic) has all 3 corner themes. The
-  background is `square` only, so every icon corner theme is added to the
-  `square` background. More only when the user asks.
+- The icon and the background (Sharadox and generic) have all 3 corner
+  themes. The background's own shapes (its `background` rect, not `border`)
+  get `rx`/`ry` = the radius the asset's corners have on that canvas: the
+  corner theme radius × the asset's scale, so 1/2 on the padded canvas and
+  16.875/33.75 on `1x1`, `16x9` and `9x16` (icon scale 16.875).
+- **Pairings (user rule):** every asset is added to the `square` background
+  and to the background of its own corner theme, in the same color theme:
+  - `square` asset → `square` background;
+  - `rounded` asset → `square` and `rounded` backgrounds;
+  - `circle` asset → `square` and `circle` backgrounds.
 
 - The current Sharadox icon is one `path` labeled `icon`, using
   `fill-rule: evenodd`. It is in the generator input.
@@ -511,7 +520,8 @@ Inkscape export (`production.rs`):
 - The `index` layer keeps the asset's own layer style, `fill-rule` included
   (it changes nothing on the background rect).
 - The background rect is first and overrides `fill`.
-- The icon and its background always share the corner theme and color theme;
+- The icon and its background always share the color theme; the corner
+  themes pair as described in [Corner themes](#base-unit-and-line-thickness);
   the icon uses `brand` and the background uses `background`.
 - On the padded canvas the transform is just `translate(16 16)`, with no
   `style` on the guide group.

@@ -1,8 +1,8 @@
 //! The background, made from its own input: alone on every canvas, and as
 //! the base that other assets are added to (`add/background/…`).
 //!
-//! Generated folders (square corner theme only, for now):
-//! `<prefix>/background/[<ratio>/]square/<color theme>/background`.
+//! Generated folders: `<prefix>/background/[<ratio>/]<corner theme>/<color
+//! theme>/background`.
 //!
 //! The Sharadox background (`prefix` = `sharadox/`) draws the input artwork;
 //! the generic background (no prefix) keeps the same guides with an empty
@@ -15,19 +15,26 @@
 //! side. Circles exist on square canvases only.
 
 use crate::canvas::{Canvas, PADDING};
+use crate::corner::CornerTheme;
 use crate::input::Input;
 use crate::node::{Node, number};
 use crate::skeleton::{Document, Layers, documents};
 use crate::theme::{ColorTheme, Palette};
 
-/// The background fitted to the canvas of an asset of the given size.
+/// The background fitted to the canvas of an asset of the given size, in a
+/// corner theme. Its corner radius is the radius the asset's own corners have
+/// on that canvas: the corner theme radius × the asset's scale (1 on the
+/// padded canvas, 16.875 for the icon on the ratio canvases).
 pub fn place(
 	input: &Input,
 	canvas: Canvas,
+	corner: CornerTheme,
 	asset_width: f64,
 	asset_height: f64,
 ) -> Layers {
 	let (width, height) = canvas.size(asset_width, asset_height);
+	let radius =
+		corner.radius() * canvas.transform(asset_width, asset_height).scale;
 	let fit = |nodes: &[Node]| -> Vec<Node> {
 		nodes
 			.iter()
@@ -39,7 +46,7 @@ pub fn place(
 		width,
 		height,
 		index_style: input.index_style.clone(),
-		index: fit(&input.index),
+		index: corner.shapes(&fit(&input.index), radius),
 		guide_stroke_width: canvas.guide_stroke_width(),
 		template: fit(&input.template),
 	}
@@ -100,21 +107,28 @@ pub fn generate(prefix: &[&str], input: &Input, drawn: bool) -> Vec<Document> {
 	let asset_width = input.width - 2.0 * PADDING;
 	let asset_height = input.height - 2.0 * PADDING;
 	let mut result = Vec::new();
-	for theme in ColorTheme::ALL {
-		for canvas in Canvas::ALL {
-			let mut layers = place(input, canvas, asset_width, asset_height);
-			if !drawn {
-				layers.index.clear();
-			}
-			let mut folder: Vec<String> =
-				prefix.iter().map(|part| part.to_string()).collect();
-			folder.push("background".to_string());
-			folder.extend(canvas.folder().map(String::from));
-			folder.extend(
-				["square", theme.folder(), Palette::Background.folder()]
+	for corner in CornerTheme::ALL {
+		for theme in ColorTheme::ALL {
+			for canvas in Canvas::ALL {
+				let mut layers =
+					place(input, canvas, corner, asset_width, asset_height);
+				if !drawn {
+					layers.index.clear();
+				}
+				let mut folder: Vec<String> =
+					prefix.iter().map(|part| part.to_string()).collect();
+				folder.push("background".to_string());
+				folder.extend(canvas.folder().map(String::from));
+				folder.extend(
+					[
+						corner.folder(),
+						theme.folder(),
+						Palette::Background.folder(),
+					]
 					.map(String::from),
-			);
-			result.extend(documents(&folder, theme, &layers));
+				);
+				result.extend(documents(&folder, theme, &layers));
+			}
 		}
 	}
 	result

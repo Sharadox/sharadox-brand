@@ -4,7 +4,7 @@ This file is the source of truth for how this project is organized and written.
 Read it fully before touching anything. Follow it exactly: same folder grammar,
 same file names, same SVG skeleton, same attribute and style order, same
 formatting. When something is not covered here, look at the generator
-(`~/source/sharadox-brand-generator`) or the closest file under `source/old/sharadox/`.
+(`~/source/sharadox-brand-generator`) or the closest generated file.
 If it is still unclear, ask the user instead of inventing; the user prefers
 being asked before you act when you are unsure.
 
@@ -67,11 +67,8 @@ Since 2026-12-08 the assets are **generated**, one asset type at a time:
 - There are **no generic templates** (user rule, 2026-12-08: the generic
   `icon`, `background` and `text` were deleted). Git history has them
   (commit `918e40c2`) if they are ever wanted back.
-- `source/old/**` = the assets the human made by hand, moved there on
-  2026-12-08. When an asset type is generated successfully, its manual version
-  is deleted from `source/old`. What is left there has not been generated yet.
-- `source/old/text/textOLD/**` = a temporary folder from the old way of
-  displaying text. Do not extend or copy from it.
+- The human's manual assets (`source/old`) were all deleted on 2026-12-08,
+  once the logotype was generated (user rule); git history has them.
 
 ## Path grammar (positional, values only)
 
@@ -216,35 +213,15 @@ that file (for Sharadox) or add `source/generator/input/index.json` here.
   `black`, `white`, `brand`; every background corner theme and canvas.
 - Description: `sans-serif`, `text` weight, `uppercase`, `black`, `white`,
   `middleground`; no backgrounds.
-- Characters: only what the phrases need; PNG; no backgrounds.
+- Logotype: the icon + the name (gap 8), `brand`; `left-to-right`,
+  `right-to-left`, `top-to-bottom`, `bottom-to-top`; `square`, `rounded`,
+  `circle` (the icon's); `black`, `white`; PNG; backgrounds like the icon
+  (`square` + its own corner theme's), every canvas.
+- Characters: only what the phrases and the logotype need; PNG; no
+  backgrounds.
 - Text separator: `text/separator/index.txt` = `·`,
   `text/separator/index/index.txt` = `·`.
 - No generic templates (deleted; commit `918e40c2` has them).
-
-## Not generated yet (manual, in `source/old`)
-
-What follows describes the human's manual files, kept for when these assets
-get generated.
-
-### Logotype (icon + name)
-
-The gap between the icon and the name is 8. The name width (Wn) is
-`98.40607857` for sans-serif and `103.79608939` for monospace.
-
-| Direction       | viewBox      | icon at                   | name at           |
-| --------------- | ------------ | ------------------------- | ----------------- |
-| `left-to-right` | `40+Wn × 32` | 0 0                       | `translate(40 0)` |
-| `right-to-left` | `40+Wn × 32` | `translate(Wn+8 0)`       | 0 0               |
-| `top-to-bottom` | `Wn × 72`    | `translate((Wn−32)/2 0)`  | `translate(0 40)` |
-| `bottom-to-top` | `Wn × 72`    | `translate((Wn−32)/2 40)` | 0 0               |
-
-### State of `source/old`
-
-- Manual sets:
-  - logotype: 2 typeface themes × 4 directions, each with its 4 background
-    compositions, both Sharadox and generic;
-  - `textOLD`.
-- `source/text/separator/` is generated (see Text).
 
 ## Formatting
 

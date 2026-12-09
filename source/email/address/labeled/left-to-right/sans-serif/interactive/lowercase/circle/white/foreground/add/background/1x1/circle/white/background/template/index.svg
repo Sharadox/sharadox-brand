@@ -18,11 +18,11 @@
 			<rect x="0" y="0" width="240.35" height="32" rx="0" ry="0" />
 		</g>
 		<g>
-			<rect x="145.807" y="0.5" width="48" height="48" rx="24" ry="24" />
+			<rect x="145.807" y="0.5" width="48" height="48" rx="3" ry="3" />
 			<rect x="153.807" y="8.5" width="32" height="32" rx="0" ry="0" />
 		</g>
 		<g>
-			<rect x="96.175" y="128.5" width="48" height="48" rx="24" ry="24" />
+			<rect x="96.175" y="128.5" width="48" height="48" rx="3" ry="3" />
 			<rect x="104.175" y="136.5" width="32" height="32" rx="0" ry="0" />
 		</g>
 		<rect x="0" y="0" width="240.35" height="177" rx="0" ry="0" />

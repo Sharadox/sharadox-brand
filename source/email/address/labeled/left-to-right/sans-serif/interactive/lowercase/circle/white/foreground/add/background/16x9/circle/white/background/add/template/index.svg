@@ -100,17 +100,17 @@
 					stroke-dasharray="3 2"
 				/>
 				<rect
-					x="122.097"
+					x="134.0245"
 					y="0.5"
-					width="95.42"
-					height="32"
-					rx="16"
-					ry="16"
+					width="71.565"
+					height="24"
+					rx="12"
+					ry="12"
 					fill-opacity="0.15"
 					stroke="rgb(0 0 0)"
 					stroke-width="1"
 				/>
-				<g transform="translate(130.097 0.5)">
+				<g transform="translate(140.0245 0.5) scale(0.75)">
 					<path
 						d="M 5.346 24.264 C 7.81 24.264 9.614 22.79 10.23 20.7 L 8.25 20.546 C 7.854 21.734 6.864 22.504 5.346 22.504 C 3.322 22.504 2.068 21.25 1.936 18.742 L 10.406 18.742 L 10.406 18.192 C 10.406 14.276 8.294 12.076 5.258 12.076 C 2.046 12.076 0 14.474 0 18.17 C 0 21.866 2.046 24.264 5.346 24.264 Z M 1.936 17.114 C 2.244 14.958 3.454 13.836 5.258 13.836 C 6.974 13.836 8.206 14.87 8.382 17.114 Z"
 						transform="translate(69.014 0)"
@@ -149,17 +149,17 @@
 					stroke-dasharray="3 2"
 				/>
 				<rect
-					x="85.797"
-					y="96.5"
-					width="68.756"
-					height="32"
-					rx="16"
-					ry="16"
+					x="94.3915"
+					y="104.5"
+					width="51.567"
+					height="24"
+					rx="12"
+					ry="12"
 					fill-opacity="0.15"
 					stroke="rgb(0 0 0)"
 					stroke-width="1"
 				/>
-				<g transform="translate(93.797 96.5)">
+				<g transform="translate(100.3915 104.5) scale(0.75)">
 					<path
 						d="M 2.288 24 L 3.586 24 L 3.586 22.372 L 2.574 22.372 C 2.09 22.372 1.848 22.13 1.848 21.646 L 1.848 8.38 L 0 8.38 L 0 21.8 C 0 23.34 0.924 24 2.288 24 Z"
 						transform="translate(49.17 0)"
@@ -196,7 +196,10 @@
 				</g>
 				<rect x="0" y="0" width="240.35" height="32" rx="0" ry="0" />
 			</g>
-			<g transform="translate(122.097 0.5)">
+			<g
+				transform="translate(134.0245 0.5) scale(0.75)"
+				stroke-width="0.066666666667"
+			>
 				<g>
 					<line x1="0" y1="24" x2="95.42" y2="24" />
 					<line x1="0" y1="16" x2="95.42" y2="16" />
@@ -204,7 +207,10 @@
 				</g>
 				<rect x="0" y="0" width="95.42" height="32" rx="0" ry="0" />
 			</g>
-			<g transform="translate(85.797 96.5)">
+			<g
+				transform="translate(94.3915 104.5) scale(0.75)"
+				stroke-width="0.066666666667"
+			>
 				<g>
 					<line x1="0" y1="24" x2="68.756" y2="24" />
 					<line x1="0" y1="16" x2="68.756" y2="16" />

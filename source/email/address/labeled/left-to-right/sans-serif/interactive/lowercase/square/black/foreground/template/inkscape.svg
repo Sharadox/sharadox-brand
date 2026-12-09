@@ -229,17 +229,17 @@
 				inkscape:label="line"
 			/>
 			<rect
-				x="122.097"
+				x="134.0245"
 				y="0.5"
-				width="95.42"
-				height="32"
+				width="71.565"
+				height="24"
 				rx="0"
 				ry="0"
 				style="fill-opacity: 0.15; stroke: #ffffff; stroke-width: 1"
 				inkscape:label="chip"
 			/>
 			<g
-				transform="translate(130.097 0.5)"
+				transform="translate(140.0245 0.5) scale(0.75)"
 				style="font-family: Geist; font-weight: 400; font-size: 22px"
 				inkscape:label="text"
 			>
@@ -316,17 +316,17 @@
 				inkscape:label="line"
 			/>
 			<rect
-				x="85.797"
-				y="96.5"
-				width="68.756"
-				height="32"
+				x="94.3915"
+				y="104.5"
+				width="51.567"
+				height="24"
 				rx="0"
 				ry="0"
 				style="fill-opacity: 0.15; stroke: #ffffff; stroke-width: 1"
 				inkscape:label="chip"
 			/>
 			<g
-				transform="translate(93.797 96.5)"
+				transform="translate(100.3915 104.5) scale(0.75)"
 				style="font-family: Geist; font-weight: 400; font-size: 22px"
 				inkscape:label="text"
 			>
@@ -428,7 +428,11 @@
 				inkscape:label="border"
 			/>
 		</g>
-		<g transform="translate(122.097 0.5)" inkscape:label="website-label">
+		<g
+			transform="translate(134.0245 0.5) scale(0.75)"
+			style="stroke-width: 0.066666666667"
+			inkscape:label="website-label"
+		>
 			<g inkscape:label="line">
 				<g inkscape:label="horizontal-down">
 					<line
@@ -474,7 +478,11 @@
 				inkscape:label="border"
 			/>
 		</g>
-		<g transform="translate(85.797 96.5)" inkscape:label="email-label">
+		<g
+			transform="translate(94.3915 104.5) scale(0.75)"
+			style="stroke-width: 0.066666666667"
+			inkscape:label="email-label"
+		>
 			<g inkscape:label="line">
 				<g inkscape:label="horizontal-down">
 					<line

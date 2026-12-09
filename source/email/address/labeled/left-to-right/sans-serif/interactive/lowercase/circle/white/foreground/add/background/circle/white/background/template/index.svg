@@ -14,7 +14,10 @@
 			</g>
 			<rect x="0" y="0" width="240.35" height="32" rx="0" ry="0" />
 		</g>
-		<g transform="translate(122.097 0.5)">
+		<g
+			transform="translate(134.0245 0.5) scale(0.75)"
+			stroke-width="0.066666666667"
+		>
 			<g>
 				<line x1="0" y1="24" x2="95.42" y2="24" />
 				<line x1="0" y1="16" x2="95.42" y2="16" />
@@ -22,7 +25,10 @@
 			</g>
 			<rect x="0" y="0" width="95.42" height="32" rx="0" ry="0" />
 		</g>
-		<g transform="translate(85.797 96.5)">
+		<g
+			transform="translate(94.3915 104.5) scale(0.75)"
+			stroke-width="0.066666666667"
+		>
 			<g>
 				<line x1="0" y1="24" x2="68.756" y2="24" />
 				<line x1="0" y1="16" x2="68.756" y2="16" />

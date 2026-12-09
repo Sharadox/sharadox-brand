@@ -241,7 +241,13 @@ that file (for Sharadox) or add `source/generator/input/index.json` here.
   corners drawn as a text line (Geist regular 22px, 32 tall, radius square 0,
   rounded 4, circle 16), scaled by 0.75 (a 32×32 view box shown at 24×24);
   padding 8 left and right; text `foreground`; no fill (not active); 1px
-  `foreground` border at 15% (user rules, 2026-12-09). Backgrounds
+  `foreground` border at 15% (user rules, 2026-12-09). QR codes (user rule,
+  2026-12-09, after the user's example): `https://sharadox.com` above
+  "Website", `mailto:contact@sharadox.com` below "Email", each in a
+  `foreground` box with a tip (8 wide, 4 tall) pointing at its chip, 4 from
+  it, the modules in `background`; modules 2, quiet zone 2 modules, error
+  correction M, both at the same QR version so the boxes match; box radius
+  square 0, rounded 4, circle 8. Backgrounds
   like the icon (`square` + its own corner's), every canvas; PNG.
 - Logotype: the icon + the name (gap 8), `brand`; `left-to-right`,
   `right-to-left`, `top-to-bottom`, `bottom-to-top`; `square`, `rounded`,

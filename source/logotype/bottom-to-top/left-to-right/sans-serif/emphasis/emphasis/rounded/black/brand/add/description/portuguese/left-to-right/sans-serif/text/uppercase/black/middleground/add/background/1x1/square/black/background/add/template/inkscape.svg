@@ -62,10 +62,10 @@
 			inkscape:label="background"
 		/>
 		<g
-			transform="translate(270 301.331604692252) scale(5.487470276203)"
+			transform="translate(270 312.306545244657) scale(5.487470276203)"
 			inkscape:label="logotype"
 		>
-			<g transform="translate(0 14.986674476497)" inkscape:label="logotype">
+			<g transform="translate(0 10.986674476497)" inkscape:label="logotype">
 				<g inkscape:label="name">
 					<g style="display: none" inkscape:label="name">
 						<g transform="translate(86.614 0)" inkscape:label="x">
@@ -415,11 +415,11 @@
 		sodipodi:insensitive="true"
 	>
 		<g
-			transform="translate(270 301.331604692252) scale(5.487470276203)"
+			transform="translate(270 312.306545244657) scale(5.487470276203)"
 			style="stroke-width: 0.05"
 			inkscape:label="logotype"
 		>
-			<g transform="translate(0 14.986674476497)" inkscape:label="logotype">
+			<g transform="translate(0 10.986674476497)" inkscape:label="logotype">
 				<g inkscape:label="name">
 					<g inkscape:label="line">
 						<g inkscape:label="horizontal-down">
@@ -713,7 +713,7 @@
 				x="0"
 				y="0"
 				width="98.406"
-				height="86.986674476497"
+				height="82.986674476497"
 				rx="0"
 				ry="0"
 				inkscape:label="border"

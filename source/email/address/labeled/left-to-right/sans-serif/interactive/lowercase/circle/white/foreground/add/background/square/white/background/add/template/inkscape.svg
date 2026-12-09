@@ -1,6 +1,6 @@
 <svg
 	xmlns="http://www.w3.org/2000/svg"
-	viewBox="0 0 272.35 161"
+	viewBox="0 0 272.35 145"
 	xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
 	xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
 >
@@ -55,14 +55,14 @@
 			x="0"
 			y="0"
 			width="272.35"
-			height="161"
+			height="145"
 			rx="0"
 			ry="0"
 			style="fill: #ffffff"
 			inkscape:label="background"
 		/>
 		<g transform="translate(16 16)" inkscape:label="labeled">
-			<g transform="translate(0 48.5)" inkscape:label="email">
+			<g transform="translate(0 40.5)" inkscape:label="email">
 				<g style="display: none" inkscape:label="email">
 					<g transform="translate(224.202 0)" inkscape:label="m">
 						<path
@@ -231,7 +231,7 @@
 			</g>
 			<g inkscape:label="website-label">
 				<path
-					d="M 99.264 48.5 L 99.264 40.5 M 99.264 40.5 L 240.35 40.5 M 240.35 48.5 L 240.35 40.5 M 169.807 40.5 L 169.807 32.5"
+					d="M 99.264 40.5 L 99.264 32.5 M 99.264 32.5 L 240.35 32.5 M 240.35 40.5 L 240.35 32.5 M 169.807 32.5 L 169.807 24.5"
 					style="
 						fill: none;
 						stroke: #5e5e5e;
@@ -241,17 +241,22 @@
 					inkscape:label="line"
 				/>
 				<rect
-					x="134.0245"
+					x="145.952"
 					y="0.5"
-					width="71.565"
-					height="24"
-					rx="12"
-					ry="12"
-					style="fill-opacity: 0.15; stroke: #000000; stroke-width: 1"
+					width="47.71"
+					height="16"
+					rx="8"
+					ry="8"
+					style="
+						fill: none;
+						stroke: #000000;
+						stroke-opacity: 0.15;
+						stroke-width: 1;
+					"
 					inkscape:label="chip"
 				/>
 				<g
-					transform="translate(140.0245 0.5) scale(0.75)"
+					transform="translate(149.952 0.5) scale(0.5)"
 					style="font-family: Geist; font-weight: 400; font-size: 22px"
 					inkscape:label="text"
 				>
@@ -318,7 +323,7 @@
 			</g>
 			<g inkscape:label="email-label">
 				<path
-					d="M 0 80.5 L 0 88.5 M 0 88.5 L 240.35 88.5 M 240.35 80.5 L 240.35 88.5 M 120.175 88.5 L 120.175 96.5"
+					d="M 0 72.5 L 0 80.5 M 0 80.5 L 240.35 80.5 M 240.35 72.5 L 240.35 80.5 M 120.175 80.5 L 120.175 88.5"
 					style="
 						fill: none;
 						stroke: #5e5e5e;
@@ -328,17 +333,22 @@
 					inkscape:label="line"
 				/>
 				<rect
-					x="94.3915"
-					y="104.5"
-					width="51.567"
-					height="24"
-					rx="12"
-					ry="12"
-					style="fill-opacity: 0.15; stroke: #000000; stroke-width: 1"
+					x="102.986"
+					y="96.5"
+					width="34.378"
+					height="16"
+					rx="8"
+					ry="8"
+					style="
+						fill: none;
+						stroke: #000000;
+						stroke-opacity: 0.15;
+						stroke-width: 1;
+					"
 					inkscape:label="chip"
 				/>
 				<g
-					transform="translate(100.3915 104.5) scale(0.75)"
+					transform="translate(106.986 96.5) scale(0.5)"
 					style="font-family: Geist; font-weight: 400; font-size: 22px"
 					inkscape:label="text"
 				>
@@ -396,7 +406,7 @@
 		sodipodi:insensitive="true"
 	>
 		<g transform="translate(16 16)" inkscape:label="labeled">
-			<g transform="translate(0 48.5)" inkscape:label="email">
+			<g transform="translate(0 40.5)" inkscape:label="email">
 				<g inkscape:label="line">
 					<g inkscape:label="horizontal-down">
 						<line
@@ -443,8 +453,8 @@
 				/>
 			</g>
 			<g
-				transform="translate(134.0245 0.5) scale(0.75)"
-				style="stroke-width: 0.066666666667"
+				transform="translate(145.952 0.5) scale(0.5)"
+				style="stroke-width: 0.1"
 				inkscape:label="website-label"
 			>
 				<g inkscape:label="line">
@@ -493,8 +503,8 @@
 				/>
 			</g>
 			<g
-				transform="translate(94.3915 104.5) scale(0.75)"
-				style="stroke-width: 0.066666666667"
+				transform="translate(102.986 96.5) scale(0.5)"
+				style="stroke-width: 0.1"
 				inkscape:label="email-label"
 			>
 				<g inkscape:label="line">
@@ -546,7 +556,7 @@
 				x="0"
 				y="0"
 				width="240.35"
-				height="129"
+				height="113"
 				rx="0"
 				ry="0"
 				inkscape:label="border"
@@ -556,7 +566,7 @@
 			x="0"
 			y="0"
 			width="272.35"
-			height="161"
+			height="145"
 			rx="0"
 			ry="0"
 			inkscape:label="border"

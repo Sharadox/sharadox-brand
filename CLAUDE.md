@@ -232,17 +232,21 @@ that file (for Sharadox) or add `source/generator/input/index.json` here.
   corner theme and canvas; PNG.
 - Labeled email address (user rules, 2026-12-09), one asset without
   components of its own: `email/address/labeled/left-to-right/sans-serif/interactive/lowercase/<square|rounded|circle>/<black|white>/foreground`.
-  A 1px dashed `middleground` line marks `sharadox.com` from above (chip
-  "Website") and the whole address from below (chip "Email"): from the text
-  box corners out 8, across, back 8; from the middle out 8, then a gap of 8
-  before the chip. Its dashes (2 long, gaps about 2, spaced evenly) are laid
-  out one by one so it looks finished: an L at each corner, a T at the
-  middle, a full dash where it meets the text and the chip. Chips: text and
-  corners drawn as a text line (Geist regular 22px, 32 tall, radius square 0,
-  rounded 4, circle 16), scaled by 0.75 (a 32×32 view box shown at 24×24);
-  padding 8 left and right; text `foreground`; no fill (not active); 1px
-  `foreground` border at 15% (user rules, 2026-12-09). Backgrounds
-  like the icon (`square` + its own corner's), every canvas; PNG.
+  A 1px dashed `foreground` line at 15% marks `sharadox.com` from above (chip
+  "Website") and the whole address from below (chip "Email"): from the text box
+  corners out 8, across, back 8; from the middle out 8, then a gap of 8 before
+  the chip. Its dashes (2 long, gaps about 2, spaced evenly) are laid out one by
+  one so it looks finished: an L at each corner, a T at the middle, a full dash
+  where it meets the text and the chip. Each label is a QR code, not text (user
+  rule, 2026-12-09, replacing the "Website" and "Email" text chips): a 48×48 box
+  styled like the old chip (no fill, 1px `foreground` border at 15%; radius
+  square 0, rounded 1.5, circle 3: the icon's 0, 1, 2 on 32, scaled to 48; never
+  a literal circle) holding a 32×32 QR code in `foreground`:
+  `https://sharadox.com` on top, `mailto:contact@sharadox.com` below; error
+  correction M, both at the same QR version. The code's outer corners follow the
+  corner style: rounded = ¼ module (like radius 1 on a 4×4 square), circle = ½
+  module (like radius 2: lone modules become dots). Backgrounds like the icon
+  (`square` + its own corner's), every canvas; PNG.
 - Logotype: the icon + the name (gap 8), `brand`; `left-to-right`,
   `right-to-left`, `top-to-bottom`, `bottom-to-top`; `square`, `rounded`,
   `circle` (the icon's); `black`, `white`; PNG; backgrounds like the icon

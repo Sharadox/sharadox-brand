@@ -1,6 +1,6 @@
 <svg
 	xmlns="http://www.w3.org/2000/svg"
-	viewBox="0 0 138.406 49.846799617599"
+	viewBox="0 0 138.406 45.846799617599"
 	fill="none"
 	stroke="rgb(0 255 255)"
 	stroke-width="0.05"
@@ -52,7 +52,7 @@
 		<rect x="0" y="0" width="138.406" height="32" rx="0" ry="0" />
 	</g>
 	<g
-		transform="translate(0 40) scale(0.30771248805)"
+		transform="translate(0 36) scale(0.30771248805)"
 		stroke-width="0.162489342948"
 	>
 		<g>
@@ -62,5 +62,5 @@
 		</g>
 		<rect x="0" y="0" width="449.79" height="32" rx="0" ry="0" />
 	</g>
-	<rect x="0" y="0" width="138.406" height="49.846799617599" rx="0" ry="0" />
+	<rect x="0" y="0" width="138.406" height="45.846799617599" rx="0" ry="0" />
 </svg>

@@ -1,6 +1,6 @@
 <svg
 	xmlns="http://www.w3.org/2000/svg"
-	viewBox="0 0 170.406 81.846799617599"
+	viewBox="0 0 170.406 77.846799617599"
 	xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
 	xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
 >
@@ -55,7 +55,7 @@
 			x="0"
 			y="0"
 			width="170.406"
-			height="81.846799617599"
+			height="77.846799617599"
 			rx="2"
 			ry="2"
 			style="fill: #ffffff"
@@ -139,7 +139,7 @@
 				/>
 			</g>
 			<g
-				transform="translate(0 40) scale(0.30771248805)"
+				transform="translate(0 36) scale(0.30771248805)"
 				style="
 					font-family: Geist;
 					font-weight: 400;
@@ -660,7 +660,7 @@
 				/>
 			</g>
 			<g
-				transform="translate(0 40) scale(0.30771248805)"
+				transform="translate(0 36) scale(0.30771248805)"
 				style="stroke-width: 0.162489342948"
 				inkscape:label="description"
 			>
@@ -713,7 +713,7 @@
 				x="0"
 				y="0"
 				width="138.406"
-				height="49.846799617599"
+				height="45.846799617599"
 				rx="0"
 				ry="0"
 				inkscape:label="border"
@@ -723,7 +723,7 @@
 			x="0"
 			y="0"
 			width="170.406"
-			height="81.846799617599"
+			height="77.846799617599"
 			rx="0"
 			ry="0"
 			inkscape:label="border"

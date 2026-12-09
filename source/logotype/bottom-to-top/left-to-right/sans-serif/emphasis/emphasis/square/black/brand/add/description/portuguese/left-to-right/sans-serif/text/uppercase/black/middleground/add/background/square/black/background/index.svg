@@ -1,6 +1,6 @@
 <svg
 	xmlns="http://www.w3.org/2000/svg"
-	viewBox="0 0 130.406 118.986674476497"
+	viewBox="0 0 130.406 114.986674476497"
 	fill="rgb(255 255 255)"
 	stroke="none"
 	stroke-width="0"
@@ -9,13 +9,13 @@
 		x="0"
 		y="0"
 		width="130.406"
-		height="118.986674476497"
+		height="114.986674476497"
 		rx="0"
 		ry="0"
 		fill="rgb(0 0 0)"
 	/>
 	<g transform="translate(16 16)">
-		<g transform="translate(0 14.986674476497)">
+		<g transform="translate(0 10.986674476497)">
 			<g>
 				<path
 					d="M 0 24 L 3.124 24 L 5.94 19.776 L 8.734 24 L 11.792 24 L 7.59 18.038 L 11.638 12.252 L 8.536 12.252 L 5.896 16.256 L 3.212 12.252 L 0.154 12.252 L 4.224 18.016 Z"

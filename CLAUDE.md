@@ -252,8 +252,9 @@ that file (for Sharadox) or add `source/generator/input/index.json` here.
   `circle` (the icon's); `black`, `white`; PNG; backgrounds like the icon
   (`square` + its own corner theme's), every canvas.
 - Logotype + description (`…/brand/add/description/<language>/left-to-right/sans-serif/text/uppercase/<color theme>/middleground`):
-  the description scaled to the logotype's width, 8 below it (`bottom-to-top`:
-  above it); the same variants and backgrounds as the logotype.
+  the description scaled to the logotype's width, 4 below it (half the
+  icon-to-name gap; user rule, 2026-12-09; `bottom-to-top`: above it); the same
+  variants and backgrounds as the logotype.
 - Characters: only what the phrases and the logotype need; PNG; no
   backgrounds.
 - Text separator: `text/separator/index.txt` = `·`,

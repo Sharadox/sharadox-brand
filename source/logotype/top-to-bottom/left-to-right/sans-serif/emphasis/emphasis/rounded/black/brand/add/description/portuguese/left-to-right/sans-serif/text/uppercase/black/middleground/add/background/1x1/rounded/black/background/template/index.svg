@@ -6,7 +6,7 @@
 	stroke-width="1.6875"
 >
 	<g
-		transform="translate(270 301.331604692252) scale(5.487470276203)"
+		transform="translate(270 312.306545244657) scale(5.487470276203)"
 		stroke-width="0.05"
 	>
 		<g>
@@ -56,7 +56,7 @@
 			<rect x="0" y="0" width="98.406" height="72" rx="0" ry="0" />
 		</g>
 		<g
-			transform="translate(0 80) scale(0.218333577391)"
+			transform="translate(0 76) scale(0.218333577391)"
 			stroke-width="0.229007377599"
 		>
 			<g>
@@ -66,7 +66,7 @@
 			</g>
 			<rect x="0" y="0" width="450.714" height="32" rx="0" ry="0" />
 		</g>
-		<rect x="0" y="0" width="98.406" height="86.986674476497" rx="0" ry="0" />
+		<rect x="0" y="0" width="98.406" height="82.986674476497" rx="0" ry="0" />
 	</g>
 	<circle cx="540" cy="540" r="405" />
 	<rect x="0" y="0" width="1080" height="1080" rx="0" ry="0" />

@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170.406 81.826612885333">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170.406 77.826612885333">
 	<g fill="rgb(255 255 255)" stroke="none" stroke-width="0">
 		<rect
 			x="0"
 			y="0"
 			width="170.406"
-			height="81.826612885333"
+			height="77.826612885333"
 			rx="1"
 			ry="1"
 			fill="rgb(0 0 0)"
@@ -50,7 +50,7 @@
 				/>
 			</g>
 			<g
-				transform="translate(0 40) scale(0.307081652667)"
+				transform="translate(0 36) scale(0.307081652667)"
 				fill="rgb(161 161 161)"
 			>
 				<path
@@ -228,7 +228,7 @@
 				<rect x="0" y="0" width="138.406" height="32" rx="0" ry="0" />
 			</g>
 			<g
-				transform="translate(0 40) scale(0.307081652667)"
+				transform="translate(0 36) scale(0.307081652667)"
 				stroke-width="0.162823143505"
 			>
 				<g>
@@ -242,11 +242,11 @@
 				x="0"
 				y="0"
 				width="138.406"
-				height="49.826612885333"
+				height="45.826612885333"
 				rx="0"
 				ry="0"
 			/>
 		</g>
-		<rect x="0" y="0" width="170.406" height="81.826612885333" rx="0" ry="0" />
+		<rect x="0" y="0" width="170.406" height="77.826612885333" rx="0" ry="0" />
 	</g>
 </svg>

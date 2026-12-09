@@ -63,7 +63,7 @@
 			inkscape:label="background"
 		/>
 		<g
-			transform="translate(270 301.331604692252) scale(5.487470276203)"
+			transform="translate(270 312.306545244657) scale(5.487470276203)"
 			inkscape:label="logotype"
 		>
 			<g inkscape:label="logotype">
@@ -144,7 +144,7 @@
 				/>
 			</g>
 			<g
-				transform="translate(0 80) scale(0.218333577391)"
+				transform="translate(0 76) scale(0.218333577391)"
 				style="
 					font-family: Geist;
 					font-weight: 400;
@@ -416,7 +416,7 @@
 		sodipodi:insensitive="true"
 	>
 		<g
-			transform="translate(270 301.331604692252) scale(5.487470276203)"
+			transform="translate(270 312.306545244657) scale(5.487470276203)"
 			style="stroke-width: 0.05"
 			inkscape:label="logotype"
 		>
@@ -661,7 +661,7 @@
 				/>
 			</g>
 			<g
-				transform="translate(0 80) scale(0.218333577391)"
+				transform="translate(0 76) scale(0.218333577391)"
 				style="stroke-width: 0.229007377599"
 				inkscape:label="description"
 			>
@@ -714,7 +714,7 @@
 				x="0"
 				y="0"
 				width="98.406"
-				height="86.986674476497"
+				height="82.986674476497"
 				rx="0"
 				ry="0"
 				inkscape:label="border"

@@ -1,12 +1,12 @@
 <svg
 	xmlns="http://www.w3.org/2000/svg"
-	viewBox="0 0 130.406 119.001027146001"
+	viewBox="0 0 130.406 115.001027146001"
 	fill="none"
 	stroke="rgb(0 255 255)"
 	stroke-width="0.05"
 >
 	<g transform="translate(16 16)">
-		<g transform="translate(0 15.001027146001)">
+		<g transform="translate(0 11.001027146001)">
 			<g>
 				<g>
 					<line x1="0" y1="24" x2="98.406" y2="24" />
@@ -60,7 +60,7 @@
 			</g>
 			<rect x="0" y="0" width="449.79" height="32" rx="0" ry="0" />
 		</g>
-		<rect x="0" y="0" width="98.406" height="87.001027146001" rx="0" ry="0" />
+		<rect x="0" y="0" width="98.406" height="83.001027146001" rx="0" ry="0" />
 	</g>
-	<rect x="0" y="0" width="130.406" height="119.001027146001" rx="0" ry="0" />
+	<rect x="0" y="0" width="130.406" height="115.001027146001" rx="0" ry="0" />
 </svg>

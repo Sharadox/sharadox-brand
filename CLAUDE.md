@@ -232,14 +232,16 @@ that file (for Sharadox) or add `source/generator/input/index.json` here.
   corner theme and canvas; PNG.
 - Labeled email address (user rules, 2026-12-09), one asset without
   components of its own: `email/address/labeled/left-to-right/sans-serif/interactive/lowercase/<square|rounded|circle>/<black|white>/foreground`.
-  A 1px dashed `middleground` line (dash 3, gap 2) marks `sharadox.com` from
-  above (chip "Website") and the whole address from below (chip "Email"):
-  from the text box corners out 8, across, back 8; from the middle out 8, then
-  a gap of 8 before the chip (user rule, 2026-12-09). Chips: drawn as a text
-  line (32 tall, 8 padding left and right, Geist regular 22px), then scaled by
-  0.5 (a 32×32 view box shown at 16×16): 16 tall, 4 padding, 11px text in
-  `foreground`; no fill (not active), 1px `foreground` border at 15% opacity;
-  radius by corner (square 0, rounded 4, circle 16, all ×0.5). Backgrounds
+  A 1px dashed `middleground` line marks `sharadox.com` from above (chip
+  "Website") and the whole address from below (chip "Email"): from the text
+  box corners out 8, across, back 8; from the middle out 8, then a gap of 8
+  before the chip. Its dashes (2 long, gaps about 2, spaced evenly) are laid
+  out one by one so it looks finished: an L at each corner, a T at the
+  middle, a full dash where it meets the text and the chip. Chips: text and
+  corners drawn as a text line (Geist regular 22px, 32 tall, radius square 0,
+  rounded 4, circle 16), scaled by 0.75 (a 32×32 view box shown at 24×24);
+  padding 8 left and right; text `foreground`; no fill (not active); 1px
+  `foreground` border at 15% (user rules, 2026-12-09). Backgrounds
   like the icon (`square` + its own corner's), every canvas; PNG.
 - Logotype: the icon + the name (gap 8), `brand`; `left-to-right`,
   `right-to-left`, `top-to-bottom`, `bottom-to-top`; `square`, `rounded`,

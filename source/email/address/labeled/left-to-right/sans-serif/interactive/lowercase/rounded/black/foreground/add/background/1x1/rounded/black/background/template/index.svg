@@ -6,10 +6,10 @@
 	stroke-width="1.6875"
 >
 	<g
-		transform="translate(270 413.060120657375) scale(2.246723528188)"
+		transform="translate(270 395.08633243187) scale(2.246723528188)"
 		stroke-width="0.05"
 	>
-		<g transform="translate(0 40.5)">
+		<g transform="translate(0 48.5)">
 			<g>
 				<line x1="0" y1="24" x2="240.35" y2="24" />
 				<line x1="0" y1="16" x2="240.35" y2="16" />
@@ -17,23 +17,29 @@
 			</g>
 			<rect x="0" y="0" width="240.35" height="32" rx="0" ry="0" />
 		</g>
-		<g transform="translate(145.952 0.5) scale(0.5)" stroke-width="0.1">
+		<g
+			transform="translate(132.0245 0.5) scale(0.75)"
+			stroke-width="0.066666666667"
+		>
 			<g>
-				<line x1="0" y1="24" x2="95.42" y2="24" />
-				<line x1="0" y1="16" x2="95.42" y2="16" />
-				<line x1="0" y1="8" x2="95.42" y2="8" />
+				<line x1="0" y1="24" x2="100.753333333333" y2="24" />
+				<line x1="0" y1="16" x2="100.753333333333" y2="16" />
+				<line x1="0" y1="8" x2="100.753333333333" y2="8" />
 			</g>
-			<rect x="0" y="0" width="95.42" height="32" rx="0" ry="0" />
+			<rect x="0" y="0" width="100.753333333333" height="32" rx="0" ry="0" />
 		</g>
-		<g transform="translate(102.986 96.5) scale(0.5)" stroke-width="0.1">
+		<g
+			transform="translate(92.3915 104.5) scale(0.75)"
+			stroke-width="0.066666666667"
+		>
 			<g>
-				<line x1="0" y1="24" x2="68.756" y2="24" />
-				<line x1="0" y1="16" x2="68.756" y2="16" />
-				<line x1="0" y1="8" x2="68.756" y2="8" />
+				<line x1="0" y1="24" x2="74.089333333333" y2="24" />
+				<line x1="0" y1="16" x2="74.089333333333" y2="16" />
+				<line x1="0" y1="8" x2="74.089333333333" y2="8" />
 			</g>
-			<rect x="0" y="0" width="68.756" height="32" rx="0" ry="0" />
+			<rect x="0" y="0" width="74.089333333333" height="32" rx="0" ry="0" />
 		</g>
-		<rect x="0" y="0" width="240.35" height="113" rx="0" ry="0" />
+		<rect x="0" y="0" width="240.35" height="129" rx="0" ry="0" />
 	</g>
 	<circle cx="540" cy="540" r="405" />
 	<rect x="0" y="0" width="1080" height="1080" rx="0" ry="0" />

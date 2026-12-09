@@ -83,7 +83,7 @@ source/<item>/<item data…>/<typeface theme>/<weight>/<casing>/<corner theme>/<
 
 | Axis                    | Values                                                                                                                               | Applies to                                                           |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
-| item                    | `background`, `icon`, `logotype`, `name`, `description`, `text`, characters (`s`, `h`, `a`, …, `full-stop`)                          | all                                                                  |
+| item                    | `background`, `icon`, `logotype`, `name`, `description`, `text`, `email`, characters (`s`, `h`, `a`, …, `full-stop`, `at-sign`)      | all                                                                  |
 | item data               | for example `description/english` (the language)                                                                                     | when needed                                                          |
 | direction (logotype)    | `left-to-right`, `right-to-left`, `top-to-bottom`, `bottom-to-top`                                                                   | logotype                                                             |
 | text direction          | `left-to-right` (the only one drawn so far)                                                                                          | every text (name, description, characters, the name in the logotype) |
@@ -205,6 +205,7 @@ full run.
 | background     | `background/square/<black\|white>/background/add/template/inkscape.svg` | none: the default gives the same result (user rule)                           |
 | name           | `name/index.txt`                                                        | `Sharadox`                                                                    |
 | descriptions   | `description/<language>/index.txt`                                      | `Technologies That Simplify the World`, `Tecnologias que Simplificam o Mundo` |
+| email address  | `email/address/index.txt`                                               | `contact@sharadox.com`                                                        |
 | text separator | `text/separator/index/index.txt`                                        | none: the default `·`                                                         |
 
 Phrase inputs are written in **title case without a full stop**; the
@@ -225,6 +226,10 @@ that file (for Sharadox) or add `source/generator/input/index.json` here.
   `black`, `white`, `brand`; every background corner theme and canvas.
 - Description: `sans-serif`, `text` weight, `uppercase`, `black`, `white`,
   `middleground`; no backgrounds.
+- Email address (user rules, 2026-12-09): `email/address/left-to-right/sans-serif/interactive/lowercase/<black|white>/foreground`
+  (input `email/address/index.txt` = `contact@sharadox.com`, written exactly
+  as typed: the title case input rule does not apply); every background
+  corner theme and canvas; PNG.
 - Logotype: the icon + the name (gap 8), `brand`; `left-to-right`,
   `right-to-left`, `top-to-bottom`, `bottom-to-top`; `square`, `rounded`,
   `circle` (the icon's); `black`, `white`; PNG; backgrounds like the icon

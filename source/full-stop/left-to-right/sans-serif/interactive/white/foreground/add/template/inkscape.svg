@@ -1,0 +1,112 @@
+<svg
+	xmlns="http://www.w3.org/2000/svg"
+	viewBox="0 0 2.838 32"
+	xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+	xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+>
+	<sodipodi:namedview
+		guidecolor="#00ffff"
+		guideopacity="1"
+		guidehicolor="#00ffff"
+		guidehiopacity="1"
+		showgrid="true"
+		pagecolor="#ffffff"
+		bordercolor="#00ffff"
+		borderopacity="1"
+		borderlayer="true"
+		showborder="true"
+		inkscape:document-units="px"
+		inkscape:deskcolor="#ffffff"
+		inkscape:pagecheckerboard="0"
+		inkscape:pageopacity="0"
+		inkscape:showpageshadow="0"
+		inkscape:export-bgcolor="#00000000"
+		inkscape:current-layer="index"
+	>
+		<inkscape:grid
+			units="px"
+			originx="0"
+			originy="0"
+			spacingx="1"
+			spacingy="1"
+			color="#000000"
+			opacity="0.15"
+			empspacing="8"
+			empcolor="#000000"
+			empopacity="0.3"
+			enabled="true"
+			visible="true"
+		/>
+	</sodipodi:namedview>
+	<g
+		style="
+			font-family: Geist;
+			font-weight: 500;
+			font-size: 22px;
+			fill: #000000;
+			stroke: none;
+			stroke-width: 0;
+		"
+		inkscape:groupmode="layer"
+		inkscape:label="index"
+		inkscape:highlight-color="#000000"
+	>
+		<path
+			d="M 0 24 L 2.838 24 L 2.838 21.228 L 0 21.228 Z"
+			style="display: none"
+			inkscape:label="full-stop"
+		/>
+		<text x="-0.924" y="24" inkscape:label="full-stop">.</text>
+	</g>
+	<g
+		style="fill: none; stroke: #00ffff; stroke-width: 0.05"
+		inkscape:label="template"
+		inkscape:highlight-color="#00ffff"
+		sodipodi:insensitive="true"
+	>
+		<g inkscape:label="line">
+			<g inkscape:label="horizontal-down">
+				<line
+					x1="0"
+					y1="24"
+					x2="2.838"
+					y2="24"
+					style="display: none"
+					inkscape:label="index"
+				/>
+				<path d="M 0 24 L 2.838 24" inkscape:label="index" />
+			</g>
+			<g inkscape:label="horizontal-center">
+				<line
+					x1="0"
+					y1="16"
+					x2="2.838"
+					y2="16"
+					style="display: none"
+					inkscape:label="index"
+				/>
+				<path d="M 0 16 L 2.838 16" inkscape:label="index" />
+			</g>
+			<g inkscape:label="horizontal-up">
+				<line
+					x1="0"
+					y1="8"
+					x2="2.838"
+					y2="8"
+					style="display: none"
+					inkscape:label="index"
+				/>
+				<path d="M 0 8 L 2.838 8" inkscape:label="index" />
+			</g>
+		</g>
+		<rect
+			x="0"
+			y="0"
+			width="2.838"
+			height="32"
+			rx="0"
+			ry="0"
+			inkscape:label="border"
+		/>
+	</g>
+</svg>

@@ -9,8 +9,10 @@
 			ry="0"
 			fill="rgb(255 255 255)"
 		/>
-		<g transform="translate(639.832694012521 270) scale(6.507068796364)">
-			<g transform="translate(0 10.986674476497)">
+		<g
+			transform="translate(566.337142491408 256.025271635366) scale(8.000789738605)"
+		>
+			<g transform="translate(0 5.240005857373)">
 				<g>
 					<path
 						d="M 0 24 L 3.124 24 L 5.94 19.776 L 8.734 24 L 11.792 24 L 7.59 18.038 L 11.638 12.252 L 8.536 12.252 L 5.896 16.256 L 3.212 12.252 L 0.154 12.252 L 4.224 18.016 Z"
@@ -46,7 +48,7 @@
 				</g>
 				<path
 					d="M 0 0 L 32 0 L 32 2.828125 L 17.55078125 14.72265625 L 32 29.171875 L 32 32 L 0 32 L 0 29.171875 L 14.44921875 17.27734375 L 0 2.828125 Z M 6.828125 4 L 25.87890625 4 L 17.27734375 14.44921875 Z M 14.72265625 17.55078125 L 25.171875 28 L 6.12109375 28 Z"
-					transform="translate(33.203 40)"
+					transform="translate(33.203 32)"
 					fill-rule="evenodd"
 				/>
 			</g>
@@ -179,10 +181,10 @@
 	</g>
 	<g fill="none" stroke="rgb(0 255 255)" stroke-width="1.6875">
 		<g
-			transform="translate(639.832694012521 270) scale(6.507068796364)"
+			transform="translate(566.337142491408 256.025271635366) scale(8.000789738605)"
 			stroke-width="0.05"
 		>
-			<g transform="translate(0 10.986674476497)">
+			<g transform="translate(0 5.240005857373)">
 				<g>
 					<g>
 						<line x1="0" y1="24" x2="98.406" y2="24" />
@@ -191,7 +193,7 @@
 					</g>
 					<rect x="0" y="0" width="98.406" height="32" rx="0" ry="0" />
 				</g>
-				<g transform="translate(33.203 40)">
+				<g transform="translate(33.203 32)">
 					<g>
 						<g>
 							<g>
@@ -226,7 +228,7 @@
 					</g>
 					<rect x="0" y="0" width="32" height="32" rx="0" ry="0" />
 				</g>
-				<rect x="0" y="0" width="98.406" height="72" rx="0" ry="0" />
+				<rect x="0" y="0" width="98.406" height="64" rx="0" ry="0" />
 			</g>
 			<g transform="scale(0.218333577391)" stroke-width="0.229007377599">
 				<g>
@@ -236,7 +238,7 @@
 				</g>
 				<rect x="0" y="0" width="450.714" height="32" rx="0" ry="0" />
 			</g>
-			<rect x="0" y="0" width="98.406" height="82.986674476497" rx="0" ry="0" />
+			<rect x="0" y="0" width="98.406" height="69.240005857373" rx="0" ry="0" />
 		</g>
 		<rect x="0" y="0" width="1920" height="1080" rx="0" ry="0" />
 	</g>

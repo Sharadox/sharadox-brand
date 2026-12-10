@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.406 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.406 48">
 	<g fill="rgb(255 255 255)" stroke="none" stroke-width="0">
 		<rect
 			x="0"
 			y="0"
 			width="130.406"
-			height="64"
+			height="48"
 			rx="0"
 			ry="0"
 			fill="rgb(0 0 0)"
 		/>
-		<g transform="translate(16 16)">
+		<g transform="translate(16 8)">
 			<path
 				d="M 0 24 L 3.124 24 L 5.94 19.776 L 8.734 24 L 11.792 24 L 7.59 18.038 L 11.638 12.252 L 8.536 12.252 L 5.896 16.256 L 3.212 12.252 L 0.154 12.252 L 4.224 18.016 Z"
 				transform="translate(86.614 0)"
@@ -44,7 +44,7 @@
 		</g>
 	</g>
 	<g fill="none" stroke="rgb(0 255 255)" stroke-width="0.05">
-		<g transform="translate(16 16)">
+		<g transform="translate(16 8)">
 			<g>
 				<line x1="0" y1="24" x2="98.406" y2="24" />
 				<line x1="0" y1="16" x2="98.406" y2="16" />
@@ -52,6 +52,6 @@
 			</g>
 			<rect x="0" y="0" width="98.406" height="32" rx="0" ry="0" />
 		</g>
-		<rect x="0" y="0" width="130.406" height="64" rx="0" ry="0" />
+		<rect x="0" y="0" width="130.406" height="48" rx="0" ry="0" />
 	</g>
 </svg>

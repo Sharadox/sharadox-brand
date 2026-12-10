@@ -1,17 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.406 114.986674476497">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130.406 99.493337238249">
 	<g fill="rgb(0 0 0)" stroke="none" stroke-width="0">
 		<rect
 			x="0"
 			y="0"
 			width="130.406"
-			height="114.986674476497"
+			height="99.493337238249"
 			rx="1"
 			ry="1"
 			fill="rgb(255 255 255)"
 		/>
 		<g transform="translate(16 16)">
 			<g>
-				<g transform="translate(0 40)">
+				<g transform="translate(0 32)">
 					<path
 						d="M 0 24 L 3.124 24 L 5.94 19.776 L 8.734 24 L 11.792 24 L 7.59 18.038 L 11.638 12.252 L 8.536 12.252 L 5.896 16.256 L 3.212 12.252 L 0.154 12.252 L 4.224 18.016 Z"
 						transform="translate(86.614 0)"
@@ -50,7 +50,10 @@
 					fill-rule="evenodd"
 				/>
 			</g>
-			<g transform="translate(0 76) scale(0.218333577391)" fill="rgb(94 94 94)">
+			<g
+				transform="translate(0 62.253331380876) scale(0.218333577391)"
+				fill="rgb(94 94 94)"
+			>
 				<path
 					d="M 7.128 24.352 C 11.594 24.352 14.278 21.272 14.278 16.212 C 14.278 11.152 11.594 8.028 7.128 8.028 C 2.684 8.028 0 11.152 0 16.212 C 0 21.272 2.684 24.352 7.128 24.352 Z M 7.128 22.504 C 3.916 22.504 1.98 20.172 1.98 16.212 C 1.98 12.252 3.916 9.876 7.128 9.876 C 10.362 9.876 12.298 12.252 12.298 16.212 C 12.298 20.172 10.362 22.504 7.128 22.504 Z"
 					transform="translate(436.436 0)"
@@ -180,7 +183,7 @@
 	<g fill="none" stroke="rgb(0 255 255)" stroke-width="0.05">
 		<g transform="translate(16 16)">
 			<g>
-				<g transform="translate(0 40)">
+				<g transform="translate(0 32)">
 					<g>
 						<line x1="0" y1="24" x2="98.406" y2="24" />
 						<line x1="0" y1="16" x2="98.406" y2="16" />
@@ -223,10 +226,10 @@
 					</g>
 					<rect x="0" y="0" width="32" height="32" rx="0" ry="0" />
 				</g>
-				<rect x="0" y="0" width="98.406" height="72" rx="0" ry="0" />
+				<rect x="0" y="0" width="98.406" height="64" rx="0" ry="0" />
 			</g>
 			<g
-				transform="translate(0 76) scale(0.218333577391)"
+				transform="translate(0 62.253331380876) scale(0.218333577391)"
 				stroke-width="0.229007377599"
 			>
 				<g>
@@ -236,8 +239,8 @@
 				</g>
 				<rect x="0" y="0" width="450.714" height="32" rx="0" ry="0" />
 			</g>
-			<rect x="0" y="0" width="98.406" height="82.986674476497" rx="0" ry="0" />
+			<rect x="0" y="0" width="98.406" height="69.240005857373" rx="0" ry="0" />
 		</g>
-		<rect x="0" y="0" width="130.406" height="114.986674476497" rx="0" ry="0" />
+		<rect x="0" y="0" width="130.406" height="99.493337238249" rx="0" ry="0" />
 	</g>
 </svg>

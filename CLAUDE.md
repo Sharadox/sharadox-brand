@@ -217,6 +217,15 @@ They are the generator's default configuration
 (`sharadox-brand-generator/input/default/index.json`). To change them, change
 that file (for Sharadox) or add `source/generator/input/index.json` here.
 
+**Vertical text spacing (user rule, 2026-12-10).** A text line is 32 tall,
+4 parts of 8: the top and bottom parts are (nearly) always empty, the 2
+middle ones hold the letters. Whenever a text sits above or below another
+asset, or a background edge, the gap is measured to its middle parts: the
+stacked logotype's icon–name gap (8), the logotype–description gap (8), the
+padded background's padding (16), and the size and centering on the ratio
+canvases. Horizontal spacing is unchanged, and so is the labeled email's
+dashed line. Each text asset's own canvas stays its 32 line.
+
 - Icon: `brand`; `square`, `rounded`, `circle`; `black`, `white`, `inherit`;
   PNG + 16/32/48/180/192/512 + favicon 16/32/48; on the `square` background
   and its own corner theme's; every canvas, but no `inherit` on 16x9 and 9x16.
@@ -252,8 +261,8 @@ that file (for Sharadox) or add `source/generator/input/index.json` here.
   `circle` (the icon's); `black`, `white`; PNG; backgrounds like the icon
   (`square` + its own corner theme's), every canvas.
 - Logotype + description (`…/brand/add/description/<language>/left-to-right/sans-serif/text/uppercase/<color theme>/middleground`):
-  the description scaled to the logotype's width, 4 below it (half the
-  icon-to-name gap; user rule, 2026-12-09; `bottom-to-top`: above it); the same
+  the description scaled to the logotype's width, 8 below it, measured to its middle parts (see the vertical text
+  spacing rule; `bottom-to-top`: above it); the same
   variants and backgrounds as the logotype.
 - Characters: only what the phrases and the logotype need; PNG; no
   backgrounds.

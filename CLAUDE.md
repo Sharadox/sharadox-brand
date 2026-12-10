@@ -78,24 +78,24 @@ only when it does not apply to the item, for example no typeface or weight on
 an icon:
 
 ```
-source/<item>/<item data…>/<typeface theme>/<weight>/<casing>/<corner theme>/<color theme>/<palette>/[add/description/<description path>]/[add/background/<background path>]/[template | add/template]/<file>
+source/<item>/<item data…>/<typeface theme>/<weight>/<casing>/<corner theme>/<color theme>/<palette>/[add/description/<description path> | add/qr-code/<corner theme>/<color theme>/<palette>]/[add/background/<background path>]/[template | add/template]/<file>
 ```
 
-| Axis                    | Values                                                                                                                                                        | Applies to                                                           |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| item                    | `background`, `icon`, `logotype`, `name`, `description`, `text`, `email` (and `email/address/labeled`), characters (`s`, `h`, `a`, …, `full-stop`, `at-sign`) | all                                                                  |
-| item data               | for example `description/english` (the language)                                                                                                              | when needed                                                          |
-| direction (logotype)    | `left-to-right`, `right-to-left`, `top-to-bottom`, `bottom-to-top`                                                                                            | logotype                                                             |
-| text direction          | `left-to-right` (the only one drawn so far)                                                                                                                   | every text (name, description, characters, the name in the logotype) |
-| ratio (background only) | none (padded, see below), `1x1`, `16x9`, `9x16`                                                                                                               | background                                                           |
-| typeface theme          | `sans-serif`, `monospace`                                                                                                                                     | anything with text                                                   |
-| weight                  | `text`, `interactive`, `emphasis` (**always present** when there is text)                                                                                     | anything with text                                                   |
-| casing                  | `lowercase`, `uppercase`, `text` (phrase case + full stop), `emphasis` (title case, no full stop); letters: `lowercase`, `uppercase`                          | text (not on characters without case, like `full-stop`)              |
-| corner theme            | `square`, `rounded`, `circle`                                                                                                                                 | anything with drawn shapes (icon, logotype, background)              |
-| color theme             | `black`, `white`, `inherit`                                                                                                                                   | all                                                                  |
-| palette                 | `brand`, `foreground`, `middleground`, `background`, … (**always named explicitly**)                                                                          | all                                                                  |
-| composition             | `add/description/<description path>` (logotype only), then `add/background/<full background path>`                                                            | item placed on a background                                          |
-| variant                 | none, `template`, `add/template`                                                                                                                              | all                                                                  |
+| Axis                    | Values                                                                                                                               | Applies to                                                           |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| item                    | `background`, `icon`, `logotype`, `name`, `description`, `text`, `email`, characters (`s`, `h`, `a`, …, `full-stop`, `at-sign`)      | all                                                                  |
+| item data               | for example `description/english` (the language)                                                                                     | when needed                                                          |
+| direction (logotype)    | `left-to-right`, `right-to-left`, `top-to-bottom`, `bottom-to-top`                                                                   | logotype                                                             |
+| text direction          | `left-to-right` (the only one drawn so far)                                                                                          | every text (name, description, characters, the name in the logotype) |
+| ratio (background only) | none (padded, see below), `1x1`, `16x9`, `9x16`                                                                                      | background                                                           |
+| typeface theme          | `sans-serif`, `monospace`                                                                                                            | anything with text                                                   |
+| weight                  | `text`, `interactive`, `emphasis` (**always present** when there is text)                                                            | anything with text                                                   |
+| casing                  | `lowercase`, `uppercase`, `text` (phrase case + full stop), `emphasis` (title case, no full stop); letters: `lowercase`, `uppercase` | text (not on characters without case, like `full-stop`)              |
+| corner theme            | `square`, `rounded`, `circle`                                                                                                        | anything with drawn shapes (icon, logotype, background)              |
+| color theme             | `black`, `white`, `inherit`                                                                                                          | all                                                                  |
+| palette                 | `brand`, `foreground`, `middleground`, `background`, … (**always named explicitly**)                                                 | all                                                                  |
+| composition             | `add/description/<description path>` (logotype only), then `add/background/<full background path>`                                   | item placed on a background                                          |
+| variant                 | none, `template`, `add/template`                                                                                                     | all                                                                  |
 
 The ratio sits right after `background`: `background/16x9/square/black/background`.
 The direction sits right after `logotype` (user rule, 2026-12-08: an item's own
@@ -240,7 +240,9 @@ dashed line. Each text asset's own canvas stays its 32 line.
   as typed: the title case input rule does not apply); every background
   corner theme and canvas; PNG.
 - Labeled email address (user rules, 2026-12-09), one asset without
-  components of its own: `email/address/labeled/left-to-right/sans-serif/interactive/lowercase/<square|rounded|circle>/<black|white>/foreground`.
+  components of its own, added to the email like the description to the
+  logotype (user rule, 2026-12-10):
+  `email/address/left-to-right/sans-serif/interactive/lowercase/<black|white>/foreground/add/qr-code/<square|rounded|circle>/<same color>/foreground`.
   A 1px dashed `foreground` line at 15% marks `sharadox.com` from above (chip
   "Website") and the whole address from below (chip "Email"): from the text box
   corners out 8, across, back 8; from the middle out 8, then a gap of 8 before

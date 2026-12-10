@@ -233,8 +233,12 @@ dashed line. Each text asset's own canvas stays its 32 line.
   16x9, 9x16; PNG.
 - Name: `sans-serif`, `emphasis` weight, `emphasis` casing (`Sharadox`),
   `black`, `white`, `brand`; every background corner theme and canvas.
-- Description: `sans-serif`, `text` weight, `uppercase`, `black`, `white`,
-  `middleground`; no backgrounds.
+- Description, two variant sets (two `description` entries in `phrases`):
+  `sans-serif`, `text` weight, `uppercase`, `black`, `white`, `middleground`,
+  no backgrounds (the one the logotype uses); and (user rule, 2026-12-10)
+  `sans-serif`, `text` weight, `emphasis` casing (as written: "Technologies
+  That Simplify the World"), `black`, `white`, `foreground`, every background
+  corner theme and canvas.
 - Email address (user rules, 2026-12-09): `email/address/left-to-right/sans-serif/interactive/lowercase/<black|white>/foreground`
   (input `email/address/index.txt` = `contact@sharadox.com`, written exactly
   as typed: the title case input rule does not apply); every background

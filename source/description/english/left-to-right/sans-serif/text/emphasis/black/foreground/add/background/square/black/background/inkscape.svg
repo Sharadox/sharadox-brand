@@ -1,6 +1,6 @@
 <svg
 	xmlns="http://www.w3.org/2000/svg"
-	viewBox="0 0 400.17 64"
+	viewBox="0 0 400.17 48"
 	xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
 	xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
 >
@@ -55,13 +55,13 @@
 			x="0"
 			y="0"
 			width="400.17"
-			height="64"
+			height="48"
 			rx="0"
 			ry="0"
 			style="fill: #000000"
 			inkscape:label="background"
 		/>
-		<g transform="translate(16 16)" inkscape:label="description">
+		<g transform="translate(16 8)" inkscape:label="description">
 			<g style="display: none" inkscape:label="description">
 				<g transform="translate(357.808 0)" inkscape:label="d">
 					<path
@@ -331,7 +331,7 @@
 		inkscape:highlight-color="#00ffff"
 		sodipodi:insensitive="true"
 	>
-		<g transform="translate(16 16)" inkscape:label="description">
+		<g transform="translate(16 8)" inkscape:label="description">
 			<g inkscape:label="line">
 				<g inkscape:label="horizontal-down">
 					<line
@@ -381,7 +381,7 @@
 			x="0"
 			y="0"
 			width="400.17"
-			height="64"
+			height="48"
 			rx="0"
 			ry="0"
 			inkscape:label="border"

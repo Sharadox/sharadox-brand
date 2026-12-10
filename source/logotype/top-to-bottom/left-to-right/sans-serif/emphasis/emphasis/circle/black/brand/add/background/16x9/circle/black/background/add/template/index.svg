@@ -9,8 +9,8 @@
 			ry="33.75"
 			fill="rgb(0 0 0)"
 		/>
-		<g transform="translate(590.9775 270) scale(7.5)">
-			<g transform="translate(0 40)">
+		<g transform="translate(485.5425 270) scale(9.642857142857)">
+			<g transform="translate(0 32)">
 				<path
 					d="M 0 24 L 3.124 24 L 5.94 19.776 L 8.734 24 L 11.792 24 L 7.59 18.038 L 11.638 12.252 L 8.536 12.252 L 5.896 16.256 L 3.212 12.252 L 0.154 12.252 L 4.224 18.016 Z"
 					transform="translate(86.614 0)"
@@ -51,8 +51,11 @@
 		</g>
 	</g>
 	<g fill="none" stroke="rgb(0 255 255)" stroke-width="1.6875">
-		<g transform="translate(590.9775 270) scale(7.5)" stroke-width="0.05">
-			<g transform="translate(0 40)">
+		<g
+			transform="translate(485.5425 270) scale(9.642857142857)"
+			stroke-width="0.05"
+		>
+			<g transform="translate(0 32)">
 				<g>
 					<line x1="0" y1="24" x2="98.406" y2="24" />
 					<line x1="0" y1="16" x2="98.406" y2="16" />
@@ -95,7 +98,7 @@
 				</g>
 				<rect x="0" y="0" width="32" height="32" rx="0" ry="0" />
 			</g>
-			<rect x="0" y="0" width="98.406" height="72" rx="0" ry="0" />
+			<rect x="0" y="0" width="98.406" height="64" rx="0" ry="0" />
 		</g>
 		<rect x="0" y="0" width="1920" height="1080" rx="0" ry="0" />
 	</g>

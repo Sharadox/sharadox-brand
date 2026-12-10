@@ -6,11 +6,11 @@
 	stroke-width="1.6875"
 >
 	<g
-		transform="translate(639.832694012521 270) scale(6.507068796364)"
+		transform="translate(566.337142491408 270) scale(8.000789738605)"
 		stroke-width="0.05"
 	>
 		<g>
-			<g transform="translate(0 40)">
+			<g transform="translate(0 32)">
 				<g>
 					<line x1="0" y1="24" x2="98.406" y2="24" />
 					<line x1="0" y1="16" x2="98.406" y2="16" />
@@ -53,10 +53,10 @@
 				</g>
 				<rect x="0" y="0" width="32" height="32" rx="0" ry="0" />
 			</g>
-			<rect x="0" y="0" width="98.406" height="72" rx="0" ry="0" />
+			<rect x="0" y="0" width="98.406" height="64" rx="0" ry="0" />
 		</g>
 		<g
-			transform="translate(0 76) scale(0.218333577391)"
+			transform="translate(0 62.253331380876) scale(0.218333577391)"
 			stroke-width="0.229007377599"
 		>
 			<g>
@@ -66,7 +66,7 @@
 			</g>
 			<rect x="0" y="0" width="450.714" height="32" rx="0" ry="0" />
 		</g>
-		<rect x="0" y="0" width="98.406" height="82.986674476497" rx="0" ry="0" />
+		<rect x="0" y="0" width="98.406" height="69.240005857373" rx="0" ry="0" />
 	</g>
 	<rect x="0" y="0" width="1920" height="1080" rx="0" ry="0" />
 </svg>

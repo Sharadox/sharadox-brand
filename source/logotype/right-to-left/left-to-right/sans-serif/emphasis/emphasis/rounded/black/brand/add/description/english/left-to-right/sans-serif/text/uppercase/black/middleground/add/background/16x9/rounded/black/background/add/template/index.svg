@@ -9,7 +9,7 @@
 			ry="16.875"
 			fill="rgb(0 0 0)"
 		/>
-		<g transform="translate(480 381.000651587014) scale(6.936115486323)">
+		<g transform="translate(480 384.203055443956) scale(6.936115486323)">
 			<g>
 				<g>
 					<path
@@ -51,7 +51,7 @@
 				/>
 			</g>
 			<g
-				transform="translate(0 36) scale(0.30771248805)"
+				transform="translate(0 37.5383000956) scale(0.30771248805)"
 				fill="rgb(161 161 161)"
 			>
 				<path
@@ -186,7 +186,7 @@
 	</g>
 	<g fill="none" stroke="rgb(0 255 255)" stroke-width="1.6875">
 		<g
-			transform="translate(480 381.000651587014) scale(6.936115486323)"
+			transform="translate(480 384.203055443956) scale(6.936115486323)"
 			stroke-width="0.05"
 		>
 			<g>
@@ -236,7 +236,7 @@
 				<rect x="0" y="0" width="138.406" height="32" rx="0" ry="0" />
 			</g>
 			<g
-				transform="translate(0 36) scale(0.30771248805)"
+				transform="translate(0 37.5383000956) scale(0.30771248805)"
 				stroke-width="0.162489342948"
 			>
 				<g>
@@ -250,7 +250,7 @@
 				x="0"
 				y="0"
 				width="138.406"
-				height="45.846799617599"
+				height="47.385099713199"
 				rx="0"
 				ry="0"
 			/>

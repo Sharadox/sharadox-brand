@@ -1,6 +1,6 @@
 <svg
 	xmlns="http://www.w3.org/2000/svg"
-	viewBox="0 0 130.406 114.986674476497"
+	viewBox="0 0 130.406 99.493337238249"
 	xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
 	xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
 >
@@ -56,7 +56,7 @@
 			x="0"
 			y="0"
 			width="130.406"
-			height="114.986674476497"
+			height="99.493337238249"
 			rx="0"
 			ry="0"
 			style="fill: #000000"
@@ -64,7 +64,7 @@
 		/>
 		<g transform="translate(16 16)" inkscape:label="logotype">
 			<g inkscape:label="logotype">
-				<g transform="translate(0 40)" inkscape:label="name">
+				<g transform="translate(0 32)" inkscape:label="name">
 					<g style="display: none" inkscape:label="name">
 						<g transform="translate(86.614 0)" inkscape:label="x">
 							<path
@@ -141,7 +141,7 @@
 				/>
 			</g>
 			<g
-				transform="translate(0 76) scale(0.218333577391)"
+				transform="translate(0 62.253331380876) scale(0.218333577391)"
 				style="
 					font-family: Geist;
 					font-weight: 400;
@@ -414,7 +414,7 @@
 	>
 		<g transform="translate(16 16)" inkscape:label="logotype">
 			<g inkscape:label="logotype">
-				<g transform="translate(0 40)" inkscape:label="name">
+				<g transform="translate(0 32)" inkscape:label="name">
 					<g inkscape:label="line">
 						<g inkscape:label="horizontal-down">
 							<line
@@ -647,14 +647,14 @@
 					x="0"
 					y="0"
 					width="98.406"
-					height="72"
+					height="64"
 					rx="0"
 					ry="0"
 					inkscape:label="border"
 				/>
 			</g>
 			<g
-				transform="translate(0 76) scale(0.218333577391)"
+				transform="translate(0 62.253331380876) scale(0.218333577391)"
 				style="stroke-width: 0.229007377599"
 				inkscape:label="description"
 			>
@@ -707,7 +707,7 @@
 				x="0"
 				y="0"
 				width="98.406"
-				height="82.986674476497"
+				height="69.240005857373"
 				rx="0"
 				ry="0"
 				inkscape:label="border"
@@ -717,7 +717,7 @@
 			x="0"
 			y="0"
 			width="130.406"
-			height="114.986674476497"
+			height="99.493337238249"
 			rx="0"
 			ry="0"
 			inkscape:label="border"

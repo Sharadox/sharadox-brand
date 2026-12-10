@@ -17,7 +17,7 @@
 			</g>
 			<rect x="0" y="0" width="98.406" height="32" rx="0" ry="0" />
 		</g>
-		<g transform="translate(33.203 40)">
+		<g transform="translate(33.203 32)">
 			<g>
 				<g>
 					<g>
@@ -52,7 +52,7 @@
 			</g>
 			<rect x="0" y="0" width="32" height="32" rx="0" ry="0" />
 		</g>
-		<rect x="0" y="0" width="98.406" height="72" rx="0" ry="0" />
+		<rect x="0" y="0" width="98.406" height="64" rx="0" ry="0" />
 	</g>
 	<rect x="0" y="0" width="1080" height="1920" rx="0" ry="0" />
 </svg>

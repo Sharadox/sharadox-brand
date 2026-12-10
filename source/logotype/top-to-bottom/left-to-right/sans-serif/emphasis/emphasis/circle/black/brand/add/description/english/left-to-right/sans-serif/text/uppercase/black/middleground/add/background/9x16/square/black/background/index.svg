@@ -14,9 +14,9 @@
 		ry="0"
 		fill="rgb(0 0 0)"
 	/>
-	<g transform="translate(270 732.267165321013) scale(5.487470276203)">
+	<g transform="translate(270 774.796469069872) scale(5.487470276203)">
 		<g>
-			<g transform="translate(0 40)">
+			<g transform="translate(0 32)">
 				<path
 					d="M 0 24 L 3.124 24 L 5.94 19.776 L 8.734 24 L 11.792 24 L 7.59 18.038 L 11.638 12.252 L 8.536 12.252 L 5.896 16.256 L 3.212 12.252 L 0.154 12.252 L 4.224 18.016 Z"
 					transform="translate(86.614 0)"
@@ -56,7 +56,7 @@
 			/>
 		</g>
 		<g
-			transform="translate(0 76) scale(0.218782098313)"
+			transform="translate(0 62.2497432135) scale(0.218782098313)"
 			fill="rgb(161 161 161)"
 		>
 			<path

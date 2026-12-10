@@ -1,6 +1,6 @@
 <svg
 	xmlns="http://www.w3.org/2000/svg"
-	viewBox="0 0 130.406 114.986674476497"
+	viewBox="0 0 130.406 99.493337238249"
 	xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
 	xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
 >
@@ -56,14 +56,14 @@
 			x="0"
 			y="0"
 			width="130.406"
-			height="114.986674476497"
+			height="99.493337238249"
 			rx="2"
 			ry="2"
 			style="fill: #ffffff"
 			inkscape:label="background"
 		/>
-		<g transform="translate(16 16)" inkscape:label="logotype">
-			<g transform="translate(0 10.986674476497)" inkscape:label="logotype">
+		<g transform="translate(16 14.253331380876)" inkscape:label="logotype">
+			<g transform="translate(0 5.240005857373)" inkscape:label="logotype">
 				<g inkscape:label="name">
 					<g style="display: none" inkscape:label="name">
 						<g transform="translate(86.614 0)" inkscape:label="x">
@@ -135,7 +135,7 @@
 				</g>
 				<path
 					d="M 1.999786365543 0 L 30.078779632405 0 A 1.921220367595 1.921220367595 0 0 1 32 1.921220367595 A 1.921220367595 1.921220367595 0 0 1 31.299818162732 3.404511508376 L 17.55078125 14.72265625 L 31.414276134457 28.586151134457 A 1.999786365543 1.999786365543 0 0 1 32 30.000213634457 A 1.999786365543 1.999786365543 0 0 1 30.000213634457 32 L 1.921220367595 32 A 1.921220367595 1.921220367595 0 0 1 0 30.078779632405 A 1.921220367595 1.921220367595 0 0 1 0.700181837268 28.595488491624 L 14.44921875 17.27734375 L 0.585723865543 3.413848865543 A 1.999786365543 1.999786365543 0 0 1 0 1.999786365543 A 1.999786365543 1.999786365543 0 0 1 1.999786365543 0 Z M 6.828125 4 L 25.87890625 4 L 17.27734375 14.44921875 Z M 14.72265625 17.55078125 L 25.171875 28 L 6.12109375 28 Z"
-					transform="translate(33.203 40)"
+					transform="translate(33.203 32)"
 					style="fill-rule: evenodd"
 					inkscape:label="icon"
 				/>
@@ -412,8 +412,8 @@
 		inkscape:highlight-color="#00ffff"
 		sodipodi:insensitive="true"
 	>
-		<g transform="translate(16 16)" inkscape:label="logotype">
-			<g transform="translate(0 10.986674476497)" inkscape:label="logotype">
+		<g transform="translate(16 14.253331380876)" inkscape:label="logotype">
+			<g transform="translate(0 5.240005857373)" inkscape:label="logotype">
 				<g inkscape:label="name">
 					<g inkscape:label="line">
 						<g inkscape:label="horizontal-down">
@@ -460,7 +460,7 @@
 						inkscape:label="border"
 					/>
 				</g>
-				<g transform="translate(33.203 40)" inkscape:label="icon">
+				<g transform="translate(33.203 32)" inkscape:label="icon">
 					<g inkscape:label="line">
 						<g inkscape:label="diagonal">
 							<g inkscape:label="horizontal">
@@ -647,7 +647,7 @@
 					x="0"
 					y="0"
 					width="98.406"
-					height="72"
+					height="64"
 					rx="0"
 					ry="0"
 					inkscape:label="border"
@@ -707,7 +707,7 @@
 				x="0"
 				y="0"
 				width="98.406"
-				height="82.986674476497"
+				height="69.240005857373"
 				rx="0"
 				ry="0"
 				inkscape:label="border"
@@ -717,7 +717,7 @@
 			x="0"
 			y="0"
 			width="130.406"
-			height="114.986674476497"
+			height="99.493337238249"
 			rx="0"
 			ry="0"
 			inkscape:label="border"

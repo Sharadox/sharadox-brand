@@ -125,7 +125,7 @@ source/icon/square/black/brand/inkscape.svg
 source/icon/square/white/brand/add/background/16x9/square/white/background/template/index.svg
 source/icon/square/inherit/brand/add/template/index.svg
 source/background/1x1/square/black/background/index.png
-source/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/add/background/9x16/rounded/black/background/index.png
+source/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/add/background/9x16/square/black/background/index.png
 source/description/english/left-to-right/sans-serif/text/uppercase/white/middleground/index.svg
 source/s/sans-serif/emphasis/uppercase/black/brand/inkscape.svg
 source/text/separator/index.txt
@@ -227,22 +227,24 @@ canvases. Horizontal spacing is unchanged, and so is the labeled email's
 dashed line. Each text asset's own canvas stays its 32 line.
 
 - Icon: `brand`; `square`, `rounded`, `circle`; `black`, `white`, `inherit`;
-  PNG + 16/32/48/180/192/512 + favicon 16/32/48; on the `square` background
-  and its own corner theme's; every canvas, but no `inherit` on 16x9 and 9x16.
-- Background: `background`; 3 corner themes; `black`, `white`; padded, 1x1,
+  PNG + 16/32/48/180/192/512 + favicon 16/32/48; on the `square` background;
+  every canvas, but no `inherit` on 16x9 and 9x16.
+- Backgrounds are `square` only (user rule, 2026-12-10): rounded and circle
+  backgrounds (the icon's radius scaled up) were too alike to tell apart, and
+  platforms crop icons into their own shapes. The generator can still make
+  them: list them in `backgrounds.cornerThemes` or `background.cornerThemes`.
+- Background: `background`; `square`; `black`, `white`; padded, 1x1,
   16x9, 9x16; PNG.
 - Name: `sans-serif`, `emphasis` weight, `emphasis` casing (`Sharadox`),
-  `black`, `white`, `brand`; every background corner theme and canvas.
+  `black`, `white`, `brand`; every canvas.
 - Description, two variant sets (two `description` entries in `phrases`):
   `sans-serif`, `text` weight, `uppercase`, `black`, `white`, `middleground`,
   no backgrounds (the one the logotype uses); and (user rule, 2026-12-10)
   `sans-serif`, `text` weight, `emphasis` casing (as written: "Technologies
-  That Simplify the World"), `black`, `white`, `foreground`, every background
-  corner theme and canvas.
+  That Simplify the World"), `black`, `white`, `foreground`, every canvas.
 - Email address (user rules, 2026-12-09): `email/address/left-to-right/sans-serif/interactive/lowercase/<black|white>/foreground`
   (input `email/address/index.txt` = `contact@sharadox.com`, written exactly
-  as typed: the title case input rule does not apply); every background
-  corner theme and canvas; PNG.
+  as typed: the title case input rule does not apply); every canvas; PNG.
 - Labeled email address (user rules, 2026-12-09), one asset without
   components of its own, added to the email like the description to the
   logotype (user rule, 2026-12-10):
@@ -261,11 +263,11 @@ dashed line. Each text asset's own canvas stays its 32 line.
   correction M, both at the same QR version. The code's outer corners follow the
   corner style: rounded = ¼ module (like radius 1 on a 4×4 square), circle = ½
   module (like radius 2: lone modules become dots). Backgrounds like the icon
-  (`square` + its own corner's), every canvas; PNG.
+  (`square`), every canvas; PNG.
 - Logotype: the icon + the name (gap 8), `brand`; `left-to-right`,
   `right-to-left`, `top-to-bottom`, `bottom-to-top`; `square`, `rounded`,
   `circle` (the icon's); `black`, `white`; PNG; backgrounds like the icon
-  (`square` + its own corner theme's), every canvas.
+  (`square`), every canvas.
 - Logotype + description (`…/brand/add/description/<language>/left-to-right/sans-serif/text/uppercase/<color theme>/middleground`):
   the description scaled to the logotype's width, 8 below it, measured to its middle parts (see the vertical text
   spacing rule; `bottom-to-top`: above it); the same

@@ -1,0 +1,112 @@
+<svg
+	xmlns="http://www.w3.org/2000/svg"
+	viewBox="0 0 10.406 32"
+	xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+	xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+>
+	<sodipodi:namedview
+		guidecolor="#00ffff"
+		guideopacity="1"
+		guidehicolor="#00ffff"
+		guidehiopacity="1"
+		showgrid="true"
+		pagecolor="#ffffff"
+		bordercolor="#00ffff"
+		borderopacity="1"
+		borderlayer="true"
+		showborder="true"
+		inkscape:document-units="px"
+		inkscape:deskcolor="#ffffff"
+		inkscape:pagecheckerboard="0"
+		inkscape:pageopacity="0"
+		inkscape:showpageshadow="0"
+		inkscape:export-bgcolor="#00000000"
+		inkscape:current-layer="index"
+	>
+		<inkscape:grid
+			units="px"
+			originx="0"
+			originy="0"
+			spacingx="1"
+			spacingy="1"
+			color="#000000"
+			opacity="0.15"
+			empspacing="8"
+			empcolor="#000000"
+			empopacity="0.3"
+			enabled="true"
+			visible="true"
+		/>
+	</sodipodi:namedview>
+	<g
+		style="
+			font-family: Geist;
+			font-weight: 400;
+			font-size: 22px;
+			fill: #000000;
+			stroke: none;
+			stroke-width: 0;
+		"
+		inkscape:groupmode="layer"
+		inkscape:label="index"
+		inkscape:highlight-color="#000000"
+	>
+		<path
+			d="M 5.346 24.264 C 7.81 24.264 9.614 22.79 10.23 20.7 L 8.25 20.546 C 7.854 21.734 6.864 22.504 5.346 22.504 C 3.322 22.504 2.068 21.25 1.936 18.742 L 10.406 18.742 L 10.406 18.192 C 10.406 14.276 8.294 12.076 5.258 12.076 C 2.046 12.076 0 14.474 0 18.17 C 0 21.866 2.046 24.264 5.346 24.264 Z M 1.936 17.114 C 2.244 14.958 3.454 13.836 5.258 13.836 C 6.974 13.836 8.206 14.87 8.382 17.114 Z"
+			style="display: none"
+			inkscape:label="e"
+		/>
+		<text x="-0.968" y="24" inkscape:label="e">e</text>
+	</g>
+	<g
+		style="fill: none; stroke: #00ffff; stroke-width: 0.05"
+		inkscape:label="template"
+		inkscape:highlight-color="#00ffff"
+		sodipodi:insensitive="true"
+	>
+		<g inkscape:label="line">
+			<g inkscape:label="horizontal-down">
+				<line
+					x1="0"
+					y1="24"
+					x2="10.406"
+					y2="24"
+					style="display: none"
+					inkscape:label="index"
+				/>
+				<path d="M 0 24 L 10.406 24" inkscape:label="index" />
+			</g>
+			<g inkscape:label="horizontal-center">
+				<line
+					x1="0"
+					y1="16"
+					x2="10.406"
+					y2="16"
+					style="display: none"
+					inkscape:label="index"
+				/>
+				<path d="M 0 16 L 10.406 16" inkscape:label="index" />
+			</g>
+			<g inkscape:label="horizontal-up">
+				<line
+					x1="0"
+					y1="8"
+					x2="10.406"
+					y2="8"
+					style="display: none"
+					inkscape:label="index"
+				/>
+				<path d="M 0 8 L 10.406 8" inkscape:label="index" />
+			</g>
+		</g>
+		<rect
+			x="0"
+			y="0"
+			width="10.406"
+			height="32"
+			rx="0"
+			ry="0"
+			inkscape:label="border"
+		/>
+	</g>
+</svg>

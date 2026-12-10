@@ -6,7 +6,7 @@
 	stroke-width="1.6875"
 >
 	<g
-		transform="translate(480 381.07066034016) scale(6.936115486323)"
+		transform="translate(480 384.238059820529) scale(6.936115486323)"
 		stroke-width="0.05"
 	>
 		<g>
@@ -56,7 +56,7 @@
 			<rect x="0" y="0" width="138.406" height="32" rx="0" ry="0" />
 		</g>
 		<g
-			transform="translate(0 36) scale(0.307081652667)"
+			transform="translate(0 37.543346778667) scale(0.307081652667)"
 			stroke-width="0.162823143505"
 		>
 			<g>
@@ -66,7 +66,7 @@
 			</g>
 			<rect x="0" y="0" width="450.714" height="32" rx="0" ry="0" />
 		</g>
-		<rect x="0" y="0" width="138.406" height="45.826612885333" rx="0" ry="0" />
+		<rect x="0" y="0" width="138.406" height="47.369959664" rx="0" ry="0" />
 	</g>
 	<rect x="0" y="0" width="1920" height="1080" rx="0" ry="0" />
 </svg>

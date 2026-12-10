@@ -63,11 +63,11 @@
 			inkscape:label="background"
 		/>
 		<g
-			transform="translate(639.888057851824 270) scale(6.505943583687)"
+			transform="translate(566.378994861048 270) scale(7.999939132552)"
 			inkscape:label="logotype"
 		>
 			<g inkscape:label="logotype">
-				<g transform="translate(0 40)" inkscape:label="name">
+				<g transform="translate(0 32)" inkscape:label="name">
 					<g style="display: none" inkscape:label="name">
 						<g transform="translate(86.614 0)" inkscape:label="x">
 							<path
@@ -144,7 +144,7 @@
 				/>
 			</g>
 			<g
-				transform="translate(0 76) scale(0.218782098313)"
+				transform="translate(0 62.2497432135) scale(0.218782098313)"
 				style="
 					font-family: Geist;
 					font-weight: 400;
@@ -424,12 +424,12 @@
 		sodipodi:insensitive="true"
 	>
 		<g
-			transform="translate(639.888057851824 270) scale(6.505943583687)"
+			transform="translate(566.378994861048 270) scale(7.999939132552)"
 			style="stroke-width: 0.05"
 			inkscape:label="logotype"
 		>
 			<g inkscape:label="logotype">
-				<g transform="translate(0 40)" inkscape:label="name">
+				<g transform="translate(0 32)" inkscape:label="name">
 					<g inkscape:label="line">
 						<g inkscape:label="horizontal-down">
 							<line
@@ -662,14 +662,14 @@
 					x="0"
 					y="0"
 					width="98.406"
-					height="72"
+					height="64"
 					rx="0"
 					ry="0"
 					inkscape:label="border"
 				/>
 			</g>
 			<g
-				transform="translate(0 76) scale(0.218782098313)"
+				transform="translate(0 62.2497432135) scale(0.218782098313)"
 				style="stroke-width: 0.228537894031"
 				inkscape:label="description"
 			>
@@ -722,7 +722,7 @@
 				x="0"
 				y="0"
 				width="98.406"
-				height="83.001027146001"
+				height="69.250770359501"
 				rx="0"
 				ry="0"
 				inkscape:label="border"

@@ -9,7 +9,7 @@
 			ry="0"
 			fill="rgb(255 255 255)"
 		/>
-		<g transform="translate(480 381.000651587014) scale(6.936115486323)">
+		<g transform="translate(480 384.203055443956) scale(6.936115486323)">
 			<g>
 				<g>
 					<path
@@ -50,7 +50,10 @@
 					fill-rule="evenodd"
 				/>
 			</g>
-			<g transform="translate(0 36) scale(0.30771248805)" fill="rgb(94 94 94)">
+			<g
+				transform="translate(0 37.5383000956) scale(0.30771248805)"
+				fill="rgb(94 94 94)"
+			>
 				<path
 					d="M 0 24 L 4.972 24 C 9.702 24 12.342 21.206 12.342 16.212 C 12.342 11.196 9.636 8.38 4.84 8.38 L 0 8.38 Z M 1.892 22.152 L 1.892 10.228 L 4.84 10.228 C 8.514 10.228 10.362 12.208 10.362 16.212 C 10.362 20.172 8.514 22.152 4.84 22.152 Z"
 					transform="translate(437.448 0)"
@@ -183,7 +186,7 @@
 	</g>
 	<g fill="none" stroke="rgb(0 255 255)" stroke-width="1.6875">
 		<g
-			transform="translate(480 381.000651587014) scale(6.936115486323)"
+			transform="translate(480 384.203055443956) scale(6.936115486323)"
 			stroke-width="0.05"
 		>
 			<g>
@@ -233,7 +236,7 @@
 				<rect x="0" y="0" width="138.406" height="32" rx="0" ry="0" />
 			</g>
 			<g
-				transform="translate(0 36) scale(0.30771248805)"
+				transform="translate(0 37.5383000956) scale(0.30771248805)"
 				stroke-width="0.162489342948"
 			>
 				<g>
@@ -247,7 +250,7 @@
 				x="0"
 				y="0"
 				width="138.406"
-				height="45.846799617599"
+				height="47.385099713199"
 				rx="0"
 				ry="0"
 			/>

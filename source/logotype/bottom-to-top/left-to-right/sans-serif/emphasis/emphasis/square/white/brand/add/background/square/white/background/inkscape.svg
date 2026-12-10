@@ -1,6 +1,6 @@
 <svg
 	xmlns="http://www.w3.org/2000/svg"
-	viewBox="0 0 130.406 104"
+	viewBox="0 0 130.406 88"
 	xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
 	xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
 >
@@ -55,13 +55,13 @@
 			x="0"
 			y="0"
 			width="130.406"
-			height="104"
+			height="88"
 			rx="0"
 			ry="0"
 			style="fill: #ffffff"
 			inkscape:label="background"
 		/>
-		<g transform="translate(16 16)" inkscape:label="logotype">
+		<g transform="translate(16 8)" inkscape:label="logotype">
 			<g inkscape:label="name">
 				<g style="display: none" inkscape:label="name">
 					<g transform="translate(86.614 0)" inkscape:label="x">
@@ -133,7 +133,7 @@
 			</g>
 			<path
 				d="M 0 0 L 32 0 L 32 2.828125 L 17.55078125 14.72265625 L 32 29.171875 L 32 32 L 0 32 L 0 29.171875 L 14.44921875 17.27734375 L 0 2.828125 Z M 6.828125 4 L 25.87890625 4 L 17.27734375 14.44921875 Z M 14.72265625 17.55078125 L 25.171875 28 L 6.12109375 28 Z"
-				transform="translate(33.203 40)"
+				transform="translate(33.203 32)"
 				style="fill-rule: evenodd"
 				inkscape:label="icon"
 			/>
@@ -145,7 +145,7 @@
 		inkscape:highlight-color="#00ffff"
 		sodipodi:insensitive="true"
 	>
-		<g transform="translate(16 16)" inkscape:label="logotype">
+		<g transform="translate(16 8)" inkscape:label="logotype">
 			<g inkscape:label="name">
 				<g inkscape:label="line">
 					<g inkscape:label="horizontal-down">
@@ -192,7 +192,7 @@
 					inkscape:label="border"
 				/>
 			</g>
-			<g transform="translate(33.203 40)" inkscape:label="icon">
+			<g transform="translate(33.203 32)" inkscape:label="icon">
 				<g inkscape:label="line">
 					<g inkscape:label="diagonal">
 						<g inkscape:label="horizontal">
@@ -367,7 +367,7 @@
 				x="0"
 				y="0"
 				width="98.406"
-				height="72"
+				height="64"
 				rx="0"
 				ry="0"
 				inkscape:label="border"
@@ -377,7 +377,7 @@
 			x="0"
 			y="0"
 			width="130.406"
-			height="104"
+			height="88"
 			rx="0"
 			ry="0"
 			inkscape:label="border"

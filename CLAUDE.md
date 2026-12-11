@@ -266,6 +266,13 @@ dashed line. Each text asset's own canvas stays its 32 line.
   corner style: rounded = ¼ module (like radius 1 on a 4×4 square), circle = ½
   module (like radius 2: lone modules become dots). Backgrounds like the icon
   (`square`), every canvas; PNG.
+- QR codes on their own (user rule, 2026-12-11), for use outside the cards:
+  `qr-code/<website|email>/<code|box>/<square|rounded|circle>/<black|white>/foreground`.
+  `code` = the code alone (40×40, no quiet zone: the place it is used gives
+  it); `box` = the code in its box, exactly as in the email labels (49×49: the
+  48 box and half its 1px border). PNG; backgrounds like the icon (`square`),
+  `padded`, `1x1`, `16x9`, `9x16`. The box padding (4) is config
+  (`qr.padding`). The dashed lines have no assets of their own.
 - Logotype: the icon + the name (gap 8), `brand`; `left-to-right`,
   `right-to-left`, `top-to-bottom`, `bottom-to-top`; `square`, `rounded`,
   `circle` (the icon's); `black`, `white`; PNG; backgrounds like the icon

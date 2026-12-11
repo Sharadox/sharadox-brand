@@ -1,0 +1,13 @@
+<svg
+	xmlns="http://www.w3.org/2000/svg"
+	viewBox="0 0 1920 1080"
+	fill="none"
+	stroke="rgb(0 255 255)"
+	stroke-width="1.6875"
+>
+	<g transform="translate(690 270) scale(13.5)" stroke-width="0.05">
+		<rect x="0" y="0" width="40" height="40" rx="0" ry="0" />
+		<rect x="0" y="0" width="40" height="40" rx="0" ry="0" />
+	</g>
+	<rect x="0" y="0" width="1920" height="1080" rx="0" ry="0" />
+</svg>

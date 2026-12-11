@@ -259,7 +259,7 @@ dashed line. Each text asset's own canvas stays its 32 line.
   rule, 2026-12-09, replacing the "Website" and "Email" text chips): a 48×48 box
   styled like the old chip (no fill, 1px `foreground` border at 15%; radius
   square 0, rounded 1.5, circle 3: the icon's 0, 1, 2 on 32, scaled to 48; never
-  a literal circle) holding a 32×32 QR code in `foreground`:
+  a literal circle) holding a 40×40 QR code (padding 4; user trial, 2026-12-11) in `foreground`:
   `https://sharadox.com` on top, `mailto:contact@sharadox.com` below; error
   correction L (user rule, 2026-12-10, for print: 25×25 modules), both at the
   same QR version. The code's outer corners follow the
@@ -279,7 +279,7 @@ dashed line. Each text asset's own canvas stays its 32 line.
     `index.pdf` per side, `black` and `white`, square background only:
   * front: `logotype/left-to-right/…/<square|rounded|circle>/<color>/brand/add/description/<english|portuguese>/…/uppercase/<color>/middleground/add/background/business-card/square/<color>/background/index.pdf`;
   * back: `email/address/…/<color>/foreground/add/qr-code/<square|rounded|circle>/<color>/foreground/add/background/business-card/square/<color>/background/index.pdf`;
-  * both 60 mm wide, centered (QR codes 8 mm, modules 0.32 mm);
+  * both 60 mm wide, centered (QR codes 10 mm, modules 0.4 mm);
   * designed in RGB like every asset; the PDF colors are Illustrator's
     automatic conversion (sRGB → FOGRA39, relative colorimetric, black point
     compensation; user rule, 2026-12-11): `black` background C72 M62 Y52 K100

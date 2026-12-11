@@ -267,7 +267,7 @@ dashed line. Each text asset's own canvas stays its 32 line.
   module (like radius 2: lone modules become dots). Backgrounds like the icon
   (`square`), every canvas; PNG.
 - QR codes on their own (user rule, 2026-12-11), for use outside the cards:
-  `qr-code/<website|email>/<code|box>/<square|rounded|circle>/<black|white>/foreground`.
+  `<website|email>/qr-code/<code|box>/<square|rounded|circle>/<black|white>/foreground`.
   `code` = the code alone (40×40, no quiet zone: the place it is used gives
   it); `box` = the code in its box, exactly as in the email labels (49×49: the
   48 box and half its 1px border). PNG; backgrounds like the icon (`square`),

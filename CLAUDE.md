@@ -280,9 +280,12 @@ dashed line. Each text asset's own canvas stays its 32 line.
   * front: `logotype/left-to-right/…/<square|rounded|circle>/<color>/brand/add/description/<english|portuguese>/…/uppercase/<color>/middleground/add/background/business-card/square/<color>/background/index.pdf`;
   * back: `email/address/…/<color>/foreground/add/qr-code/<square|rounded|circle>/<color>/foreground/add/background/business-card/square/<color>/background/index.pdf`;
   * both 60 mm wide, centered (QR codes 8 mm, modules 0.32 mm);
-  * black ink only: `black` background K100, white = no ink, gray (the
-    description, and on the card the dashed lines and QR boxes) K41; `white`
-    text K100, gray K68.
+  * designed in RGB like every asset; the PDF colors are Illustrator's
+    automatic conversion (sRGB → FOGRA39, relative colorimetric, black point
+    compensation; user rule, 2026-12-11): `black` background C72 M62 Y52 K100
+    (rich black), white = no ink, gray (the description, and on the card the
+    dashed lines and QR boxes) C31 M24 Y24 K20; `white` text C72 M62 Y52
+    K100, gray C37 M31 Y29 K59.
 - Characters: only what the phrases and the logotype need; PNG; no
   backgrounds.
 - Text separator: `text/separator/index.txt` = `·`,

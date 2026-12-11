@@ -87,7 +87,7 @@ source/<item>/<item data…>/<typeface theme>/<weight>/<casing>/<corner theme>/<
 | item data               | for example `description/english` (the language)                                                                                     | when needed                                                          |
 | direction (logotype)    | `left-to-right`, `right-to-left`, `top-to-bottom`, `bottom-to-top`                                                                   | logotype                                                             |
 | text direction          | `left-to-right` (the only one drawn so far)                                                                                          | every text (name, description, characters, the name in the logotype) |
-| ratio (background only) | none (padded, see below), `1x1`, `16x9`, `9x16`                                                                                      | background                                                           |
+| ratio (background only) | none (padded, see below), `1x1`, `16x9`, `9x16`, `business-card` (print, in mm)                                                      | background                                                           |
 | typeface theme          | `sans-serif`, `monospace`                                                                                                            | anything with text                                                   |
 | weight                  | `text`, `interactive`, `emphasis` (**always present** when there is text)                                                            | anything with text                                                   |
 | casing                  | `lowercase`, `uppercase`, `text` (phrase case + full stop), `emphasis` (title case, no full stop); letters: `lowercase`, `uppercase` | text (not on characters without case, like `full-stop`)              |
@@ -126,6 +126,7 @@ source/icon/square/white/brand/add/background/16x9/square/white/background/templ
 source/icon/square/inherit/brand/add/template/index.svg
 source/background/1x1/square/black/background/index.png
 source/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/add/background/9x16/square/black/background/index.png
+source/logotype/left-to-right/left-to-right/sans-serif/emphasis/emphasis/square/black/brand/add/description/english/left-to-right/sans-serif/text/uppercase/black/middleground/add/background/business-card/square/black/background/index.pdf
 source/description/english/left-to-right/sans-serif/text/uppercase/white/middleground/index.svg
 source/s/sans-serif/emphasis/uppercase/black/brand/inkscape.svg
 source/text/separator/index.txt
@@ -258,12 +259,20 @@ dashed line. Each text asset's own canvas stays its 32 line.
   rule, 2026-12-09, replacing the "Website" and "Email" text chips): a 48×48 box
   styled like the old chip (no fill, 1px `foreground` border at 15%; radius
   square 0, rounded 1.5, circle 3: the icon's 0, 1, 2 on 32, scaled to 48; never
-  a literal circle) holding a 32×32 QR code in `foreground`:
+  a literal circle) holding a 40×40 QR code (padding 4; user rule, 2026-12-11) in `foreground`:
   `https://sharadox.com` on top, `mailto:contact@sharadox.com` below; error
-  correction M, both at the same QR version. The code's outer corners follow the
+  correction L (user rule, 2026-12-10, for print: 25×25 modules), both at the
+  same QR version. The code's outer corners follow the
   corner style: rounded = ¼ module (like radius 1 on a 4×4 square), circle = ½
   module (like radius 2: lone modules become dots). Backgrounds like the icon
   (`square`), every canvas; PNG.
+- QR codes on their own (user rule, 2026-12-11), for use outside the cards:
+  `<website|email>/qr-code/<code|box>/<square|rounded|circle>/<black|white>/foreground`.
+  `code` = the code alone (40×40, no quiet zone: the place it is used gives
+  it); `box` = the code in its box, exactly as in the email labels (49×49: the
+  48 box and half its 1px border). PNG; backgrounds like the icon (`square`),
+  `padded`, `1x1`, `16x9`, `9x16`. The box padding (4) is config
+  (`qr.padding`). The dashed lines have no assets of their own.
 - Logotype: the icon + the name (gap 8), `brand`; `left-to-right`,
   `right-to-left`, `top-to-bottom`, `bottom-to-top`; `square`, `rounded`,
   `circle` (the icon's); `black`, `white`; PNG; backgrounds like the icon
@@ -272,6 +281,18 @@ dashed line. Each text asset's own canvas stays its 32 line.
   the description scaled to the logotype's width, 8 below it, measured to its middle parts (see the vertical text
   spacing rule; `bottom-to-top`: above it); the same
   variants and backgrounds as the logotype.
+- Business card (user rules, 2026-12-10), for 360imprimir.pt (89×59 mm = 85×55
+  - 2 mm bleed, 2 mm safe area, CMYK, PDF/X-1a:2001, FOGRA39), one
+    `index.pdf` per side, `black` and `white`, square background only:
+  * front: `logotype/left-to-right/…/<square|rounded|circle>/<color>/brand/add/description/<english|portuguese>/…/uppercase/<color>/middleground/add/background/business-card/square/<color>/background/index.pdf`;
+  * back: `email/address/…/<color>/foreground/add/qr-code/<square|rounded|circle>/<color>/foreground/add/background/business-card/square/<color>/background/index.pdf`;
+  * both 60 mm wide, centered (QR codes 10 mm, modules 0.4 mm);
+  * designed in RGB like every asset; the PDF colors are Illustrator's
+    automatic conversion (sRGB → FOGRA39, relative colorimetric, black point
+    compensation; user rule, 2026-12-11): `black` background C72 M62 Y52 K100
+    (rich black), white = no ink, gray (the description, and on the card the
+    dashed lines and QR boxes) C31 M24 Y24 K20; `white` text C72 M62 Y52
+    K100, gray C37 M31 Y29 K59.
 - Characters: only what the phrases and the logotype need; PNG; no
   backgrounds.
 - Text separator: `text/separator/index.txt` = `·`,

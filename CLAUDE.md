@@ -259,7 +259,7 @@ dashed line. Each text asset's own canvas stays its 32 line.
   rule, 2026-12-09, replacing the "Website" and "Email" text chips): a 48×48 box
   styled like the old chip (no fill, 1px `foreground` border at 15%; radius
   square 0, rounded 1.5, circle 3: the icon's 0, 1, 2 on 32, scaled to 48; never
-  a literal circle) holding a QR code drawn at 32×32 and shown at 40×40 (`qr.display`; padding 4; user rules, 2026-12-11/12: resize it on the card with `display`, not the drawing size) in `foreground`:
+  a literal circle) holding a QR code drawn and shown at 32×32 (`qr.display`; padding 8, box 48; user rules, 2026-12-11/12: resize it on the card with `display`, not the drawing size) in `foreground`:
   `https://sharadox.com` on top, `mailto:contact@sharadox.com` below; error
   correction L (user rule, 2026-12-10, for print: 25×25 modules), both at the
   same QR version. The code's outer corners follow the
@@ -270,9 +270,9 @@ dashed line. Each text asset's own canvas stays its 32 line.
   `<website|email>/qr-code/<code|box>/<square|rounded|circle>/<black|white>/foreground`.
   `code` = the code alone (32×32 like the icon, `qr.code`; user rule,
   2026-12-12; no quiet zone: the place it is used gives it); `box` = the code
-  in its box, with the email labels' padding, border and radii (41×41: the 40
+  in its box, with the email labels' padding, border and radii (49×49: the 48
   box and half its 1px border). PNG; backgrounds like the icon (`square`),
-  `padded`, `1x1`, `16x9`, `9x16`. The box padding (4) is config
+  `padded`, `1x1`, `16x9`, `9x16`. The box padding (8) is config
   (`qr.padding`). The dashed lines have no assets of their own.
 - Logotype: the icon + the name (gap 8), `brand`; `left-to-right`,
   `right-to-left`, `top-to-bottom`, `bottom-to-top`; `square`, `rounded`,
@@ -287,7 +287,7 @@ dashed line. Each text asset's own canvas stays its 32 line.
     `index.pdf` per side, `black` and `white`, square background only:
   * front: `logotype/left-to-right/…/<square|rounded|circle>/<color>/brand/add/description/<english|portuguese>/…/uppercase/<color>/middleground/add/background/business-card/square/<color>/background/index.pdf`;
   * back: `email/address/…/<color>/foreground/add/qr-code/<square|rounded|circle>/<color>/foreground/add/background/business-card/square/<color>/background/index.pdf`;
-  * both 60 mm wide, centered (QR codes 10 mm, modules 0.4 mm);
+  * both 60 mm wide, centered (QR codes 8 mm in 12 mm boxes, modules 0.32 mm);
   * designed in RGB like every asset; the PDF colors are Illustrator's
     automatic conversion (sRGB → FOGRA39, relative colorimetric, black point
     compensation; user rule, 2026-12-11): `black` background C72 M62 Y52 K100

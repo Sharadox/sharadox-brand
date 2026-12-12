@@ -1,73 +1,57 @@
 <svg
-	xmlns="http://www.w3.org/2000/svg"
-	viewBox="0 0 1080 1920"
-	xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
-	xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 1080 1920"
+  xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+  xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
 >
-	<sodipodi:namedview
-		guidecolor="#00ffff"
-		guideopacity="1"
-		guidehicolor="#00ffff"
-		guidehiopacity="1"
-		showgrid="true"
-		pagecolor="#ffffff"
-		bordercolor="#00ffff"
-		borderopacity="1"
-		borderlayer="true"
-		showborder="true"
-		inkscape:document-units="px"
-		inkscape:deskcolor="#ffffff"
-		inkscape:pagecheckerboard="0"
-		inkscape:pageopacity="0"
-		inkscape:showpageshadow="0"
-		inkscape:export-bgcolor="#00000000"
-		inkscape:current-layer="index"
-	>
-		<inkscape:grid
-			units="px"
-			originx="0"
-			originy="0"
-			spacingx="1"
-			spacingy="1"
-			color="#000000"
-			opacity="0.15"
-			empspacing="8"
-			empcolor="#000000"
-			empopacity="0.3"
-			enabled="true"
-			visible="true"
-		/>
-	</sodipodi:namedview>
-	<g
-		style="fill: #ffffff; stroke: none; stroke-width: 0"
-		inkscape:groupmode="layer"
-		inkscape:label="index"
-		inkscape:highlight-color="#000000"
-	>
-		<rect
-			x="0"
-			y="0"
-			width="1080"
-			height="1920"
-			rx="0"
-			ry="0"
-			inkscape:label="background"
-		/>
-	</g>
-	<g
-		style="fill: none; stroke: #00ffff; stroke-width: calc(0.05 * 33.75)"
-		inkscape:label="template"
-		inkscape:highlight-color="#00ffff"
-		sodipodi:insensitive="true"
-	>
-		<rect
-			x="0"
-			y="0"
-			width="1080"
-			height="1920"
-			rx="0"
-			ry="0"
-			inkscape:label="border"
-		/>
-	</g>
+  <sodipodi:namedview
+    guidecolor="#00ffff"
+    guideopacity="1"
+    guidehicolor="#00ffff"
+    guidehiopacity="1"
+    showgrid="true"
+    pagecolor="#ffffff"
+    bordercolor="#00ffff"
+    borderopacity="1"
+    borderlayer="true"
+    showborder="true"
+    inkscape:document-units="px"
+    inkscape:deskcolor="#ffffff"
+    inkscape:pagecheckerboard="0"
+    inkscape:pageopacity="0"
+    inkscape:showpageshadow="0"
+    inkscape:export-bgcolor="#00000000"
+    inkscape:current-layer="index"
+  >
+    <inkscape:grid
+      units="px"
+      originx="0"
+      originy="0"
+      spacingx="1"
+      spacingy="1"
+      color="#000000"
+      opacity="0.15"
+      empspacing="8"
+      empcolor="#000000"
+      empopacity="0.3"
+      enabled="true"
+      visible="true"
+    />
+  </sodipodi:namedview>
+  <g
+    style="fill: #ffffff; stroke: none; stroke-width: 0"
+    inkscape:groupmode="layer"
+    inkscape:label="index"
+    inkscape:highlight-color="#000000"
+  >
+    <rect x="0" y="0" width="1080" height="1920" rx="0" ry="0" inkscape:label="background" />
+  </g>
+  <g
+    style="fill: none; stroke: #00ffff; stroke-width: calc(0.05 * 33.75)"
+    inkscape:label="template"
+    inkscape:highlight-color="#00ffff"
+    sodipodi:insensitive="true"
+  >
+    <rect x="0" y="0" width="1080" height="1920" rx="0" ry="0" inkscape:label="border" />
+  </g>
 </svg>

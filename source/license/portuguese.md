@@ -1,8 +1,8 @@
-# Licença Sharadox de Código Verificável
+# Licença de Código Verificável Sharadox
 
-Versão 0.1.0
+Versão 0.3.0
 
-O texto em língua portuguesa é o único texto original e vinculativo desta licença. A tradução para inglês (`LICENSE.md`) é meramente informativa; em caso de divergência prevalece o texto em português.
+O texto em língua portuguesa é o único texto original e vinculativo desta licença. A tradução para inglês existe apenas por conveniência; em caso de divergência prevalece o texto em português.
 
 Esta licença torna o código-fonte da Obra público para que qualquer pessoa o possa ler e verificar. **Não é uma licença de código aberto:** não autoriza copiar, modificar, distribuir ou utilizar a Obra para além do que nela se prevê. Todos os direitos não expressamente concedidos estão reservados.
 
@@ -80,10 +80,10 @@ O Licenciante pode publicar novas versões desta licença, identificadas por um 
 
 ## Como aplicar esta licença
 
-Inclua na Obra um ficheiro `LICENCA.md` com este texto, a tradução `LICENSE.md` e o seguinte aviso, preenchendo o ano e o titular:
+Coloque na raiz da Obra um ficheiro `LICENSE.md` com o Aviso, preenchendo o ano e o titular, a indicação de que o texto em português é o único vinculativo e ligações para este texto (`source/license/portuguese.md`) e para a sua tradução para inglês (`source/license/english.md`), guardados na Obra:
 
 ```
 Direitos de autor © <ano> <titular>. Todos os direitos reservados.
-Código publicado ao abrigo da Licença Sharadox de Código Verificável, versão 0.1.0.
+Código publicado ao abrigo da Licença de Código Verificável Sharadox, versão 0.3.0.
 https://github.com/Sharadox/sharadox-verifiable-source-license
 ```

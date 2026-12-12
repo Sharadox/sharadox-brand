@@ -1,15 +1,9 @@
-<svg
-	xmlns="http://www.w3.org/2000/svg"
-	viewBox="0 0 81 81"
-	fill="none"
-	stroke="rgb(0 255 255)"
-	stroke-width="0.05"
->
-	<g transform="translate(16 16)">
-		<rect x="0.5" y="0.5" width="48" height="48" rx="3" ry="3" />
-		<rect x="8.5" y="8.5" width="32" height="32" rx="0" ry="0" />
-		<rect x="0" y="0" width="49" height="49" rx="0" ry="0" />
-	</g>
-	<circle cx="40.5" cy="40.5" r="30.375" />
-	<rect x="0" y="0" width="81" height="81" rx="0" ry="0" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 81 81" fill="none" stroke="rgb(0 255 255)" stroke-width="0.05">
+  <g transform="translate(16 16)">
+    <rect x="0.5" y="0.5" width="48" height="48" rx="3" ry="3" />
+    <rect x="8.5" y="8.5" width="32" height="32" rx="0" ry="0" />
+    <rect x="0" y="0" width="49" height="49" rx="0" ry="0" />
+  </g>
+  <circle cx="40.5" cy="40.5" r="30.375" />
+  <rect x="0" y="0" width="81" height="81" rx="0" ry="0" />
 </svg>

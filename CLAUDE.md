@@ -323,3 +323,75 @@ node ~/.vscode/extensions/esbenp.prettier-vscode-*/node_modules/prettier/bin/pre
 - Prettier `--check` passes.
 - Every generated folder has its files (see the table above). Spot-check a few
   PNGs by looking at them.
+
+## Working agreement (user rules; moved from the local agent memory, 2026-12-12)
+
+From 2026-12-12 the user develops only on the VPS. These rules held locally
+and still hold:
+
+- **Until the user says the brand is finished, merge finished and verified
+  changes into `development` without asking** (user, 2026-12-11: "send to
+  development without asking me (until we finish brand)"). Merging
+  `development` into `index` still needs the user's go-ahead ("to index",
+  "merge into index").
+- **Always regenerate the output right after finishing a change**, so the
+  user can look at it at once.
+- **End every report with links** to the regenerated rounded QR-code back
+  cards, black and white, plus links to other assets the change touched
+  directly:
+  `source/email/address/left-to-right/sans-serif/interactive/lowercase/<black|white>/foreground/add/qr-code/rounded/<black|white>/foreground/add/background/business-card/square/<black|white>/background/index.pdf`.
+- Ask all open questions together, each with a proposed default. Keep
+  answers short; the user dislikes numeric over-explanation.
+- When a generator change is made, regenerate **every** brand (Sharadox and
+  Micael Pires) and merge the brand repos too.
+- Vocabulary: color, corner and typeface **themes** (the user dropped
+  "styles" on 2026-12-08); everything else is data about the item.
+
+## Decision log (what the user chose or rejected, and why)
+
+Current state is described above; this log keeps the reasons and the
+reversals, so nobody proposes a rejected option again.
+
+- 2026-12-08: the generator is brand-agnostic and lives in its own repo;
+  Sharadox is its default config; a brand overrides with a JSON Merge Patch.
+  No generic assets (deleted on purpose after one retracted attempt;
+  recoverable from commit `918e40c2`).
+- 2026-12-08: icons are in the `brand` palette; rounded (r 1) and circle
+  (r 2) come from the square input, external corners only. 2026-12-10:
+  backgrounds are `square` only (rounded and circle backgrounds looked too
+  alike).
+- 2026-12-09: the labeled email's labels are QR codes in chip-styled boxes
+  (box radius = the icon's 0/1/2 on 32 scaled to 48: never a literal
+  circle); the dashed line is foreground at 15%.
+- 2026-12-10: the vertical gap rule (gaps to a text's middle band, y 8–24)
+  replaced the separate logotype–description gap; it does not apply to the
+  labeled email's dashed lines.
+- 2026-12-10: business cards for 360imprimir.pt (89×59 mm with 2 mm bleed,
+  2 mm safe area, PDF/X-1a:2001, FOGRA39). Black first went K-only and looked
+  gray; the user's old Illustrator cards (RGB auto-converted to rich black)
+  printed well, so colors are now converted like Illustrator (2026-12-11),
+  except pure black K100 for the white card's text and QR codes
+  (2026-12-12).
+- 2026-12-10: QR error correction L everywhere (largest modules for print).
+- 2026-12-11/12: QR sizes went back and forth (padding 4 ↔ 8, display 40 ↔
+  32). Final (2026-12-12): drawn on a 32×32 view box (`qr.code`), shown at
+  32 (`qr.display`) with a gap of 8 (`qr.padding`): box 48; on the card
+  8 mm codes, 0.32 mm modules, 12 mm boxes. Resize on the card with
+  `display` only, never the drawing size. Rejected: display 48 with gap 8
+  (the back overflowed the 51 mm safe height).
+- 2026-12-11: QR codes are assets of their own at
+  `<website|email>/qr-code/<code|box>/…` (the user moved them there); the
+  dashed lines ("selectors") get no assets.
+
+## Open items (2026-12-12)
+
+- The user will test-print the cards (100% size) and scan both QR codes on
+  both cards with iPhone and Android; the black card's codes are inverted
+  (white on black) and only 8 mm. Then the user checks 360imprimir's upload
+  preview and orders.
+- Offered, not decided: the white card's gray as black ink only.
+- Earlier, still open: right-to-left text is not marked `direction: rtl`
+  inside the SVG; characters have no backgrounds (user rule); an
+  "organization rule" request is on hold.
+- Generator goal (user, 2026-12-10): able to make every combination of every
+  axis, with the brand config opting in or out; not started.

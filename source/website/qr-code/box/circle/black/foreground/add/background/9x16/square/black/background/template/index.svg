@@ -5,10 +5,10 @@
 	stroke="rgb(0 255 255)"
 	stroke-width="1.6875"
 >
-	<g transform="translate(270 690) scale(11.020408163265)" stroke-width="0.05">
-		<rect x="0.5" y="0.5" width="48" height="48" rx="3" ry="3" />
-		<rect x="8.5" y="8.5" width="32" height="32" rx="0" ry="0" />
-		<rect x="0" y="0" width="49" height="49" rx="0" ry="0" />
+	<g transform="translate(270 690) scale(13.170731707317)" stroke-width="0.05">
+		<rect x="0.5" y="0.5" width="40" height="40" rx="3" ry="3" />
+		<rect x="4.5" y="4.5" width="32" height="32" rx="0" ry="0" />
+		<rect x="0" y="0" width="41" height="41" rx="0" ry="0" />
 	</g>
 	<rect x="0" y="0" width="1080" height="1920" rx="0" ry="0" />
 </svg>

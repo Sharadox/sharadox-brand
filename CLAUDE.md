@@ -291,8 +291,8 @@ dashed line. Each text asset's own canvas stays its 32 line.
     automatic conversion (sRGB → FOGRA39, relative colorimetric, black point
     compensation; user rule, 2026-12-11): `black` background C72 M62 Y52 K100
     (rich black), white = no ink, gray (the description, and on the card the
-    dashed lines and QR boxes) C31 M24 Y24 K20; `white` text C72 M62 Y52
-    K100, gray C37 M31 Y29 K59.
+    dashed lines and QR boxes) C31 M24 Y24 K20; `white` text K100 (pure black, so small
+    text and QR codes stay crisp; user rule, 2026-12-12), gray C37 M31 Y29 K59.
 - Characters: only what the phrases and the logotype need; PNG; no
   backgrounds.
 - Text separator: `text/separator/index.txt` = `·`,

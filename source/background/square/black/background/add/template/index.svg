@@ -1,17 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-	<rect
-		x="0"
-		y="0"
-		width="64"
-		height="64"
-		rx="0"
-		ry="0"
-		fill="rgb(0 0 0)"
-		stroke="none"
-		stroke-width="0"
-	/>
-	<g fill="none" stroke="rgb(0 255 255)" stroke-width="0.05">
-		<circle cx="32" cy="32" r="24" />
-		<rect x="0" y="0" width="64" height="64" rx="0" ry="0" />
-	</g>
+  <rect x="0" y="0" width="64" height="64" rx="0" ry="0" fill="rgb(0 0 0)" stroke="none" stroke-width="0" />
+  <g fill="none" stroke="rgb(0 255 255)" stroke-width="0.05">
+    <circle cx="32" cy="32" r="24" />
+    <rect x="0" y="0" width="64" height="64" rx="0" ry="0" />
+  </g>
 </svg>

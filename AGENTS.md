@@ -1,64 +1,97 @@
-# Sharadox Brand — agent guide
+# sharadox-brand: agent guide
 
-This file is the source of truth for how this project is organized and written.
-Read it fully before touching anything. Follow it exactly: same folder grammar,
-same file names, same SVG skeleton, same attribute and style order, same
-formatting. When something is not covered here, look at the generator
-(`~/source/sharadox-brand-generator`) or the closest generated file.
-If it is still unclear, ask the user instead of inventing; the user prefers
-being asked before you act when you are unsure.
+The guide for any agent (or person) working in this repository. It is vendor-neutral: an agent product that looks for
+another file name gets a local, uncommitted adapter pointing here (for Claude Code, a git-ignored `CLAUDE.md`
+containing `@AGENTS.md`).
 
-`source/README.md` is the user's own short summary; this file is the detailed
-version.
+## What it is for
+
+The brand asset library of **Sharadox**: name, icon, logotype, descriptions, email address, QR codes, business cards and
+backgrounds, every variant in its own file, generated from hand-drawn inputs by
+[sharadox-brand-generator](https://github.com/Sharadox/sharadox-brand-generator) (`../sharadox-brand-generator`), whose
+`AGENTS.md` documents how it works, the configuration and the output format (SVG skeleton, `index.svg`, colors,
+geometry, text, print). This file holds the brand's own conventions and choices. `micael-pires-brand` uses the same
+conventions and generator.
+
+## Layout
+
+- `source/generator/input/`: the hand-drawn inputs (the generator never changes them)
+- `source/<item>/**`: the generated assets (never edited by hand; see [Path grammar](#path-grammar-positional-values-only))
+- `source/README.md`: the owner's own short summary of the folder names
+- `source/license/`: the license texts, `portuguese.md` (binding) and `english.md` (translation)
+- `.github/`: continuous integration and Dependabot, written by the tool's `workflow-sync` from
+  `Sharadox/git-hub-action-library` (do not edit by hand)
+- `package.json`: the format scripts and pnpm (pinned), so the workspace tool can `ship` and CI can `verify`; never
+  published (`"private": true`). `turbo.json` is written on install by `@sharadox/turborepo-configuration-web-library`
+  (kind `node`)
+- `prettier.config.mjs`: the organization's Prettier configuration (`@sharadox/prettier-configuration-web-library`),
+  plus `*.svg` parsed as HTML
+- `LICENSE.md`: the license hub; `README.md`; `SECURITY.md`; `llms.txt`: this repository summarized for language models
+
+## Commands
+
+- **Install:** `pnpm install` (pnpm is pinned in `package.json`; Node is the current LTS). The generator formats the
+  SVGs with this repository's Prettier, so install before generating.
+- **Generate:** from the repository's root, `cargo run --release --manifest-path ../sharadox-brand-generator/Cargo.toml`
+  (`-- --no-image` for SVGs only; Rust: `. ~/.cargo/env`; see [Generation](#generation)).
+- **Format:** `pnpm format`; `pnpm format:check` checks it (`pnpm verify` through Turborepo). The tool's `ship` runs
+  it before anything is pushed.
+
+The workspace's `sharadox` program (`node ../sharadox-tool/source/command/entry/index.ts <command>`) runs the branch
+flow: `worktree-create`, `ship`, `check`, `merge`.
 
 ## Rules
 
-- **Build only what the user says.** The user's desktop and VS Code theme
-  colors, and the Sharadox icon inside sharadox-hyprland-arch-linux, have
-  nothing to do with this project. Never use them as palettes, as the logo, or
-  as a model for the `index.svg` format. The final logo is still to be built
-  here.
-- Git repo `~/source/sharadox-brand`, repo name `sharadox-brand`. Branch flow:
-  - `index` is production and `development` is integration;
-  - every task gets a `<task-name>.development` branch made from
-    `development`;
-  - commit on the task branch without asking;
-  - merge only with the user's permission;
-  - delete the task branch right after it is merged into `development`.
-- Commit messages are one past-tense sentence ending with a period. The commit
-  email is `39776725+MicaelPiresCom@users.noreply.github.com`.
-- Sharadox GitHub organization: hands off. Never change org settings, rulesets
-  or other repos. Remote: `github.com/Sharadox/sharadox-brand` (public); the
-  token is in `artificial-intelligence/credential/`.
-- `index` and `development` are protected by the Sharadox ruleset: changes
-  arrive only through pull requests, which merge when the checks
-  "Branch flow" and "Verify" (`.github/workflows/continuous-integration.yml`)
-  pass. Flow: push the task branch, open a pull request into `development`
-  and squash it, delete the task branch (locally and on GitHub), then a pull
-  request from `development` into `index` (merge). Helpers (token never
-  printed): `~/source/sharadox-brand/artificial-intelligence/tool/`
-  (`github.sh`, `git-askpass.sh`, `pr-merge.sh`; `REPO=<repo name>`).
-- License: **Sharadox Verifiable Source License 0.1.0**. `LICENCA.md` is the
-  binding Portuguese text, `LICENSE.md` is the English translation, and
-  `NOTICE.md` holds the notice. It is not open source: the code can be read and
-  verified, but not freely used. Copy the license texts verbatim from
-  `github.com/Sharadox/sharadox-verifiable-source-license`; never edit them.
-- Use `·` (middle dot) as the text separator.
-- `~/output/sharadox-brand` is the user's kept copy of the tree before the
-  2026-12-01 path migration. Leave it there and never change it.
+Read the [workspace guide](https://github.com/Sharadox/sharadox-tool/blob/index/AGENTS.md)
+(`../sharadox-tool/AGENTS.md` in the workspace) first: its rules are never broken. The ones that matter most here:
+
+- **Build only what the owner says.** The owner's desktop and editor style colors, and the Sharadox icon inside
+  sharadox-hyprland-arch-linux, have nothing to do with this project. Never use them as palettes, as the logo, or as a
+  model for the `index.svg` format.
+- **Worktrees and the branch flow:** work in `~/source/.worktree/sharadox-brand/<feature>.development`
+  (`sharadox worktree-create sharadox-brand <feature>`), never in the main folder; `ship`, `check`, `merge` into
+  `development`. Never push to `index` or `development`; `index` only when the owner asks. GitHub access goes through
+  the tool (the Sharadox Automation GitHub App): no tokens or helper scripts in the repository.
+- **Never hand-edit generated files**; change the input, the configuration or the generator instead.
+- **Names:** American English, no abbreviations, kebab case; "styles", never "themes" (color, corner and typeface
+  styles). `·` (middle dot) is the text separator. No Python in the repository.
+- **Secrets:** never printed, never committed. Nothing that costs money without the owner's yes.
+- **License:** Sharadox Verifiable Source License (Licença de Código Verificável Sharadox), written by the tool's
+  `license-update`: `LICENSE.md` is the only license file at the root; the texts are in `source/license/`. It is not
+  open source: the files can be read and verified, but not freely used; the name, trademarks, logos and visual identity
+  grant no rights.
+- `~/output/sharadox-brand` (on the owner's old computer) is the owner's kept copy of the tree before the 2026-12-01
+  path migration. Leave it there and never change it.
+
+## Specialist agent
+
+An agent opened in this repository is its **specialist** (shared in practice with `micael-pires-brand` and the
+generator). It takes work from the **orchestrator**, the agent at the workspace root, and:
+
+1. plans the work here and sends the orchestrator, in one round, anything only the owner can answer (each question with
+   a proposed default);
+2. may split the work among **doer** agents, each in its own `<feature>.development` worktree;
+3. reviews their work against this file and the workspace guide, regenerates, and ships it with the tool (`ship`,
+   `check`, `merge`);
+4. reports back: what changed, the pull requests and their checks, links to the regenerated assets (see the
+   [working agreement](#working-agreement-owners-rules-moved-from-the-local-agent-memory-2026-12-12)), and anything left
+   for the owner.
+
+It changes only this repository (and, for generator work, the generator and the other brand): work another repository
+needs goes back to the orchestrator.
 
 ## What this project is
 
 The brand asset library of **Sharadox** (name, icon, logotype, descriptions,
-backgrounds). The README rule that drives everything: **every version and
+email address, QR codes, business cards, backgrounds). The README rule that drives everything: **every version and
 element of an asset lives in its own file, so any version can be accessed at
 any time.** The folder tree is therefore a variant matrix, and it must scale to
 any variant that might ever be needed.
 
 Since 2026-12-08 the assets are **generated**, one asset type at a time:
 
-- The generator is a **separate repository**, `~/source/sharadox-brand-generator`
-  (open source; see [Generation](#generation)). It is brand-agnostic; its
+- The generator is a **separate repository**, `sharadox-brand-generator`
+  (see [Generation](#generation)). It is brand-agnostic; its
   default configuration is Sharadox's.
 - `source/generator/input/` = the hand-drawn inputs the user provides. The
   generator never changes them.
@@ -73,12 +106,12 @@ Since 2026-12-08 the assets are **generated**, one asset type at a time:
 ## Path grammar (positional, values only)
 
 Every folder depth is one fixed axis. Only values are written, never keys such
-as `color-theme/black`. Axes always appear in this order; an axis is omitted
+as `color-style/black`. Axes always appear in this order; an axis is omitted
 only when it does not apply to the item, for example no typeface or weight on
 an icon:
 
 ```
-source/<item>/<item data…>/<typeface theme>/<weight>/<casing>/<corner theme>/<color theme>/<palette>/[add/description/<description path> | add/qr-code/<corner theme>/<color theme>/<palette>]/[add/background/<background path>]/[template | add/template]/<file>
+source/<item>/<item data…>/<typeface style>/<weight>/<casing>/<corner style>/<color style>/<palette>/[add/description/<description path> | add/qr-code/<corner style>/<color style>/<palette>]/[add/background/<background path>]/[template | add/template]/<file>
 ```
 
 | Axis                    | Values                                                                                                                               | Applies to                                                           |
@@ -88,18 +121,18 @@ source/<item>/<item data…>/<typeface theme>/<weight>/<casing>/<corner theme>/<
 | direction (logotype)    | `left-to-right`, `right-to-left`, `top-to-bottom`, `bottom-to-top`                                                                   | logotype                                                             |
 | text direction          | `left-to-right` (the only one drawn so far)                                                                                          | every text (name, description, characters, the name in the logotype) |
 | ratio (background only) | none (padded, see below), `1x1`, `16x9`, `9x16`, `business-card` (print, in mm)                                                      | background                                                           |
-| typeface theme          | `sans-serif`, `monospace`                                                                                                            | anything with text                                                   |
+| typeface style          | `sans-serif`, `monospace`                                                                                                            | anything with text                                                   |
 | weight                  | `text`, `interactive`, `emphasis` (**always present** when there is text)                                                            | anything with text                                                   |
 | casing                  | `lowercase`, `uppercase`, `text` (phrase case + full stop), `emphasis` (title case, no full stop); letters: `lowercase`, `uppercase` | text (not on characters without case, like `full-stop`)              |
-| corner theme            | `square`, `rounded`, `circle`                                                                                                        | anything with drawn shapes (icon, logotype, background)              |
-| color theme             | `black`, `white`, `inherit`                                                                                                          | all                                                                  |
+| corner style            | `square`, `rounded`, `circle`                                                                                                        | anything with drawn shapes (icon, logotype, background)              |
+| color style             | `black`, `white`, `inherit`                                                                                                          | all                                                                  |
 | palette                 | `brand`, `foreground`, `middleground`, `background`, … (**always named explicitly**)                                                 | all                                                                  |
 | composition             | `add/description/<description path>` (logotype only), then `add/background/<full background path>`                                   | item placed on a background                                          |
 | variant                 | none, `template`, `add/template`                                                                                                     | all                                                                  |
 
 The ratio sits right after `background`: `background/16x9/square/black/background`.
 The direction sits right after `logotype` (user rule, 2026-12-08: an item's own
-data comes before the themes, so every path ends with the same theme folders):
+data comes before the styles, so every path ends with the same style folders):
 `logotype/left-to-right/left-to-right/sans-serif/emphasis/emphasis/square/black/brand`
 (the layout direction, then the name's text direction).
 The text direction sits after the item data of a text (user rule, 2026-12-09:
@@ -115,7 +148,7 @@ Position resolves the folder names that are used on more than one axis:
 - `text` the item vs `text` the weight vs `text` the casing (and
   `emphasis` the weight vs `emphasis` the casing): font weight and casing
   are two different things;
-- `black` the color theme vs a possible `black` palette;
+- `black` the color style vs a possible `black` palette;
 - `background` the item vs `background` the palette.
 
 Real examples:
@@ -151,7 +184,7 @@ putting `display: none;` first in the layer's style. A composition
 | File           | `black`, `white` | `inherit` | What it is                                                                                                                 |
 | -------------- | ---------------- | --------- | -------------------------------------------------------------------------------------------------------------------------- |
 | `inkscape.svg` | yes              | no        | the Inkscape source; everything else is made from it                                                                       |
-| `index.svg`    | yes              | **only**  | the production SVG (see `index.svg` format in the generator's `CLAUDE.md`)                                                 |
+| `index.svg`    | yes              | **only**  | the production SVG (see `index.svg` format in the generator's `AGENTS.md`)                                                 |
 | `16x16.png`    | square icon only | no        | exported by the Inkscape command line                                                                                      |
 | `32x32.png`    | square icon only | no        |                                                                                                                            |
 | `48x48.png`    | square icon only | no        |                                                                                                                            |
@@ -181,15 +214,17 @@ Other files:
 
 ## Generation
 
-The assets are generated by **Sharadox Brand Generator**, a separate open
-source repository: `~/source/sharadox-brand-generator` (its `CLAUDE.md`
+The assets are generated by **Sharadox Brand Generator**, a separate
+repository: `sharadox-brand-generator` (its `AGENTS.md`
 documents how it works, the configuration, and the output format: SVG
 skeleton, `index.svg`, colors, geometry, text). This repository holds only the
-inputs and the generated assets. From this repository's root:
+inputs and the generated assets. From this repository's root (installed with
+`pnpm install`, so the generator finds this repository's Prettier), in its
+worktree, with the generator's worktree when the generator changes too:
 
 ```sh
-cargo run --release --manifest-path ~/source/sharadox-brand-generator/Cargo.toml              # everything
-cargo run --release --manifest-path ~/source/sharadox-brand-generator/Cargo.toml -- --no-image # SVGs only, fast
+cargo run --release --manifest-path ../sharadox-brand-generator/Cargo.toml              # everything
+cargo run --release --manifest-path ../sharadox-brand-generator/Cargo.toml -- --no-image # SVGs only, fast
 ```
 
 Never hand-edit generated files; change the input, the configuration or the
@@ -233,7 +268,7 @@ dashed line. Each text asset's own canvas stays its 32 line.
 - Backgrounds are `square` only (user rule, 2026-12-10): rounded and circle
   backgrounds (the icon's radius scaled up) were too alike to tell apart, and
   platforms crop icons into their own shapes. The generator can still make
-  them: list them in `backgrounds.cornerThemes` or `background.cornerThemes`.
+  them: list them in `backgrounds.cornerStyles` or `background.cornerStyles`.
 - Background: `background`; `square`; `black`, `white`; padded, 1x1,
   16x9, 9x16; PNG.
 - Name: `sans-serif`, `emphasis` weight, `emphasis` casing (`Sharadox`),
@@ -278,7 +313,7 @@ dashed line. Each text asset's own canvas stays its 32 line.
   `right-to-left`, `top-to-bottom`, `bottom-to-top`; `square`, `rounded`,
   `circle` (the icon's); `black`, `white`; PNG; backgrounds like the icon
   (`square`), every canvas.
-- Logotype + description (`…/brand/add/description/<language>/left-to-right/sans-serif/text/uppercase/<color theme>/middleground`):
+- Logotype + description (`…/brand/add/description/<language>/left-to-right/sans-serif/text/uppercase/<color style>/middleground`):
   the description scaled to the logotype's width, 8 below it, measured to its middle parts (see the vertical text
   spacing rule; `bottom-to-top`: above it); the same
   variants and backgrounds as the logotype.
@@ -302,32 +337,27 @@ dashed line. Each text asset's own canvas stays its 32 line.
 
 ## Formatting
 
-Prettier settings are in `.prettierrc.json`: tabs, print width 80, and `*.svg`
-parsed as **html**. This matches the user's VS Code setup. Prettier is not
-installed globally. The generator runs the copy bundled with the VS Code
-extension (`PRETTIER` overrides its location). To run it by hand, from the
-repo root:
-
-```sh
-node ~/.vscode/extensions/esbenp.prettier-vscode-*/node_modules/prettier/bin/prettier.cjs --check "source/**/*.svg" CLAUDE.md README.md source/README.md
-```
-
-- Do not run Prettier on `index.txt` files, which have no trailing newline,
-  or on `LICENCA.md`, `LICENSE.md` and `SECURITY.md`, which are verbatim
-  copies.
+The organization's Prettier configuration (`prettier.config.mjs`:
+`@sharadox/prettier-configuration-web-library`, two-space indentation, width
+120), with `*.svg` parsed as **html**. The generator runs this repository's
+Prettier (`node_modules/prettier`) over what it writes, so its output already
+passes `pnpm format:check`. Prettier leaves the hand-drawn inputs
+(`source/generator/input/`, in `.prettierignore`), the `index.txt` files (no
+trailing newline), PNGs, favicons and PDFs alone. The SVGs were reformatted
+once from the old tabs and width 80 (2026-12-12); every PNG and PDF stayed
+byte-identical and every `index.svg` rendered the same.
 
 ## Checklist: verifying
 
 - A full generator run finishes with no error, and a second run is
   byte-identical (`sha256sum` of every generated file).
-- Prettier `--check` passes.
+- `pnpm format:check` passes.
 - Every generated folder has its files (see the table above). Spot-check a few
   PNGs by looking at them.
 
-## Working agreement (user rules; moved from the local agent memory, 2026-12-12)
+## Working agreement (owner's rules; moved from the local agent memory, 2026-12-12)
 
-From 2026-12-12 the user develops only on the VPS. These rules held locally
-and still hold:
+The owner develops only on the server since 2026-12-12. These rules hold:
 
 - **Until the user says the brand is finished, merge finished and verified
   changes into `development` without asking** (user, 2026-12-11: "send to
@@ -343,9 +373,11 @@ and still hold:
 - Ask all open questions together, each with a proposed default. Keep
   answers short; the user dislikes numeric over-explanation.
 - When a generator change is made, regenerate **every** brand (Sharadox and
-  Micael Pires) and merge the brand repos too.
-- Vocabulary: color, corner and typeface **themes** (the user dropped
-  "styles" on 2026-12-08); everything else is data about the item.
+  Micael Pires) and merge the brand repositories too.
+- Vocabulary: color, corner and typeface **styles** (owner's decision,
+  2026-12-12, for the whole organization: "styles", never "themes"; the
+  configuration keys are `colorStyles` and `cornerStyles`); everything else
+  is data about the item.
 
 ## Decision log (what the user chose or rejected, and why)
 
@@ -395,3 +427,7 @@ reversals, so nobody proposes a rejected option again.
   "organization rule" request is on hold.
 - Generator goal (user, 2026-12-10): able to make every combination of every
   axis, with the brand config opting in or out; not started.
+- The print colors (CMYK) were computed with Python Pillow's `ImageCms`;
+  Python is not allowed in the repositories, so the next recompute (when a
+  palette changes) needs a non-Python way (see the generator's `AGENTS.md`,
+  Print colors). Not built yet.

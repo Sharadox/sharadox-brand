@@ -103,6 +103,17 @@ Since 2026-12-08 the assets are **generated**, one asset type at a time:
 - The human's manual assets (`source/old`) were all deleted on 2026-12-08,
   once the logotype was generated (user rule); git history has them.
 
+## Products
+
+**Sharadox Design** (the design system and its site, design.sharadox.com) is a **Sharadox (free) Product** (owner's
+decision, 2026-12-13). A product's assets live in a folder named after it, `source/<product>/`, and the path grammar
+after that folder is the brand's own: a product's name is `source/<product>/name/…`, drawn exactly like the Sharadox
+name (same typeface, weight, casing, height and baseline, so it sits beside the logotype on one line), for example
+`source/design/name/left-to-right/sans-serif/emphasis/emphasis/black/brand/index.svg`. Its input is
+`source/generator/input/<product>/name/index.txt` (`Design`), and its configuration a `phrases` entry named
+`<product>/name` (the generator's default has `design/name`, the same variants as `name`). The website lockup
+("[icon] Sharadox / Design") is put together in sharadox-brand-web-library, not drawn here.
+
 ## Path grammar (positional, values only)
 
 Every folder depth is one fixed axis. Only values are written, never keys such
@@ -240,6 +251,7 @@ full run.
 | icon           | `icon/square/black/brand/add/template/inkscape.svg`                     | the user's original, unchanged                                                |
 | background     | `background/square/<black\|white>/background/add/template/inkscape.svg` | none: the default gives the same result (user rule)                           |
 | name           | `name/index.txt`                                                        | `Sharadox`                                                                    |
+| product name   | `<product>/name/index.txt`                                              | `design/name/index.txt` = `Design` (Sharadox Design)                          |
 | descriptions   | `description/<language>/index.txt`                                      | `Technologies That Simplify the World`, `Tecnologias que Simplificam o Mundo` |
 | email address  | `email/address/index.txt`                                               | `contact@sharadox.com`                                                        |
 | text separator | `text/separator/index/index.txt`                                        | none: the default `·`                                                         |
@@ -273,6 +285,8 @@ dashed line. Each text asset's own canvas stays its 32 line.
   16x9, 9x16; PNG.
 - Name: `sans-serif`, `emphasis` weight, `emphasis` casing (`Sharadox`),
   `black`, `white`, `brand`; every canvas.
+- Product names (owner's decision, 2026-12-13): `design/name` (`Design`, for
+  Sharadox Design), with exactly the name's variants; every canvas.
 - Description, two variant sets (two `description` entries in `phrases`):
   `sans-serif`, `text` weight, `uppercase`, `black`, `white`, `middleground`,
   no backgrounds (the one the logotype uses); and (user rule, 2026-12-10)

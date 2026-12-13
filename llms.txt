@@ -7,6 +7,7 @@ This file describes the repository itself, for language models and agents.
 - Repository: https://github.com/Sharadox/sharadox-brand (Sharadox organization; main branch `index`, work on `<feature>.development` → `development` → `index`)
 - Generator: https://github.com/Sharadox/sharadox-brand-generator (its default configuration is Sharadox's)
 - Paths: source/<item>/<item data…>/<typeface style>/<weight>/<casing>/<corner style>/<color style>/<palette>/[add/…]/[template | add/template]/<file>, for example source/icon/square/black/brand/index.svg; the default is sans-serif, square, black
+- Products: Sharadox Design is a Sharadox (free) Product; a product's assets are under source/<product>/ with the same grammar after it, its name at source/<product>/name/… drawn like the Sharadox name (source/design/name/left-to-right/sans-serif/emphasis/emphasis/<black|white>/brand/index.svg = "Design")
 - Agents: AGENTS.md (purpose, layout, commands, rules, path grammar, files per folder, the brand's choices, decision log, open items, how its specialist agent works); the workspace guide is https://github.com/Sharadox/sharadox-tool/blob/index/AGENTS.md
 - Commands: pnpm install, pnpm format:check; generate with cargo run --release --manifest-path ../sharadox-brand-generator/Cargo.toml
 - License: Sharadox Verifiable Source License (Licença de Código Verificável Sharadox) 0.3.0; LICENSE.md links the binding Portuguese text (source/license/portuguese.md) and the English translation (source/license/english.md)
